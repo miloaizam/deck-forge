@@ -237,6 +237,7 @@ Un botón de icono lleva **`aria-label` y `title`**. Un botón con texto
 |---|---|---|
 | Pastilla | `PASTILLA` | estado de la baraja (con el tinte del estado), tipo, raza, «Pública» (`accent-soft`), «Oculta por moderación» (`warning-soft`) |
 | Contador | `CONTADOR` | número blanco sobre violeta |
+| Copias | `COPIAS` | el «×3» de una fila de la colección y de una pila en `/baraja` |
 | Panel | `PANEL` | tarjetas de análisis y de documento, cajas de Cuenta, panel del constructor |
 | Tarjeta | `TARJETA` | novedades, erratas, casos del DAR |
 | Tarjeta de baraja | `TARJETA_BARAJA`, `ENLACE_TARJETA` (toda la tarjeta es un enlace) y `PORTADA_BARAJA` | Mis barajas, Comunidad, elegir baraja en la mesa |

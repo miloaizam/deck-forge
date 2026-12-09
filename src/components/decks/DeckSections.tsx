@@ -5,7 +5,7 @@ import { CardRibbons } from "../CardRibbons";
 import { marcarCargada } from "../CardTile";
 import type { ResolvedDeck, ResolvedEntry } from "@/lib/deck-rules";
 import { SECCIONES_DE_LA_BARAJA, type Formato, type Tipo } from "@/lib/types";
-import { CARD_RATIO, CONTORNO_CARTA_GRUPO, SECCION, CONTADOR } from "@/lib/ui";
+import { CARD_RATIO, CONTORNO_CARTA_GRUPO, SECCION, CONTADOR, COPIAS } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 /** Las pilas se reparten en el mismo orden en que se lee la lista. */
@@ -210,7 +210,10 @@ function Pila({
             // portada. El numero ya lo dice el `aria-label` del boton.
             <span
               aria-hidden="true"
-              className="bg-surface/85 text-ink rounded-chip absolute right-1.5 bottom-1.5 px-1.5 py-0.5 text-[12px] font-semibold tabular-nums backdrop-blur"
+              className={cn(
+                COPIAS,
+                "bg-surface/85 absolute right-1.5 bottom-1.5 backdrop-blur",
+              )}
             >
               ×{fila.n}
             </span>

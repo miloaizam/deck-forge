@@ -28,6 +28,7 @@ import {
   PASTILLA,
   ROTULO,
   MODAL,
+  CONTADOR,
 } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -411,7 +412,7 @@ function Impresiones({
               {enBaraja > 0 && (
                 <span
                   aria-hidden="true"
-                  className="bg-brand-600 rounded-chip pointer-events-none absolute top-1 left-1 min-w-5 px-1 text-center text-[11px] font-bold text-white tabular-nums"
+                  className={cn(CONTADOR, "pointer-events-none absolute top-1 left-1")}
                 >
                   {enBaraja}
                 </span>

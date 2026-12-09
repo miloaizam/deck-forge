@@ -11,6 +11,7 @@ import {
   BOTON_SECUNDARIO_COMPACTO,
   SECCION,
   CONTADOR,
+  COPIAS,
 } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -127,7 +128,7 @@ export function ColeccionLista({
                 {acciones ? (
                   <Controles card={c} coleccion={coleccion} vista={vista} {...acciones} />
                 ) : (
-                  <span className="text-ink rounded-chip bg-surface shrink-0 px-2.5 py-1 text-[13px] font-semibold tabular-nums">
+                  <span className={cn(COPIAS, "bg-surface")}>
                     ×
                     {(vista === "faltan" ? coleccion.quiero : coleccion.tengo)[c.id] ?? 0}
                   </span>

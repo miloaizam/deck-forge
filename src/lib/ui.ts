@@ -280,6 +280,13 @@ export const MODAL_CHICO = `${MODAL} panel-crece rounded-panel m-auto w-[min(30r
 export const PASTILLA =
   "rounded-chip inline-flex shrink-0 items-center gap-1 px-2 py-0.5 text-[12px] font-medium";
 
+/**
+ * Cuantas copias: el «×3» de una fila de la coleccion y de una pila en la
+ * mesa de /baraja. Una pastilla con el numero en `ink`; el fondo lo pone
+ * quien la usa (`bg-surface`, o translucido sobre una carta).
+ */
+export const COPIAS = cn(PASTILLA, "text-ink font-semibold tabular-nums");
+
 /** Un numero sobre violeta: filtros puestos, cartas de una seccion, erratas. */
 export const CONTADOR =
   "bg-brand-600 inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1.5 text-[11px] font-semibold text-white tabular-nums";

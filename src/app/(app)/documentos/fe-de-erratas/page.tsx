@@ -14,7 +14,7 @@ import {
 } from "@/lib/documentos";
 import { FE_DE_ERRATAS, pesoDelPdf } from "@/lib/documentos-data";
 import { wordDiff } from "@/lib/word-diff";
-import { ROTULO, TARJETA } from "@/lib/ui";
+import { ROTULO, TARJETA, PASTILLA } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -104,10 +104,15 @@ function Ficha({ e }: { e: Erratum }) {
           <p className="text-muted mt-0.5 text-[13px]">{meta.join(" · ")}</p>
         </div>
         <div className="flex flex-wrap gap-1.5">
-          <span className="border-line text-muted rounded-chip border px-2 py-0.5 text-[12px] tabular-nums">
+          <span
+            className={cn(
+              PASTILLA,
+              "border-line text-muted border font-normal tabular-nums",
+            )}
+          >
             {e.codigo}
           </span>
-          <span className="bg-accent-soft text-accent rounded-chip px-2 py-0.5 text-[12px] font-medium">
+          <span className={cn(PASTILLA, "bg-accent-soft text-accent")}>
             {ETIQUETA_CAMBIO[e.cambio]}
           </span>
         </div>

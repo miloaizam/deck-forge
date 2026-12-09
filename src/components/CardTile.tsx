@@ -3,7 +3,7 @@ import { Minus, Plus, Sparkles } from "lucide-react";
 import { CardRibbons } from "./CardRibbons";
 import { claseDeOro, PASTILLA_ORO, subtituloDeCarta } from "@/lib/oros";
 import type { Card, Formato } from "@/lib/types";
-import { BLOQUEADO, CARD_RATIO, CONTORNO_CARTA } from "@/lib/ui";
+import { BLOQUEADO, CARD_RATIO, CONTORNO_CARTA, PASTILLA } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 /**
@@ -93,7 +93,10 @@ export function CardTile({
           {pastilla && (
             <span
               aria-hidden="true"
-              className="bg-surface/85 text-accent rounded-chip absolute bottom-2 left-2 inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium backdrop-blur"
+              className={cn(
+                PASTILLA,
+                "bg-surface/85 text-accent absolute bottom-2 left-2 backdrop-blur",
+              )}
             >
               <Sparkles size={12} />
               {pastilla}
