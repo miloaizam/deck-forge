@@ -17,6 +17,17 @@ export const CARD_RATIO = "512 / 732";
  * valor (mismo motivo por el que THEME_KEY vive en theme.ts).
  */
 
+/* ------------------------------------------------------------------ *
+ * Tipografia (DESIGN.md §3). Cada papel tiene un solo tamano y un solo
+ * espaciado: se escribian a mano y cada vista habia tomado el suyo.
+ * ------------------------------------------------------------------ */
+
+/** El `h1` de una pagina. */
+export const TITULO_PAGINA = "text-3xl font-bold tracking-[-0.02em]";
+
+/** El titulo de un panel, un modal o una hoja: un escalon bajo el `h1`. */
+export const TITULO_PANEL = "text-ink text-xl font-semibold tracking-[-0.01em]";
+
 /**
  * Campo de texto de una linea: el buscador del catalogo y el nombre de la baraja.
  *

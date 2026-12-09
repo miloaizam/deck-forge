@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { DocumentActions } from "./DocumentActions";
 import type { Documento } from "@/lib/documentos";
+import { TITULO_PAGINA } from "@/lib/ui";
 
 /** La cabecera de la pagina de un documento: volver, titulo, origen y el PDF. */
 export function DocumentHeader({
@@ -32,7 +33,7 @@ export function DocumentHeader({
         Documentos
       </Link>
       <p className="eyebrow mt-4 mb-3">Documentos</p>
-      <h1 className="text-3xl font-bold tracking-[-0.02em]">{titulo}</h1>
+      <h1 className={TITULO_PAGINA}>{titulo}</h1>
       <p className="text-muted mt-3 leading-relaxed">{bajada}</p>
       <p className="text-muted mt-2 text-[13px] leading-relaxed">{origen}</p>
       <DocumentActions doc={doc} nombre={titulo} peso={peso} className="mt-5" />

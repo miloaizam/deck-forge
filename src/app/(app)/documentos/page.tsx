@@ -6,6 +6,7 @@ import { DocumentActions } from "@/components/documentos/DocumentActions";
 import { DOCUMENTOS, type Documento } from "@/lib/documentos";
 import { cartasDelDar, conceptosDelDar, reglasDelDar } from "@/lib/dar";
 import { BANLISTS, DAR, FE_DE_ERRATAS, pesoDelPdf } from "@/lib/documentos-data";
+import { TITULO_PAGINA, TITULO_PANEL } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Documentos",
@@ -21,7 +22,7 @@ export default function DocumentosPage() {
   return (
     <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-10 sm:px-6">
       <p className="eyebrow mb-3">Documentos</p>
-      <h1 className="text-3xl font-bold tracking-[-0.02em]">Reglas del formato</h1>
+      <h1 className={TITULO_PAGINA}>Reglas del formato</h1>
       <p className="text-muted mt-3 leading-relaxed">
         Los documentos oficiales del formato, puedes leerlos aquí mismo o descargarlos en
         formato PDF. El DAR y la Fe de Erratas valen para los tres formatos de juego; la
@@ -119,7 +120,7 @@ function Tarjeta({
         <span className="bg-accent-soft text-accent rounded-chip inline-flex size-10 items-center justify-center">
           {icono}
         </span>
-        <h2 id={id} className="text-ink text-xl font-bold">
+        <h2 id={id} className={TITULO_PANEL}>
           {titulo}
         </h2>
       </div>

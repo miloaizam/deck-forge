@@ -5,7 +5,7 @@ import { ChevronDown, Megaphone, Sparkles, TrendingUp, Wrench } from "lucide-rea
 import type { LucideIcon } from "lucide-react";
 
 import { NOVEDADES, type Novedad, type TipoNovedad } from "@/lib/novedades";
-import { BOTON_SECUNDARIO, PASTILLA } from "@/lib/ui";
+import { BOTON_SECUNDARIO, PASTILLA, TITULO_PANEL } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 /**
@@ -76,7 +76,7 @@ export function NovedadesTimeline() {
                 i === 0 ? "bg-brand-600 shadow-glow" : "bg-line",
               )}
             />
-            <h2 className="text-ink text-lg font-semibold tracking-[-0.01em]">
+            <h2 className={TITULO_PANEL}>
               <time dateTime={fecha}>{formatear(fecha)}</time>
             </h2>
 

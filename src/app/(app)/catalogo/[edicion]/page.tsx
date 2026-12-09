@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { CatalogView } from "@/components/CatalogView";
 import { getCatalogPage } from "@/lib/cards";
 import { findEdition, LOADED_EDITIONS } from "@/lib/editions";
+import { TITULO_PAGINA } from "@/lib/ui";
 
 /** Una pagina estatica por edicion ya cargada. */
 export function generateStaticParams() {
@@ -31,7 +32,7 @@ export default async function EdicionPage({ params }: PageProps<"/catalogo/[edic
   return (
     <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-10 sm:px-6">
       <p className="eyebrow mb-3">Catálogo</p>
-      <h1 className="text-3xl font-bold tracking-[-0.02em]">{ed.titulo}</h1>
+      <h1 className={TITULO_PAGINA}>{ed.titulo}</h1>
       <p className="text-muted mt-3 leading-relaxed">
         {ed.titulo} tiene {total} cartas. Busca por nombre o texto de habilidad, o utiliza
         los filtros para una mejor búsqueda.

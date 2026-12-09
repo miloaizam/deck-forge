@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { ComunidadView } from "@/components/nube/ComunidadView";
+import { TITULO_PAGINA } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Comunidad",
@@ -11,7 +12,7 @@ export default function ComunidadPage() {
   return (
     <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-10 sm:px-6">
       <p className="eyebrow mb-3">Comunidad</p>
-      <h1 className="text-3xl font-bold tracking-[-0.02em]">Barajas públicas</h1>
+      <h1 className={TITULO_PAGINA}>Barajas públicas</h1>
       <p className="text-muted mt-3 leading-relaxed">
         Las barajas publicadas por otros jugadores. Si tienes cuenta puedes copiarlas y
         darles like para que suban en la clasificación.

@@ -112,8 +112,8 @@ contorno (un enlace de la navbar) solo aclara su color. Un contenedor con
 | Rol | Tamaño | Peso | Detalle |
 |---|---|---|---|
 | Display (portada) | `clamp(2.75rem, 8vw, 4.5rem)` | 700 | `tracking-[-0.02em]`, `leading-none` |
-| Título de página `h1` | `text-3xl` | 700 | `tracking-[-0.02em]` |
-| Título de panel o modal | `text-xl` | 600 | `tracking-[-0.01em]` |
+| Título de página `h1` | `text-3xl` | 700 | `TITULO_PAGINA` |
+| Título de panel, modal u hoja | `text-xl` | 600 | `TITULO_PANEL` |
 | Rótulo de sección | 14 px | 700 | mayúsculas, `tracking-[0.1em]` |
 | Eyebrow | 13 px | 400 | utilidad `eyebrow` (mayúsculas, `accent`) |
 | Label | 11 px | 400 | mayúsculas, `tracking-[0.18em]`, `muted` |

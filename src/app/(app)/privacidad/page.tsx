@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { MESA_ACTIVA } from "@/lib/mesa/activa";
-import { ENLACE } from "@/lib/ui";
+import { ENLACE, TITULO_PAGINA, TITULO_PANEL } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Políticas de privacidad",
@@ -10,7 +10,6 @@ export const metadata: Metadata = {
 };
 
 const SECCION = "border-line border-t pt-6";
-const TITULO = "text-lg font-semibold";
 const TEXTO = "text-muted mt-2 space-y-2 leading-relaxed";
 
 /**
@@ -23,13 +22,11 @@ export default function PrivacidadPage() {
   return (
     <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-10 sm:px-6">
       <p className="eyebrow mb-3">Políticas de privacidad</p>
-      <h1 className="text-3xl font-bold tracking-[-0.02em]">
-        Qué se guarda y quién lo ve
-      </h1>
+      <h1 className={TITULO_PAGINA}>Qué se guarda y quién lo ve</h1>
 
       <div className="mt-8 flex max-w-3xl flex-col gap-6">
         <section>
-          <h2 className={TITULO}>Sin iniciar sesión</h2>
+          <h2 className={TITULO_PANEL}>Sin iniciar sesión</h2>
           <div className={TEXTO}>
             <p>
               Puedes ver el catálogo, los documentos y la Comunidad sin iniciar sesión. El
@@ -49,7 +46,7 @@ export default function PrivacidadPage() {
         </section>
 
         <section className={SECCION}>
-          <h2 className={TITULO}>Con tu cuenta</h2>
+          <h2 className={TITULO_PANEL}>Con tu cuenta</h2>
           <div className={TEXTO}>
             <p>
               Tu cuenta se crea al iniciar sesión con Google. Los datos se guardan en{" "}
@@ -95,7 +92,7 @@ export default function PrivacidadPage() {
         </section>
 
         <section className={SECCION}>
-          <h2 className={TITULO}>Quién ve qué</h2>
+          <h2 className={TITULO_PANEL}>Quién ve qué</h2>
           <div className={TEXTO}>
             <p>
               Tus barajas son <strong className="text-ink">privadas</strong>, salvo las
@@ -117,7 +114,7 @@ export default function PrivacidadPage() {
         </section>
 
         <section className={SECCION}>
-          <h2 className={TITULO}>Cómo borrarlo</h2>
+          <h2 className={TITULO_PANEL}>Cómo borrarlo</h2>
           <div className={TEXTO}>
             <p>
               Desde{" "}

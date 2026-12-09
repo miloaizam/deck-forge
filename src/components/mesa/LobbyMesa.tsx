@@ -17,7 +17,13 @@ import {
   type Sala,
 } from "@/lib/mesa/sala";
 import { FORMATOS, type Formato } from "@/lib/types";
-import { AVISO_EN_LINEA, BOTON_PRIMARIO, BOTON_SECUNDARIO, TEXT_FIELD } from "@/lib/ui";
+import {
+  AVISO_EN_LINEA,
+  BOTON_PRIMARIO,
+  BOTON_SECUNDARIO,
+  TEXT_FIELD,
+  TITULO_PAGINA,
+} from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 const PANEL = "border-line bg-panel rounded-panel flex flex-col gap-4 border p-5 sm:p-6";
@@ -79,7 +85,7 @@ export function LobbyMesa({ codigoInicial }: { codigoInicial: string | null }) {
       {/* La cabecera de las demas paginas (Mis barajas, la Comunidad…). */}
       <div>
         <p className="eyebrow mb-3">Mesa</p>
-        <h1 id="mesa-titulo" className="text-3xl font-bold tracking-[-0.02em]">
+        <h1 id="mesa-titulo" className={TITULO_PAGINA}>
           Salas de juego
         </h1>
         <p className="text-muted mt-3 leading-relaxed">

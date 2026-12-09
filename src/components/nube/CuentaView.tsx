@@ -22,7 +22,7 @@ import { BotonGoogle, CrearCuenta } from "./BotonGoogle";
 import { FotoControles } from "./FotoControles";
 import { borrarCuenta, salir, sincronizar, tomarVuelta, useNube } from "./nube";
 import { rutaAvatar } from "@/lib/avatar";
-import { BOTON_SECUNDARIO, ENLACE, HOVER_PELIGRO } from "@/lib/ui";
+import { BOTON_SECUNDARIO, ENLACE, HOVER_PELIGRO, TITULO_PANEL } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 const TARJETA =
@@ -85,7 +85,7 @@ export function CuentaView() {
   if (nube.fase === "sin-sesion") {
     return (
       <section className={cn(TARJETA, "mt-8 max-w-2xl")}>
-        <h2 className="text-lg font-semibold">Inicia sesión</h2>
+        <h2 className={TITULO_PANEL}>Inicia sesión</h2>
         <p className="text-muted leading-relaxed">Con tu cuenta puedes:</p>
         <ul className="text-muted -mt-2 list-disc space-y-1 pl-5 leading-relaxed">
           <li>Armar y guardar barajas.</li>
@@ -168,12 +168,12 @@ export function CuentaView() {
       </section>
 
       <section className={TARJETA}>
-        <h2 className="text-lg font-semibold">Alias</h2>
+        <h2 className={TITULO_PANEL}>Alias</h2>
         <AliasForm actual={alias} etiquetaOculta />
       </section>
 
       <section className={TARJETA}>
-        <h2 className="text-lg font-semibold">Sincronización</h2>
+        <h2 className={TITULO_PANEL}>Sincronización</h2>
         <div className="flex items-center gap-3" aria-live="polite">
           {sincronizando ? (
             // Quieto: el texto ya dice que esta en curso, y DESIGN no usa spinners.

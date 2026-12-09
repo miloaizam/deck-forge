@@ -88,6 +88,7 @@ import {
   DECK_NOTE_FIELD,
   ENLACE,
   VACIO,
+  TITULO_PANEL,
 } from "@/lib/ui";
 import { irArriba } from "@/lib/scroll";
 import { cn } from "@/lib/utils";
@@ -625,7 +626,7 @@ export function BuilderView({
           {/* El titulo va FUERA del div que scrollea, para que no se vaya al
               recorrer el panel: es el mismo papel que cumple la cabecera
               pegajosa de la hoja bajo lg, y dice lo mismo. */}
-          <h2 className="text-ink border-line mx-2 mt-1 mb-1 border-b pb-3 text-xl font-semibold tracking-[-0.01em]">
+          <h2 className={cn(TITULO_PANEL, "border-line mx-2 mt-1 mb-1 border-b pb-3")}>
             La baraja
           </h2>
           <div className="scrollbar-slim min-h-0 overflow-y-auto p-2">

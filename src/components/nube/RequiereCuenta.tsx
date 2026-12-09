@@ -9,7 +9,7 @@ import { BotonGoogle, CrearCuenta } from "./BotonGoogle";
 import { useNube } from "./nube";
 import { useConCuenta } from "./use-con-cuenta";
 import { estaVacia, getColeccionSnapshot } from "@/lib/coleccion";
-import { ENLACE } from "@/lib/ui";
+import { ENLACE, TITULO_PANEL } from "@/lib/ui";
 
 function subscribeHash(cb: () => void): () => void {
   window.addEventListener("hashchange", cb);
@@ -87,7 +87,7 @@ function PideCuenta({ para, error }: { para: string; error: string | null }) {
   return (
     <section className="border-line bg-panel rounded-panel mx-auto flex max-w-xl flex-col items-center gap-4 border px-6 py-12 text-center">
       <CircleUser size={32} aria-hidden="true" className="text-accent" />
-      <h2 className="text-xl font-semibold">Inicia sesión para {para}</h2>
+      <h2 className={TITULO_PANEL}>Inicia sesión para {para}</h2>
       <p className="text-muted leading-relaxed">
         Así tus barajas y tu colección quedan guardadas y las ves desde cualquier equipo.
       </p>

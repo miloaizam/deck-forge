@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { NovedadesTimeline } from "@/components/NovedadesTimeline";
+import { TITULO_PAGINA } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Novedades",
@@ -11,7 +12,7 @@ export default function NovedadesPage() {
   return (
     <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-10 sm:px-6">
       <p className="eyebrow mb-3">Novedades</p>
-      <h1 className="text-3xl font-bold tracking-[-0.02em]">Lo nuevo en DeckForge</h1>
+      <h1 className={TITULO_PAGINA}>Lo nuevo en DeckForge</h1>
       <p className="text-muted mt-3 leading-relaxed">
         Los cambios importantes de DeckForge para que estés siempre al día.
       </p>

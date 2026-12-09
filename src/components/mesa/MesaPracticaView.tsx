@@ -14,7 +14,7 @@ import { useEscritorio } from "./use-escritorio";
 import { totalCards } from "@/lib/deck";
 import { indiceDe } from "@/lib/deck-rules";
 import type { Card, Deck, Formato } from "@/lib/types";
-import { ENLACE, VACIO } from "@/lib/ui";
+import { ENLACE, VACIO, TITULO_PAGINA } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 /**
@@ -74,7 +74,7 @@ function Practica({ cards, deFormato }: PracticaProps) {
     <section aria-labelledby="mesa-titulo">
       {/* La cabecera de las demas paginas (Mis barajas, la Comunidad…). */}
       <p className="eyebrow mb-3">Mesa</p>
-      <h1 id="mesa-titulo" className="text-3xl font-bold tracking-[-0.02em]">
+      <h1 id="mesa-titulo" className={TITULO_PAGINA}>
         Práctica en solitario
       </h1>
       <p className="text-muted mt-3 leading-relaxed">

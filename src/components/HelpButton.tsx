@@ -6,7 +6,7 @@ import { ChevronDown, CircleHelp, Sparkles, X } from "lucide-react";
 
 import { Skeleton } from "./Skeleton";
 import type { FaqSection, Segmento } from "@/lib/faq";
-import { BOTON_ICONO_LIBRE } from "@/lib/ui";
+import { BOTON_ICONO_LIBRE, TITULO_PANEL } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 /**
@@ -99,7 +99,7 @@ export function HelpButton() {
           <div className="border-line flex items-center justify-between gap-3 border-b px-5 py-3">
             <div>
               <p className="eyebrow text-[11px]">Preguntas frecuentes</p>
-              <h2 id="ayuda-titulo" className="text-xl font-semibold tracking-[-0.01em]">
+              <h2 id="ayuda-titulo" className={TITULO_PANEL}>
                 Ayuda
               </h2>
             </div>

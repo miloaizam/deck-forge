@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { DeckListView } from "@/components/decks/DeckListView";
 import { RequiereCuenta } from "@/components/nube/RequiereCuenta";
 import { DeckListSkeleton } from "@/components/Skeleton";
+import { TITULO_PAGINA } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Mis barajas",
@@ -13,7 +14,7 @@ export default function BarajasPage() {
   return (
     <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-10 sm:px-6">
       <p className="eyebrow mb-3">Mis barajas</p>
-      <h1 className="text-3xl font-bold tracking-[-0.02em]">Tus barajas guardadas</h1>
+      <h1 className={TITULO_PAGINA}>Tus barajas guardadas</h1>
       <p className="text-muted mt-3 leading-relaxed">
         Las que armaste en el constructor. Compártelas por enlace o déjalas públicas para
         que se vean en la Comunidad.

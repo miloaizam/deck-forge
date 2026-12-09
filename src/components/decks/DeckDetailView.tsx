@@ -56,6 +56,7 @@ import {
   HOVER_PELIGRO,
   PASTILLA,
   VACIO,
+  TITULO_PAGINA,
 } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -259,7 +260,7 @@ function DeckDetail({ deFormato }: DeckDetailViewProps) {
             {/* El formato va junto al titulo, en una pastilla: decide la Banlist
                 con que se mira toda la pagina. */}
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:col-start-1 sm:row-start-2">
-              <h1 className="text-3xl font-bold tracking-[-0.02em]">{deckTitle(deck)}</h1>
+              <h1 className={TITULO_PAGINA}>{deckTitle(deck)}</h1>
               <span
                 className={cn(
                   PASTILLA,

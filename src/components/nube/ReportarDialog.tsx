@@ -6,7 +6,12 @@ import { toast } from "../toast";
 import { mensajeDeError } from "./api";
 import { reportar } from "./comunidad-api";
 import { MAX_NOTA_REPORTE, MOTIVOS_REPORTE, type MotivoReporte } from "@/lib/comunidad";
-import { BOTON_CONFIRMAR, BOTON_SECUNDARIO, DECK_NOTE_FIELD } from "@/lib/ui";
+import {
+  BOTON_CONFIRMAR,
+  BOTON_SECUNDARIO,
+  DECK_NOTE_FIELD,
+  TITULO_PANEL,
+} from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 interface ReportarDialogProps {
@@ -64,7 +69,7 @@ export function ReportarDialog({ open, publicId, nombre, onClose }: ReportarDial
             .finally(() => setEnviando(false));
         }}
       >
-        <h2 id={`${id}-titulo`} className="text-lg font-bold">
+        <h2 id={`${id}-titulo`} className={TITULO_PANEL}>
           Reportar «{nombre}»
         </h2>
         <fieldset className="flex flex-col gap-1.5">
