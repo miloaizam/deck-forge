@@ -28,4 +28,6 @@ export function DiffText({ tramos }: { tramos: Tramo[] }) {
 
 export const MARCA_SALE =
   "text-danger decoration-danger/70 bg-danger/10 rounded-[3px] line-through";
-export const MARCA_ENTRA = "text-ink bg-brand-600/30 rounded-[3px] px-0.5 no-underline";
+// `accent-soft` y no un `brand-*` translucido: el violeta al 30 pesaba sobre
+// el fondo claro (DESIGN.md §2, el acento va con sus tokens).
+export const MARCA_ENTRA = "text-ink bg-accent-soft rounded-[3px] px-0.5 no-underline";
