@@ -39,7 +39,7 @@ export function CartaEjemplo({
       href={`/catalogo?q=${encodeURIComponent(carta.nombre)}`}
       prefetch={false}
       className={cn(
-        "border-line bg-panel block overflow-hidden border shadow-lg",
+        "border-line bg-panel shadow-carta block overflow-hidden border",
         CONTORNO_CARTA,
         className,
       )}

@@ -129,7 +129,7 @@ export function CintaCartas({ fijas }: { fijas: CartaCinta[] }) {
             href={`/catalogo?q=${encodeURIComponent(c.nombre)}`}
             prefetch={false}
             className={cn(
-              "rounded-card border-line bg-panel block overflow-hidden border shadow-lg",
+              "rounded-card border-line bg-panel shadow-carta block overflow-hidden border",
               CONTORNO_CARTA,
             )}
           >

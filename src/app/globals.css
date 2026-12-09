@@ -80,6 +80,9 @@
   --shadow-halo: 0 0 18px -6px rgb(124 58 237 / 0.55);
   --shadow-panel: 0 12px 32px -20px rgb(0 0 0 / 0.9);
   --color-sombra-carta: rgb(0 0 0 / 0.6);
+  /* La sombra de una carta suelta sobre la pagina (cinta, ejemplos del DAR):
+     la misma caida de la carta 3D del detalle, con su color de cada tema. */
+  --shadow-carta: 0 12px 28px -10px var(--color-sombra-carta);
 
   /* Movimiento --------------------------------------------------- */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);

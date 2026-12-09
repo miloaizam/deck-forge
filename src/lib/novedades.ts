@@ -75,6 +75,16 @@ const MESA_SALAS_VACIAS: Novedad = {
 export const NOVEDADES: Novedad[] = [
   {
     fecha: "2026-12-09",
+    version: "7.3.0",
+    tipo: "Mejora",
+    titulo: "Títulos, etiquetas y avisos con un solo estilo",
+    texto: [
+      "Los títulos de las ventanas y de los paneles, las etiquetas chicas y las cabeceras de cada tipo de carta se ven iguales en todo el sitio; antes cada página tenía su tamaño. En el detalle de una baraja y en la colección, el total de cada tipo va en la misma pastilla violeta del constructor.",
+      "Los errores al iniciar sesión o al cambiar el alias aparecen en un recuadro ámbar con su icono, y las cartas de la portada y de las reglas llevan la misma sombra.",
+    ],
+  },
+  {
+    fecha: "2026-12-09",
     version: "7.2.1",
     tipo: "Arreglo",
     titulo: "La barra de arriba entra en los teléfonos más angostos",

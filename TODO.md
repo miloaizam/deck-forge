@@ -95,20 +95,6 @@ sesión iniciada, que el preview sin Supabase no muestra:
 - **Terminado cuando:** los cinco se ven bien en el sitio publicado, o con
   `pnpm run e2e:nube` y `e2e/sala.spec.ts`.
 
-### Sesión 2 · Las constantes que faltan
-
-Varias piezas se repiten escritas a mano porque `ui.ts` no tiene su versión.
-
-- **Por dónde empezar:** `MODAL`, `TITULO_MODAL`, `TITULO_PANEL`, `ROTULO`
-  (11 px, 0,18em), `SECCION` (14 px, 0,1em), `PANEL`, `TARJETA` y
-  `AVISO_ERROR` en `ui.ts`; `shadow-carta` en `globals.css` sobre
-  `--color-sombra-carta`. Aplicarlas fuera de la mesa: ConfirmDialog,
-  ReportarDialog, CardModal (rótulos), HelpButton, CuentaView, privacidad,
-  Novedades, documentos, fe de erratas, DeckSections, ColeccionLista y los
-  errores en `text-warning` a secas (CuentaView, AliasForm, RequiereCuenta).
-- **Terminado cuando:** no queda un `tracking-[…]` ni un título de modal o
-  panel fuera de las constantes, y DESIGN §3 y §6 las nombran.
-
 ### Sesión 3 · Carga y vacío
 
 - **Por dónde empezar:** un componente `Vacio` (icono, título, texto y
@@ -128,8 +114,10 @@ Varias piezas se repiten escritas a mano porque `ui.ts` no tiene su versión.
   las cartas y pilas de `TableroMesa` y `DialogoRevelado`; `MenuMesa` con las
   clases del popover de `Select` y `despliegue`; radios sueltos a tokens; un
   solo `PANEL`; `CONTADOR`/`PASTILLA` en los contadores; una cabecera de
-  partida con el eyebrow «Mesa»; las etiquetas del lobby con `ROTULO`; el
-  dorso con `bg-forge`.
+  partida con el eyebrow «Mesa»; las etiquetas del lobby y los rótulos de
+  `MenuMesa`, `RegistroMesa` y `TableroMesa` con `ROTULO` o `SECCION`;
+  `shadow-panel` en `MenuMesa` y `shadow-carta` en el fantasma de arrastre;
+  el dorso con `bg-forge`. Las constantes ya están en `ui.ts` (sesión 2).
 - **Decisiones pendientes:** ¿token `--radius-mini: 6px` para cartas chicas?
   ¿«Solitario» pasa a secundario?
 - **Terminado cuando:** la mesa no tiene radios, sombras ni títulos fuera del

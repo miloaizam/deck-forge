@@ -32,7 +32,7 @@ export function AnatomiaCarta({ carta }: { carta: CartaDoc }) {
           loading="lazy"
           decoding="async"
           style={{ aspectRatio: CARD_RATIO }}
-          className="rounded-card border-line block w-full border shadow-lg"
+          className="rounded-card border-line shadow-carta block w-full border"
         />
         {PARTES.map((p) => (
           <span

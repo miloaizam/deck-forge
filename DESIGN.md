@@ -88,8 +88,9 @@ oscura y «Baneada» en rojo con letra blanca, iguales en los dos temas.
 - **Radios**: `rounded-chip` 11 · `card` 14 · `panel` 18 · `tile` 22 · `app` 28.
   A mayor superficie, mayor radio.
 - **Sombras**: `shadow-glow` (violeta hacia abajo, solo para lo destacado),
-  `shadow-halo` (brillo corto, para destacar dentro de una lista) y
-  `shadow-panel` (modales y menús). Nada de sombras negras duras: la
+  `shadow-halo` (brillo corto, para destacar dentro de una lista),
+  `shadow-panel` (modales y menús) y `shadow-carta` (una carta suelta sobre
+  la página: la cinta de la portada, los ejemplos del DAR). Nada de sombras negras duras: la
   profundidad sale del contraste entre superficies.
 - **Gradientes**: `bg-forge` (fondo de forja: tiles, portadas, isotipo) y
   `text-wordmark` (solo el nombre de marca y los títulos de portada).
