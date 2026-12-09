@@ -14,7 +14,8 @@ import {
 } from "@/lib/documentos";
 import { FE_DE_ERRATAS, pesoDelPdf } from "@/lib/documentos-data";
 import { wordDiff } from "@/lib/word-diff";
-import { ROTULO } from "@/lib/ui";
+import { ROTULO, TARJETA } from "@/lib/ui";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Fe de Erratas",
@@ -96,10 +97,7 @@ function Ficha({ e }: { e: Erratum }) {
   const notas = [e.nota, e.correccion].filter((n): n is string => Boolean(n));
 
   return (
-    <article
-      id={ancla(e.nombre)}
-      className="bg-panel border-line rounded-card scroll-mt-24 border p-4 sm:p-5"
-    >
+    <article id={ancla(e.nombre)} className={cn(TARJETA, "scroll-mt-24")}>
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="text-ink text-[17px] font-semibold">{e.nombre}</h3>

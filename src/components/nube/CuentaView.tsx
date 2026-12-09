@@ -22,11 +22,10 @@ import { BotonGoogle, CrearCuenta } from "./BotonGoogle";
 import { FotoControles } from "./FotoControles";
 import { borrarCuenta, salir, sincronizar, tomarVuelta, useNube } from "./nube";
 import { rutaAvatar } from "@/lib/avatar";
-import { BOTON_SECUNDARIO, ENLACE, HOVER_PELIGRO, TITULO_PANEL } from "@/lib/ui";
+import { BOTON_SECUNDARIO, ENLACE, HOVER_PELIGRO, TITULO_PANEL, PANEL } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
-const TARJETA =
-  "border-line bg-panel rounded-panel flex flex-col gap-4 border p-5 sm:p-6";
+const CAJA = `${PANEL} flex flex-col gap-4`;
 
 const HORA = new Intl.DateTimeFormat("es-CL", {
   hour: "2-digit",
@@ -73,7 +72,7 @@ export function CuentaView() {
 
   if (nube.fase === "cargando") {
     return (
-      <div aria-busy="true" className={cn(TARJETA, "mt-8 max-w-2xl")}>
+      <div aria-busy="true" className={cn(CAJA, "mt-8 max-w-2xl")}>
         <span className="sr-only">Cargando la cuenta…</span>
         <Skeleton className="h-5 w-1/3" />
         <Skeleton className="h-4 w-2/3" />
@@ -84,7 +83,7 @@ export function CuentaView() {
 
   if (nube.fase === "sin-sesion") {
     return (
-      <section className={cn(TARJETA, "mt-8 max-w-2xl")}>
+      <section className={cn(CAJA, "mt-8 max-w-2xl")}>
         <h2 className={TITULO_PANEL}>Inicia sesión</h2>
         <p className="text-muted leading-relaxed">Con tu cuenta puedes:</p>
         <ul className="text-muted -mt-2 list-disc space-y-1 pl-5 leading-relaxed">
@@ -121,10 +120,7 @@ export function CuentaView() {
   // dos; en el telefono, todo en una columna.
   return (
     <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      <section
-        aria-label="Tus datos"
-        className={cn(TARJETA, "md:col-span-2 lg:col-span-1")}
-      >
+      <section aria-label="Tus datos" className={cn(CAJA, "md:col-span-2 lg:col-span-1")}>
         <div className="flex min-w-0 items-center gap-4">
           <Avatar ruta={rutaAvatar(usuario.id, avatar)} lado={56} />
           <div className="min-w-0 flex-1">
@@ -167,12 +163,12 @@ export function CuentaView() {
         </div>
       </section>
 
-      <section className={TARJETA}>
+      <section className={CAJA}>
         <h2 className={TITULO_PANEL}>Alias</h2>
         <AliasForm actual={alias} etiquetaOculta />
       </section>
 
-      <section className={TARJETA}>
+      <section className={CAJA}>
         <h2 className={TITULO_PANEL}>Sincronización</h2>
         <div className="flex items-center gap-3" aria-live="polite">
           {sincronizando ? (

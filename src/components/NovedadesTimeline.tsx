@@ -5,7 +5,7 @@ import { ChevronDown, Megaphone, Sparkles, TrendingUp, Wrench } from "lucide-rea
 import type { LucideIcon } from "lucide-react";
 
 import { NOVEDADES, type Novedad, type TipoNovedad } from "@/lib/novedades";
-import { BOTON_SECUNDARIO, PASTILLA, TITULO_PANEL } from "@/lib/ui";
+import { BOTON_SECUNDARIO, PASTILLA, TITULO_PANEL, TARJETA } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 /**
@@ -94,8 +94,9 @@ export function NovedadesTimeline() {
                     // a la primera entrada nueva.
                     tabIndex={-1}
                     className={cn(
-                      "aparece bg-panel rounded-card border p-4 sm:p-5",
-                      ultima ? "border-brand-500 shadow-halo" : "border-line",
+                      TARJETA,
+                      "aparece",
+                      ultima && "border-brand-500 shadow-halo",
                     )}
                   >
                     <div className="flex flex-wrap items-center gap-2">

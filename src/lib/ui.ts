@@ -215,6 +215,18 @@ export const VACIO =
   "border-line rounded-panel border border-dashed px-6 py-16 text-center";
 
 /**
+ * Un bloque grande de una vista: el analisis de una baraja, cada documento,
+ * las cajas de Cuenta. `rounded-panel` y aire de 20 a 24 px.
+ */
+export const PANEL = "border-line bg-panel rounded-panel border p-5 sm:p-6";
+
+/**
+ * Un bloque de una lista, un escalon bajo el panel: cada novedad, cada
+ * errata, un caso del DAR. `rounded-card` y aire de 16 a 20 px.
+ */
+export const TARJETA = "border-line bg-panel rounded-card border p-4 sm:p-5";
+
+/**
  * La caja de todo `<dialog>`: superficie, sombra, entrada con `panel-anim` y
  * el fondo oscurecido y borroso. Cada uno suma su forma (centrado, de lado o
  * desde abajo), su direccion de entrada y el lado del borde.

@@ -57,6 +57,7 @@ import {
   PASTILLA,
   VACIO,
   TITULO_PAGINA,
+  PANEL,
 } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -66,8 +67,7 @@ interface DeckDetailViewProps {
 }
 
 /** Las dos tarjetas de analisis del final: mano de prueba y curva. */
-const PANEL_ANALISIS =
-  "border-line bg-panel rounded-panel flex flex-col border p-5 sm:p-6";
+const PANEL_ANALISIS = `${PANEL} flex flex-col`;
 
 /**
  * Muestra una baraja, sea tuya (`?m=`), de un enlace compartido (`#d=`, o

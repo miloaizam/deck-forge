@@ -6,7 +6,8 @@ import { DocumentActions } from "@/components/documentos/DocumentActions";
 import { DOCUMENTOS, type Documento } from "@/lib/documentos";
 import { cartasDelDar, conceptosDelDar, reglasDelDar } from "@/lib/dar";
 import { BANLISTS, DAR, FE_DE_ERRATAS, pesoDelPdf } from "@/lib/documentos-data";
-import { TITULO_PAGINA, TITULO_PANEL } from "@/lib/ui";
+import { TITULO_PAGINA, TITULO_PANEL, PANEL } from "@/lib/ui";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Documentos",
@@ -112,10 +113,7 @@ function Tarjeta({
   const peso = pesoDelPdf(doc);
   const id = `doc-${doc.ruta.split("/").at(-1)}`;
   return (
-    <section
-      aria-labelledby={id}
-      className="aparece bg-panel border-line rounded-panel flex flex-col border p-5 sm:p-6"
-    >
+    <section aria-labelledby={id} className={cn(PANEL, "aparece flex flex-col")}>
       <div className="flex items-center gap-3">
         <span className="bg-accent-soft text-accent rounded-chip inline-flex size-10 items-center justify-center">
           {icono}

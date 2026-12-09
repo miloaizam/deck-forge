@@ -226,8 +226,8 @@ Un botón de icono lleva **`aria-label` y `title`**. Un botón con texto
 |---|---|---|
 | Pastilla | `PASTILLA` | estado de la baraja (con el tinte del estado), tipo, raza, «Pública» (`accent-soft`), «Oculta por moderación» (`warning-soft`) |
 | Contador | `CONTADOR` | número blanco sobre violeta |
-| Panel | `bg-panel rounded-panel border border-line p-5 sm:p-6` | tarjetas de análisis y de documento, panel del constructor |
-| Tarjeta | `bg-panel rounded-card border border-line p-4 sm:p-5` | novedades, erratas, filas |
+| Panel | `PANEL` | tarjetas de análisis y de documento, cajas de Cuenta, panel del constructor |
+| Tarjeta | `TARJETA` | novedades, erratas, casos del DAR |
 | Tarjeta de baraja | `rounded-panel`; toda la tarjeta es un enlace (`::after` del título) | Mis barajas, Comunidad |
 | Estado de baraja | `DeckIssues` | caja, barra, título y lista en **un solo tono** |
 | Aviso en línea | `AVISO_EN_LINEA` | algo que espera una decisión (borrador) |
