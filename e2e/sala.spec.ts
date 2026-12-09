@@ -643,6 +643,7 @@ async function jugarADefensa(a: Page, b: Page, enDefensa: number): Promise<strin
   const jugada = zona(a, "Mano").getByRole("button").first();
   const nombre = (await jugada.getAttribute("aria-label")) ?? "";
   await jugada.click();
+  await a.getByRole("menuitem", { name: "Mandar a…" }).click();
   await a.getByRole("menuitem", { name: "Línea de Defensa" }).click();
   const total = `${enDefensa} carta${enDefensa === 1 ? "" : "s"}`;
   await expect(zona(b, "Línea de Defensa de Anfitrión")).toHaveAttribute(
@@ -677,6 +678,7 @@ test("dos cuentas se encuentran en una sala, eligen baraja y una tercera no entr
   const jugada = zona(a, "Mano").getByRole("button").first();
   const nombreJugada = await jugada.getAttribute("aria-label");
   await jugada.click();
+  await a.getByRole("menuitem", { name: "Mandar a…" }).click();
   await a.getByRole("menuitem", { name: "Línea de Defensa" }).click();
   const defensaDeA = zona(b, "Línea de Defensa de Anfitrión");
   await expect(defensaDeA).toHaveAttribute(

@@ -130,6 +130,7 @@ test("un turno en la mesa de practica, moviendo cartas", async ({ page }, info) 
 
   // Atacar con el menu de la carta, que es lo que usa el teclado.
   await zona(page, "Línea de Defensa").getByRole("button").first().click();
+  await page.getByRole("menuitem", { name: "Mandar a…" }).click();
   await page.getByRole("menuitem", { name: "Línea de Ataque" }).click();
   await expect(zona(page, "Línea de Ataque")).toHaveAttribute(
     "aria-label",
@@ -148,6 +149,7 @@ test("un turno en la mesa de practica, moviendo cartas", async ({ page }, info) 
 
   // Muere en batalla: al Cementerio, y se ve al abrirlo.
   await atacante.click();
+  await page.getByRole("menuitem", { name: "Mandar a…" }).click();
   await page.getByRole("menuitem", { name: "Cementerio" }).click();
   await page.getByRole("button", { name: "Ver Cementerio, 1 carta" }).click();
   await expect(page.getByRole("heading", { name: "Cementerio (1)" })).toBeVisible();
@@ -236,6 +238,7 @@ test("mirar, buscar, barajar desde el Cementerio, marcas, turno y registro", asy
 
   // Marcas: un contador de Honor y +2 de Fuerza, y limpiar la Fuerza.
   await zona(page, "Mano").getByRole("button").first().click();
+  await page.getByRole("menuitem", { name: "Mandar a…" }).click();
   await page.getByRole("menuitem", { name: "Línea de Defensa" }).click();
   await zona(page, "Línea de Defensa").getByRole("button").first().click();
   await page.getByRole("menuitem", { name: "Marcas…" }).click();

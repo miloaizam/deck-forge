@@ -97,13 +97,10 @@ sesión iniciada, que el preview sin Supabase no muestra:
 
 ### Sesión 7 · Uso de la mesa
 
-- **Por dónde empezar:** iconos distintos para Mulligan y Barajar (y para
-  Robar y Mulligan en `HandTester`); resaltar la zona de destino al arrastrar
-  y avisar al soltar fuera; nombre y `title` en los contadores H/C/A/G;
-  tabindex móvil con flechas en el tablero; `toast` con la moneda y el turno;
-  «Mandar a» en un submenú; «Pasar turno» como único primario; un solo
-  «Salir por ahora»; flechas arriba y abajo en «Subir/Bajar»; guardar la
-  nota al cerrar las marcas; «Castillo del rival».
+- **Por dónde empezar:** resaltar con el anillo de marca la zona bajo el
+  cursor al arrastrar (sin aviso al soltar fuera); `toast` con el resultado
+  de cada moneda y «Tu turno.» solo cuando el rival lo pasa; tabindex móvil
+  con flechas en el tablero.
 - **Terminado cuando:** con e2e de la mesa y prueba a mano con teclado.
 
 ### Sesión 8 · Uso en el resto

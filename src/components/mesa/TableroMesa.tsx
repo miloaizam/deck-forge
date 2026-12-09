@@ -263,10 +263,13 @@ export function TableroMesa({
     };
   }, [altoTotal, rivalPresente]);
 
-  /** Las acciones de una carta: lo mismo que el arrastre, y algo mas. */
-  function itemsDeCarta(uid: string): ItemMenu[] {
+  /**
+   * Las acciones de una carta: lo mismo que el arrastre, y algo mas. `x` e
+   * `y` son donde se abre: los menus que la reemplazan se abren ahi mismo
+   * (leer `menu` aqui daba el estado anterior a abrirlo).
+   */
+  function itemsDeCarta(uid: string, x: number, y: number): ItemMenu[] {
     const f = mesa.fichas[uid];
-    const donde = ubicar(mesa, uid);
     const items: ItemMenu[] = [
       {
         etiqueta: "Ver carta",
@@ -292,9 +295,46 @@ export function TableroMesa({
         });
       }
     }
+    // Los destinos van en un menu aparte, que reemplaza a este en su sitio,
+    // como las anexadas: juntos eran ~15 filas y se salian de la pantalla.
+    items.push({
+      etiqueta: "Mandar a…",
+      accion: () =>
+        setMenu({
+          x,
+          y,
+          titulo: `Mandar ${nombre(uid)} a`,
+          items: [
+            {
+              etiqueta: "‹ Volver",
+              accion: () => abrirMenuCarta(uid, x, y),
+              mantiene: true,
+            },
+            ...destinosDe(uid),
+          ],
+        }),
+      mantiene: true,
+    });
+    const colgadas = dependientes(mesa, uid);
+    if (colgadas.length > 0) {
+      items.push({ separador: "Anexadas y debajo" });
+      for (const d of colgadas) {
+        items.push({
+          etiqueta: `${nombre(d.uid)}…`,
+          accion: () => abrirMenuCarta(d.uid, x, y),
+          mantiene: true,
+        });
+      }
+    }
+    return items;
+  }
+
+  /** Las zonas a las que se puede mandar una carta, menos la suya. */
+  function destinosDe(uid: string): ItemMenu[] {
+    const donde = ubicar(mesa, uid);
     // En juego, a las zonas de su lado; fuera del juego va con su dueno igual.
-    const lado = f.controlador;
-    items.push({ separador: "Mandar a" });
+    const lado = mesa.fichas[uid].controlador;
+    const items: ItemMenu[] = [];
     for (const zona of DESTINOS) {
       if (zona === donde?.zona) continue;
       if (zona === "castillo") {
@@ -316,22 +356,11 @@ export function TableroMesa({
         });
       }
     }
-    const colgadas = dependientes(mesa, uid);
-    if (colgadas.length > 0) {
-      items.push({ separador: "Anexadas y debajo" });
-      for (const d of colgadas) {
-        items.push({
-          etiqueta: `${nombre(d.uid)}…`,
-          accion: () => abrirMenuCarta(d.uid, menu?.x ?? 0, menu?.y ?? 0),
-          mantiene: true,
-        });
-      }
-    }
     return items;
   }
 
   function abrirMenuCarta(uid: string, x: number, y: number) {
-    setMenu({ x, y, titulo: nombre(uid), items: itemsDeCarta(uid) });
+    setMenu({ x, y, titulo: nombre(uid), items: itemsDeCarta(uid, x, y) });
   }
 
   function abrirMenuCastillo(x: number, y: number) {
