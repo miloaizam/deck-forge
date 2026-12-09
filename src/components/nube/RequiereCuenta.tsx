@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { useSyncExternalStore, type ReactNode } from "react";
-import { CircleUser } from "lucide-react";
+import { CircleAlert, CircleUser } from "lucide-react";
 
 import { useDecks } from "../decks/use-decks";
 import { BotonGoogle, CrearCuenta } from "./BotonGoogle";
 import { useNube } from "./nube";
 import { useConCuenta } from "./use-con-cuenta";
 import { estaVacia, getColeccionSnapshot } from "@/lib/coleccion";
-import { ENLACE, TITULO_PANEL } from "@/lib/ui";
+import { ENLACE, TITULO_PANEL, AVISO_ERROR } from "@/lib/ui";
 
 function subscribeHash(cb: () => void): () => void {
   window.addEventListener("hashchange", cb);
@@ -97,7 +97,8 @@ function PideCuenta({ para, error }: { para: string; error: string | null }) {
         </p>
       )}
       {error && (
-        <p role="alert" className="text-warning text-sm">
+        <p role="alert" className={AVISO_ERROR}>
+          <CircleAlert size={14} aria-hidden="true" className="mt-0.5 shrink-0" />
           {error}
         </p>
       )}

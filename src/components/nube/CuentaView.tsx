@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
+  CircleAlert,
   CloudAlert,
   CloudCheck,
   CloudSync,
@@ -22,7 +23,14 @@ import { BotonGoogle, CrearCuenta } from "./BotonGoogle";
 import { FotoControles } from "./FotoControles";
 import { borrarCuenta, salir, sincronizar, tomarVuelta, useNube } from "./nube";
 import { rutaAvatar } from "@/lib/avatar";
-import { BOTON_SECUNDARIO, ENLACE, HOVER_PELIGRO, TITULO_PANEL, PANEL } from "@/lib/ui";
+import {
+  BOTON_SECUNDARIO,
+  ENLACE,
+  HOVER_PELIGRO,
+  TITULO_PANEL,
+  PANEL,
+  AVISO_ERROR,
+} from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 const CAJA = `${PANEL} flex flex-col gap-4`;
@@ -93,7 +101,8 @@ export function CuentaView() {
           <li>Publicar barajas en la Comunidad y dar like.</li>
         </ul>
         {nube.error && (
-          <p role="alert" className="text-warning text-sm">
+          <p role="alert" className={AVISO_ERROR}>
+            <CircleAlert size={14} aria-hidden="true" className="mt-0.5 shrink-0" />
             {nube.error}
           </p>
         )}

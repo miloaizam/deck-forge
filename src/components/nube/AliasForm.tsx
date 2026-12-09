@@ -1,10 +1,11 @@
 "use client";
 
 import { useId, useState } from "react";
+import { CircleAlert } from "lucide-react";
 
 import { toast } from "../toast";
 import { ALIAS_VALIDO, guardarAlias } from "./nube";
-import { BOTON_PRIMARIO_COMPACTO, TEXT_FIELD } from "@/lib/ui";
+import { BOTON_PRIMARIO_COMPACTO, TEXT_FIELD, AVISO_ERROR } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 const ERRORES = {
@@ -90,7 +91,8 @@ export function AliasForm({
         </button>
       </div>
       {error ? (
-        <p id={`${id}-error`} role="alert" className="text-warning text-[13px]">
+        <p id={`${id}-error`} role="alert" className={AVISO_ERROR}>
+          <CircleAlert size={14} aria-hidden="true" className="mt-0.5 shrink-0" />
           {error}
         </p>
       ) : (

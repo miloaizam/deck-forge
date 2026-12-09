@@ -210,6 +210,13 @@ export const ENLACE =
 export const AVISO_EN_LINEA =
   "aparece border-brand-500/50 bg-accent-soft rounded-card flex flex-wrap items-start gap-3 border p-3.5 text-[13px]";
 
+/**
+ * Un error en linea (`role="alert"`): tinte ambar e icono `CircleAlert` de 14
+ * delante, para que no se lea como un texto mas del formulario.
+ */
+export const AVISO_ERROR =
+  "aparece bg-warning-soft text-warning rounded-card flex items-start gap-2 px-3 py-2.5 text-[13px]";
+
 /** El estado vacio de una lista: caja punteada con un titulo y una salida. */
 export const VACIO =
   "border-line rounded-panel border border-dashed px-6 py-16 text-center";

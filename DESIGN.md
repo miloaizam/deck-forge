@@ -231,6 +231,7 @@ Un botón de icono lleva **`aria-label` y `title`**. Un botón con texto
 | Tarjeta de baraja | `rounded-panel`; toda la tarjeta es un enlace (`::after` del título) | Mis barajas, Comunidad |
 | Estado de baraja | `DeckIssues` | caja, barra, título y lista en **un solo tono** |
 | Aviso en línea | `AVISO_EN_LINEA` | algo que espera una decisión (borrador) |
+| Error en línea | `AVISO_ERROR` + `CircleAlert` de 14 | un error con `role="alert"` junto a lo que falló (alias, inicio de sesión) |
 | Aviso flotante | `toast()` → `Toaster` | filete e icono del tono, barra de tiempo; se detiene con el cursor |
 | Vacío | `VACIO` | caja punteada con su salida en `ENLACE` |
 | Modal | `MODAL` + su forma; `MODAL_CHICO` el centrado | detalle, confirmar, reportar, ayuda, hoja; el título en `TITULO_PANEL` |
