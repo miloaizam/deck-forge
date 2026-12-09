@@ -72,7 +72,20 @@ const MESA_SALAS_VACIAS: Novedad = {
   ],
 };
 
+/** La mesa con las piezas del resto del sitio (sesion 4 de coherencia visual). */
+const MESA_PIEZAS: Novedad = {
+  fecha: "2026-12-09",
+  version: "7.5.0",
+  tipo: "Mejora",
+  titulo: "La Mesa se ve como el resto de DeckForge",
+  texto: [
+    "Las ventanas de mirar, buscar y marcar se abren como las demás ventanas del sitio, el menú de una carta es como la lista de un filtro y las cartas del tablero se levantan un poco al apuntarlas, como en el catálogo. La carta que arrastras lleva sombra.",
+    "En partida, arriba dice «Mesa», como en las demás páginas. En el lobby, «Crear sala» es el botón principal y «Solitario» queda a su lado como secundario.",
+  ],
+};
+
 export const NOVEDADES: Novedad[] = [
+  ...(MESA_ACTIVA ? [MESA_PIEZAS] : []),
   {
     fecha: "2026-12-09",
     version: "7.4.0",

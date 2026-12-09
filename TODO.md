@@ -77,7 +77,7 @@ inicio del teléfono como una app.
 
 Sale de la auditoría visual del 09-12-2026 (código en `779ce8d` y recorrido
 del sitio publicado). Va por sesiones, en orden: cada una deja el sitio
-revisable. Las sesiones 4 a 6 esperan decisiones del dueño, que van anotadas
+revisable. Las sesiones 5 y 6 esperan decisiones del dueño, que van anotadas
 en cada una; no se toman solas (CLAUDE.md §5).
 
 ### Sesión 1 · Probar con cuenta lo que ya se arregló
@@ -94,21 +94,6 @@ sesión iniciada, que el preview sin Supabase no muestra:
 - recargar una sala estando listo: debe volver a mostrar la baraja.
 - **Terminado cuando:** los cinco se ven bien en el sitio publicado, o con
   `pnpm run e2e:nube` y `e2e/sala.spec.ts`.
-
-### Sesión 4 · La mesa con las piezas de la casa
-
-- **Por dónde empezar:** `VentanaMesa` sobre `MODAL`; `CONTORNO_CARTA` en
-  las cartas y pilas de `TableroMesa` y `DialogoRevelado`; `MenuMesa` con las
-  clases del popover de `Select` y `despliegue`; radios sueltos a tokens; un
-  solo `PANEL`; `CONTADOR`/`PASTILLA` en los contadores; una cabecera de
-  partida con el eyebrow «Mesa»; las etiquetas del lobby y los rótulos de
-  `MenuMesa`, `RegistroMesa` y `TableroMesa` con `ROTULO` o `SECCION`;
-  `shadow-panel` en `MenuMesa` y `shadow-carta` en el fantasma de arrastre;
-  el dorso con `bg-forge`. Las constantes ya están en `ui.ts` (sesión 2).
-- **Decisiones pendientes:** ¿token `--radius-mini: 6px` para cartas chicas?
-  ¿«Solitario» pasa a secundario?
-- **Terminado cuando:** la mesa no tiene radios, sombras ni títulos fuera del
-  sistema.
 
 ### Sesión 5 · Piezas sueltas
 

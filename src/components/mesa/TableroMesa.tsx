@@ -909,7 +909,7 @@ export function TableroMesa({
             {fantasma && (
               <div
                 aria-hidden="true"
-                className="border-brand-500 rounded-mini pointer-events-none absolute z-50 overflow-hidden border-2 shadow-2xl"
+                className="border-brand-500 rounded-mini shadow-carta pointer-events-none absolute z-50 overflow-hidden border-2"
                 style={{
                   left: (fantasma.x ?? 0) - CARTA_W / 2,
                   top: (fantasma.y ?? 0) - CARTA_H / 2,
