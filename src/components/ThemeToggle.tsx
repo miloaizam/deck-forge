@@ -2,7 +2,7 @@
 
 import { Moon, Sun } from "lucide-react";
 
-import { THEME_KEY } from "@/lib/theme";
+import { THEME_COLOR, THEME_KEY } from "@/lib/theme";
 import { BOTON_ICONO_LIBRE } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -23,6 +23,10 @@ export function ThemeToggle() {
     } else {
       root.dataset.theme = "light";
     }
+
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", claro ? THEME_COLOR.oscuro : THEME_COLOR.claro);
 
     // localStorage puede fallar (ventana privada, cookies bloqueadas): que el
     // tema no persista es aceptable, que reviente la pagina no.

@@ -4,7 +4,7 @@ import Script from "next/script";
 
 import { spaceGrotesk } from "@/lib/fonts";
 import { DECKS_KEY } from "@/lib/deck-storage";
-import { THEME_KEY } from "@/lib/theme";
+import { THEME_COLOR, THEME_KEY } from "@/lib/theme";
 import { ENLACE } from "@/lib/ui";
 import "./globals.css";
 
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0D0B14",
+  themeColor: THEME_COLOR.oscuro,
   colorScheme: "dark",
 };
 
@@ -53,7 +53,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Aplica el tema guardado antes del primer pintado, para que la
             pagina no aparezca oscura y salte a clara. */}
         <Script id="tema" strategy="beforeInteractive">
-          {`try{if(localStorage.getItem(${JSON.stringify(THEME_KEY)})==="light")document.documentElement.dataset.theme="light"}catch(e){}` +
+          {/* Con el claro, tambien la barra del navegador: el <meta> puede no
+              existir todavia, asi que se repite al terminar de leer el HTML. */}
+          {`try{if(localStorage.getItem(${JSON.stringify(THEME_KEY)})==="light"){document.documentElement.dataset.theme="light";var c=function(){var t=document.querySelector('meta[name="theme-color"]');t&&t.setAttribute("content",${JSON.stringify(THEME_COLOR.claro)})};c();document.addEventListener("DOMContentLoaded",c)}}catch(e){}` +
             // Si no hay barajas guardadas, Mis barajas pinta su aviso de
             // vacio desde el HTML en vez del esqueleto (globals.css). Lee el
             // sobre como `parseDecks`: `{ mazos: [...] }` o un arreglo suelto.
