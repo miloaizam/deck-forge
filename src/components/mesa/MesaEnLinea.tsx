@@ -65,6 +65,8 @@ import {
   ENLACE,
   HOVER_AVISO,
   HOVER_PELIGRO,
+  TITULO_PANEL,
+  CODIGO_SALA,
 } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -466,8 +468,15 @@ function Conectada({
   );
   const cabecera = (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-      <h1 className="text-ink mr-auto text-lg font-bold">
-        Sala <span className="font-mono tracking-[0.15em]">{codigo}</span>{" "}
+      {/* El eyebrow de las demas paginas; el titulo, un escalon mas chico
+          que el de una pagina, para no quitarle alto al tablero. */}
+      <p className="eyebrow w-full">
+        <Link href="/mesa/" className="hover:text-ink">
+          Mesa
+        </Link>
+      </p>
+      <h1 className={cn(TITULO_PANEL, "mr-auto")}>
+        Sala <span className={CODIGO_SALA}>{codigo}</span>{" "}
         <span className="text-muted text-[14px] font-normal">
           · {NOMBRE_FORMATO[formato]} · {nombres[lado]} contra {nombres[rival]}
         </span>

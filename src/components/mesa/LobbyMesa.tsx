@@ -24,10 +24,13 @@ import {
   BOTON_SECUNDARIO,
   TEXT_FIELD,
   TITULO_PAGINA,
+  PANEL,
+  TITULO_PANEL,
+  CODIGO_SALA,
 } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
-const PANEL = "border-line bg-panel rounded-panel flex flex-col gap-4 border p-5 sm:p-6";
+const CAJA = `${PANEL} flex flex-col gap-4`;
 
 /**
  * La entrada de la mesa: crear una sala (formato y mejor de 3 o 5), unirse
@@ -107,8 +110,8 @@ export function LobbyMesa({ codigoInicial }: { codigoInicial: string | null }) {
         )}
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <div className={PANEL}>
-            <h2 className="text-ink text-lg font-bold">Crear una sala</h2>
+          <div className={CAJA}>
+            <h2 className={TITULO_PANEL}>Crear una sala</h2>
             <Select
               label="Formato"
               requerido
@@ -144,13 +147,13 @@ export function LobbyMesa({ codigoInicial }: { codigoInicial: string | null }) {
           </div>
 
           <form
-            className={PANEL}
+            className={CAJA}
             onSubmit={(e) => {
               e.preventDefault();
               void unirse();
             }}
           >
-            <h2 className="text-ink text-lg font-bold">Unirse con un código</h2>
+            <h2 className={TITULO_PANEL}>Unirse con un código</h2>
             <label className="flex flex-col gap-1.5">
               <span className="text-muted text-[13px]">Código de la sala</span>
               <input
@@ -161,7 +164,7 @@ export function LobbyMesa({ codigoInicial }: { codigoInicial: string | null }) {
                 autoCapitalize="characters"
                 spellCheck={false}
                 placeholder="ABC234"
-                className={cn(TEXT_FIELD, "font-mono text-lg tracking-[0.2em] uppercase")}
+                className={cn(TEXT_FIELD, CODIGO_SALA, "text-lg uppercase")}
               />
             </label>
             <button
@@ -175,8 +178,8 @@ export function LobbyMesa({ codigoInicial }: { codigoInicial: string | null }) {
           </form>
 
           {/* Tercera columna desde lg; en md, a todo el ancho bajo las dos. */}
-          <div className={cn(PANEL, "md:col-span-2 lg:col-span-1")}>
-            <h2 className="text-ink text-lg font-bold">Tus salas abiertas</h2>
+          <div className={cn(CAJA, "md:col-span-2 lg:col-span-1")}>
+            <h2 className={TITULO_PANEL}>Tus salas abiertas</h2>
             {salas === null ? (
               // La forma de la lista de salas: dos filas del alto de cada enlace.
               <div aria-busy="true" className="flex flex-col gap-2">
@@ -197,7 +200,9 @@ export function LobbyMesa({ codigoInicial }: { codigoInicial: string | null }) {
                         "h-auto w-full flex-wrap justify-between gap-y-1 py-3",
                       )}
                     >
-                      <span className="text-ink flex items-center gap-2 font-mono tracking-[0.15em]">
+                      <span
+                        className={cn(CODIGO_SALA, "text-ink flex items-center gap-2")}
+                      >
                         <DoorOpen size={16} aria-hidden="true" className="text-accent" />
                         {s.codigo}
                       </span>

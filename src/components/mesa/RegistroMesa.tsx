@@ -4,6 +4,7 @@ import { ScrollText } from "lucide-react";
 
 import type { EntradaRegistro } from "@/lib/mesa/table";
 import { cn } from "@/lib/utils";
+import { ROTULO } from "@/lib/ui";
 
 interface RegistroMesaProps {
   registro: EntradaRegistro[];
@@ -54,10 +55,7 @@ export function RegistroMesa({
       )}
     >
       <div className="border-line flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b px-3 py-2">
-        <h2
-          id="mesa-registro"
-          className="text-muted flex items-center gap-2 text-[12px] font-bold tracking-[0.08em] uppercase"
-        >
+        <h2 id="mesa-registro" className={cn(ROTULO, "flex items-center gap-2")}>
           <ScrollText size={14} aria-hidden="true" className="text-accent" />
           Registro
         </h2>

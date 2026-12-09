@@ -4,6 +4,7 @@ import { Avatar } from "../nube/Avatar";
 import { enLaSala, miLado, nombreEnSala, type Sala } from "@/lib/mesa/sala";
 import { victoriasParaGanar } from "@/lib/mesa/serie";
 import { cn } from "@/lib/utils";
+import { PANEL } from "@/lib/ui";
 
 type Modo =
   /** Antes del primer juego: cada uno elige su baraja. */
@@ -18,8 +19,6 @@ interface EnfrentamientoProps {
   recibida: number;
   modo: Modo;
 }
-
-const PANEL = "border-line bg-panel rounded-panel border p-5 sm:p-6";
 
 /**
  * Los dos jugadores frente a frente: su foto, su nombre, como van y si tienen

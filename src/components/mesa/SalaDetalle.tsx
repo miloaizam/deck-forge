@@ -48,6 +48,9 @@ import {
   BOTON_SECUNDARIO,
   ENLACE,
   HOVER_PELIGRO,
+  TITULO_PAGINA,
+  TITULO_PANEL,
+  CODIGO_SALA,
 } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -220,12 +223,12 @@ function SalaTerminada({ sala, uid }: { sala: Sala; uid: string }) {
       ) : (
         <Flag size={40} aria-hidden="true" className="text-muted" />
       )}
-      <h1 id="sala-titulo" className="text-ink text-2xl font-bold tabular-nums">
+      <h1 id="sala-titulo" className={cn(TITULO_PAGINA, "tabular-nums")}>
         {titulo}
       </h1>
       {porque && <p className="text-muted text-[15px]">{porque}</p>}
       <p className="text-muted text-[14px]">
-        Sala <span className="font-mono tracking-[0.15em]">{sala.codigo}</span> ·{" "}
+        Sala <span className={CODIGO_SALA}>{sala.codigo}</span> ·{" "}
         {NOMBRE_FORMATO[sala.formato]} · al mejor de {sala.mejor_de}
       </p>
       <Link href="/mesa/" className={cn(BOTON_PRIMARIO, "mt-2")}>
@@ -399,9 +402,7 @@ function SalaAbierta({
           {/* Como Mis barajas: el titulo y, a su altura, el boton de la accion. */}
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 className="text-ink text-xl font-semibold tracking-[-0.01em]">
-                Tu baraja
-              </h2>
+              <h2 className={TITULO_PANEL}>Tu baraja</h2>
               <p className="text-muted mt-1 text-[14px]">
                 {listo
                   ? `Estás listo. Esperando a ${lado === "a" ? "tu rival" : "quien creó la sala"}.`

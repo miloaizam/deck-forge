@@ -41,6 +41,7 @@ import {
   BOTON_PRIMARIO_COMPACTO,
   BOTON_SECUNDARIO_COMPACTO,
   CONTORNO_CARTA,
+  ROTULO,
 } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 import {
@@ -55,7 +56,7 @@ import {
 const CARTA_W = 100;
 const CARTA_H = 143;
 /** Alto del rotulo de cada zona, sobre las cartas. */
-const ROTULO = 26;
+const ALTO_ROTULO = 26;
 
 interface Caja {
   x: number;
@@ -629,7 +630,13 @@ export function TableroMesa({
         )}
         style={{ left: caja.x, top: caja.y, width: caja.w, height: caja.h }}
       >
-        <p className="text-muted bg-panel/90 pointer-events-none absolute top-1 left-1.5 z-10 rounded px-1 text-[12px] font-bold tracking-[0.08em] uppercase">
+        <p
+          // A 12 px y no a 11: la mesa se dibuja escalada, y a 11 no se lee.
+          className={cn(
+            ROTULO,
+            "bg-panel/90 pointer-events-none absolute top-1 left-1.5 z-10 rounded px-1 text-[12px] font-semibold",
+          )}
+        >
           {rotulo}
           <span className="ml-1.5 font-normal tabular-nums">{lista.length}</span>
         </p>
@@ -644,7 +651,7 @@ export function TableroMesa({
                 style={{
                   left:
                     8 + i * Math.min(40, (caja.w - 60) / Math.max(1, lista.length - 1)),
-                  top: ROTULO,
+                  top: ALTO_ROTULO,
                   width: 36,
                   height: 51,
                 }}
@@ -657,7 +664,7 @@ export function TableroMesa({
               fichaEnMesa(
                 uid,
                 izquierdaEnFila(i, lista.length, caja.w),
-                ROTULO + (caja.h - ROTULO - CARTA_H) / 2,
+                ALTO_ROTULO + (caja.h - ALTO_ROTULO - CARTA_H) / 2,
                 girada,
               ),
             )}
@@ -670,7 +677,7 @@ export function TableroMesa({
   function pila(zona: Zona, izquierda: number, j: Jugador, girada: boolean) {
     const lista = j.zonas[zona];
     const propia = j.id === YO;
-    const arriba = ROTULO + (CAJAS[zona].h - ROTULO - CARTA_H) / 2;
+    const arriba = ALTO_ROTULO + (CAJAS[zona].h - ALTO_ROTULO - CARTA_H) / 2;
     const hueco = { left: izquierda, top: arriba, width: CARTA_W, height: CARTA_H };
     if (lista.length === 0) {
       return (

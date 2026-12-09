@@ -41,6 +41,9 @@ export const SECCION = "text-ink text-sm font-bold tracking-[0.1em] uppercase";
  */
 export const ROTULO = "text-muted text-[11px] tracking-[0.18em] uppercase";
 
+/** El codigo de una sala de la mesa: monoespaciado y abierto, para dictarlo. */
+export const CODIGO_SALA = "font-mono tracking-[0.15em]";
+
 /**
  * Campo de texto de una linea: el buscador del catalogo y el nombre de la baraja.
  *

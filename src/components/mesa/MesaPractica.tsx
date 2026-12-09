@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useState } from "react";
 import { ArrowLeftRight, RotateCcw } from "lucide-react";
 
@@ -9,7 +10,8 @@ import { apply, type Accion } from "@/lib/mesa/apply";
 import { newTable } from "@/lib/mesa/setup";
 import type { Mesa } from "@/lib/mesa/table";
 import type { Card, Deck } from "@/lib/types";
-import { BOTON_SECUNDARIO } from "@/lib/ui";
+import { BOTON_SECUNDARIO, TITULO_PANEL } from "@/lib/ui";
+import { cn } from "@/lib/utils";
 
 /** El unico jugador de la practica. */
 const YO = "yo";
@@ -37,7 +39,12 @@ export function MesaPractica({ deck, cartas, onCambiarBaraja }: MesaPracticaProp
       formato={deck.formato}
       cabecera={
         <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-ink mr-auto truncate text-lg font-bold">
+          <p className="eyebrow w-full">
+            <Link href="/mesa/" className="hover:text-ink">
+              Mesa
+            </Link>
+          </p>
+          <h1 className={cn(TITULO_PANEL, "mr-auto truncate")}>
             Práctica: {deckTitle(deck)}
           </h1>
           <button

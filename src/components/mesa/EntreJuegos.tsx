@@ -50,10 +50,10 @@ import {
   BOTON_SECUNDARIO,
   BOTON_SECUNDARIO_COMPACTO,
   HOVER_PELIGRO,
+  PANEL,
+  TITULO_PANEL,
 } from "@/lib/ui";
 import { cn } from "@/lib/utils";
-
-const PANEL = "border-line bg-panel rounded-panel border p-5 sm:p-6";
 
 /** Los 2 minutos que el anexo 1 del DAR da para el cambio en torneo. */
 const TIEMPO_SIDE_MS = 120_000;
@@ -371,12 +371,12 @@ export function EntreJuegos({
       <div className="grid items-stretch gap-4 lg:grid-cols-3">
         {/* Por encima de lo que venga despues: sus desplegables caen sobre ello. */}
         <div className={cn(PANEL, "relative z-10 lg:col-span-2")}>
-          <h2 className="text-ink text-lg font-bold">Cambios con el Mazo de Soporte</h2>
+          <h2 className={TITULO_PANEL}>Cambios con el Mazo de Soporte</h2>
           {side}
         </div>
 
         <div className={cn(PANEL, "flex flex-col gap-4")}>
-          <h2 className="text-ink text-lg font-bold">Juego {juego}</h2>
+          <h2 className={TITULO_PANEL}>Juego {juego}</h2>
           <div className="text-[14px]">
             {/* Como va el rival lo dice la banda de arriba. */}
             <p className="text-muted">

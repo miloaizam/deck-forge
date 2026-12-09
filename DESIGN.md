@@ -122,6 +122,7 @@ contorno (un enlace de la navbar) solo aclara su color. Un contenedor con
 | Botón | 13 px | 400 / 500 | 500 en el principal |
 | Cuerpo | 15–17 px | 400 | `leading-relaxed`, máximo 54 caracteres por línea |
 | Metadato | 13 px | 400 | `muted` |
+| Código de sala | el del texto | 400 | `CODIGO_SALA` (monoespaciado y abierto, para dictarlo) |
 
 Las cifras de contadores y tablas van siempre con `tabular-nums`.
 

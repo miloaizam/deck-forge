@@ -4,7 +4,7 @@ import { Swords } from "lucide-react";
 
 import { NOMBRE_FORMATO } from "@/lib/formatos";
 import type { Formato } from "@/lib/types";
-import { PASTILLA } from "@/lib/ui";
+import { PASTILLA, TITULO_PAGINA } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 interface CabeceraSalaProps {
@@ -41,10 +41,7 @@ export function CabeceraSala({
       </p>
 
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:col-start-1 sm:row-start-2">
-        <h1
-          id="sala-titulo"
-          className="text-3xl font-bold tracking-[-0.02em] tabular-nums"
-        >
+        <h1 id="sala-titulo" className={cn(TITULO_PAGINA, "tabular-nums")}>
           {titulo}
         </h1>
         <span
