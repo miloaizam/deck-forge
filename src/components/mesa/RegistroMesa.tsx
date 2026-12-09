@@ -49,7 +49,7 @@ export function RegistroMesa({
     <aside
       aria-labelledby="mesa-registro"
       className={cn(
-        "border-line bg-panel flex min-h-0 flex-col rounded-[10px] border",
+        "border-line bg-panel rounded-card flex min-h-0 flex-col border",
         className,
       )}
     >

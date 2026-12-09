@@ -426,7 +426,7 @@ export function ComunidadView() {
                       height={92}
                       loading="lazy"
                       onLoad={marcarCargada}
-                      className="imagen-carga border-line h-[92px] w-[64px] shrink-0 self-start rounded border object-cover @sm:h-[131px] @sm:w-[92px]"
+                      className="imagen-carga border-line rounded-mini h-[92px] w-[64px] shrink-0 self-start border object-cover @sm:h-[131px] @sm:w-[92px]"
                     />
                   ) : (
                     // Mientras baja el catalogo, el hueco de la foto late como
@@ -434,7 +434,7 @@ export function ComunidadView() {
                     <div
                       aria-hidden="true"
                       className={cn(
-                        "border-line bg-surface h-[92px] w-[64px] shrink-0 rounded border @sm:h-[131px] @sm:w-[92px]",
+                        "border-line bg-surface rounded-mini h-[92px] w-[64px] shrink-0 border @sm:h-[131px] @sm:w-[92px]",
                         !catalogo.cards && "imagen-carga",
                       )}
                     />

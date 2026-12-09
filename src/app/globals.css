@@ -67,6 +67,9 @@
   --color-light-muted: #8a82a6;
 
   /* Radios ------------------------------------------------------- */
+  /* Una carta chica (mesa, miniaturas, filas): la esquina de una carta real
+     es un 5 % de su ancho, y a 100 px eso son 6. */
+  --radius-mini: 6px;
   --radius-chip: 11px;
   --radius-card: 14px;
   --radius-panel: 18px;

@@ -119,7 +119,7 @@ export function TarjetaBaraja({
           onLoad={marcarCargada}
           // En una tarjeta angosta (el telefono) la foto se achica y le deja
           // ese sitio al titulo.
-          className="imagen-carga border-line h-[92px] w-[64px] shrink-0 self-start rounded border object-cover @sm:h-[131px] @sm:w-[92px]"
+          className="imagen-carga border-line rounded-mini h-[92px] w-[64px] shrink-0 self-start border object-cover @sm:h-[131px] @sm:w-[92px]"
         />
       )}
 

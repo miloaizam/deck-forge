@@ -7,7 +7,6 @@ import { VentanaMesa } from "./VentanaMesa";
 import type { Accion } from "@/lib/mesa/apply";
 import { CONTADORES, MAX_NOTA, type Contador, type Ficha } from "@/lib/mesa/table";
 import { BOTON_ICONO_COMPACTO, BOTON_SECUNDARIO, TEXT_FIELD } from "@/lib/ui";
-import { cn } from "@/lib/utils";
 
 const NOMBRE_CONTADOR: Record<Contador, string> = {
   honor: "Contadores de Honor",
@@ -100,7 +99,7 @@ export function DialogoMarcas({ nombre, ficha, hacer, onCerrar }: DialogoMarcasP
           value={nota}
           maxLength={MAX_NOTA}
           onChange={(e) => setNota(e.target.value)}
-          className={cn(TEXT_FIELD, "h-11 rounded-md")}
+          className={TEXT_FIELD}
         />
       </label>
       <div className="mt-4 flex justify-end">

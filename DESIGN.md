@@ -85,8 +85,9 @@ El dorado de errata no reutiliza `warning`: son de la misma familia, pero
 oscura y «Baneada» en rojo con letra blanca, iguales en los dos temas.
 
 ### Forma
-- **Radios**: `rounded-chip` 11 · `card` 14 · `panel` 18 · `tile` 22 · `app` 28.
-  A mayor superficie, mayor radio.
+- **Radios**: `rounded-mini` 6 · `chip` 11 · `card` 14 · `panel` 18 · `tile` 22 ·
+  `app` 28. A mayor superficie, mayor radio. `mini` es solo para cartas chicas
+  (mesa, miniaturas, filas, portada de una baraja, mano de prueba).
 - **Sombras**: `shadow-glow` (violeta hacia abajo, solo para lo destacado),
   `shadow-halo` (brillo corto, para destacar dentro de una lista),
   `shadow-panel` (modales y menús) y `shadow-carta` (una carta suelta sobre
@@ -255,7 +256,7 @@ mientras baja.
 | Mesa de `/baraja` | 10 por fila, copias apiladas | `CONTORNO_CARTA_GRUPO` (la pila entera) | lazos chicos, moneda, estrella de portada |
 | Mano de prueba | hasta 88 px | `CONTORNO_CARTA` | nada |
 | Detalle (`CardModal`) | 420 px | — | lazos y selector de impresiones |
-| Filas (colección, panel) | 28–36 px, `rounded` | la fila | — |
+| Filas (colección, panel) | 28–36 px, `rounded-mini` | la fila | — |
 
 Los lazos van donde la carta se elige o se lee. En las filas, no: ahí el
 estado de la baraja ya avisa.

@@ -140,7 +140,7 @@ function Fila({
           height={40}
           loading="lazy"
           onLoad={marcarCargada}
-          className="imagen-carga border-line shrink-0 rounded border"
+          className="imagen-carga border-line rounded-mini shrink-0 border"
           style={{ aspectRatio: CARD_RATIO }}
         />
         <span className="min-w-0 flex-1">

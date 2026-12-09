@@ -545,7 +545,7 @@ export function TableroMesa({
             key={d.uid}
             data-uid={d.uid}
             aria-hidden="true"
-            className="border-line absolute overflow-hidden rounded-[6px] border"
+            className="border-line rounded-mini absolute overflow-hidden border"
             style={{
               left: 8 * (i + 1),
               top: -6 * (i + 1),
@@ -575,7 +575,7 @@ export function TableroMesa({
           onPointerCancel={() => setArrastre(null)}
           onClick={(e) => alPulsarCarta(e, uid)}
           onContextMenu={(e) => alMenuContextual(e, uid)}
-          className="border-line focus-visible:outline-brand-500 hover:outline-brand-500 relative block size-full cursor-grab touch-none overflow-hidden rounded-[6px] border hover:outline-2 hover:outline-offset-2 active:cursor-grabbing"
+          className="border-line focus-visible:outline-brand-500 hover:outline-brand-500 rounded-mini relative block size-full cursor-grab touch-none overflow-hidden border hover:outline-2 hover:outline-offset-2 active:cursor-grabbing"
         >
           <span className={cn("block size-full", girada && "rotate-180")}>
             <CaraOdorso card={card} bocaAbajo={f.bocaAbajo} />
@@ -617,7 +617,7 @@ export function TableroMesa({
         data-zona={zona}
         data-jugador={j.id}
         className={cn(
-          "border-line absolute rounded-[10px] border",
+          "border-line rounded-card absolute border",
           enJuego(zona) ? "bg-panel/60" : "bg-surface/60",
           arrastre?.x != null && "border-dashed",
         )}
@@ -634,7 +634,7 @@ export function TableroMesa({
               <div
                 key={uid}
                 aria-hidden="true"
-                className="border-line absolute overflow-hidden rounded-[4px] border"
+                className="border-line rounded-mini absolute overflow-hidden border"
                 style={{
                   left:
                     8 + i * Math.min(40, (caja.w - 60) / Math.max(1, lista.length - 1)),
@@ -670,7 +670,7 @@ export function TableroMesa({
       return (
         <div
           aria-hidden="true"
-          className="border-line absolute rounded-[6px] border border-dashed"
+          className="border-line rounded-mini absolute border border-dashed"
           style={hueco}
         />
       );
@@ -688,7 +688,7 @@ export function TableroMesa({
       return (
         <div
           aria-hidden="true"
-          className="border-line absolute overflow-hidden rounded-[6px] border"
+          className="border-line rounded-mini absolute overflow-hidden border"
           style={{ ...hueco, boxShadow: grosor }}
         >
           {cara}
@@ -732,7 +732,7 @@ export function TableroMesa({
           }
         }}
         className={cn(
-          "border-line focus-visible:outline-brand-500 hover:outline-brand-500 absolute cursor-grab touch-none overflow-hidden rounded-[6px] border hover:outline-2 hover:outline-offset-2",
+          "border-line focus-visible:outline-brand-500 hover:outline-brand-500 rounded-mini absolute cursor-grab touch-none overflow-hidden border hover:outline-2 hover:outline-offset-2",
           arrastre?.uid === tope.uid && arrastre.x !== null && "opacity-30",
         )}
         // El grosor del monton se insinua con sombras apiladas.
@@ -836,7 +836,7 @@ export function TableroMesa({
                 {delRival.uids.map((uid) => (
                   <li
                     key={uid}
-                    className="border-line w-14 overflow-hidden rounded-[4px] border"
+                    className="border-line rounded-mini w-14 overflow-hidden border"
                   >
                     <span className="sr-only">{nombre(uid)}</span>
                     <CaraOdorso card={cartaDe(uid)} bocaAbajo={false} />
@@ -891,7 +891,7 @@ export function TableroMesa({
             {fantasma && (
               <div
                 aria-hidden="true"
-                className="border-brand-500 pointer-events-none absolute z-50 overflow-hidden rounded-[6px] border-2 shadow-2xl"
+                className="border-brand-500 rounded-mini pointer-events-none absolute z-50 overflow-hidden border-2 shadow-2xl"
                 style={{
                   left: (fantasma.x ?? 0) - CARTA_W / 2,
                   top: (fantasma.y ?? 0) - CARTA_H / 2,
@@ -1012,7 +1012,7 @@ export function TableroMesa({
                             )
                       }
                       className={cn(
-                        "border-line focus-visible:outline-brand-500 hover:outline-brand-500 block w-full overflow-hidden rounded-[6px] border hover:outline-2 hover:outline-offset-2",
+                        "border-line focus-visible:outline-brand-500 hover:outline-brand-500 rounded-mini block w-full overflow-hidden border hover:outline-2 hover:outline-offset-2",
                         elegida && "outline-brand-500 outline-4 outline-offset-2",
                       )}
                     >

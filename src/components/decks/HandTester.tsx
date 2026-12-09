@@ -129,6 +129,7 @@ export function HandTester({ res, oroInicial, onVer, className }: HandTesterProp
                         // lo pinta en un descendiente (has-focus-visible).
                         "border-line focus-visible:outline-brand-500 block w-full overflow-hidden border",
                         CONTORNO_CARTA,
+                        "rounded-mini",
                       )}
                     >
                       <Image

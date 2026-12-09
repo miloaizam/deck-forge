@@ -81,7 +81,7 @@ export function DialogoRevelado(props: DialogoReveladoProps) {
                 aria-pressed={elegida === uid}
                 onClick={() => setElegida(elegida === uid ? null : uid)}
                 className={cn(
-                  "border-line hover:outline-brand-500 focus-visible:outline-brand-500 block w-full overflow-hidden rounded-[6px] border hover:outline-2 hover:outline-offset-2",
+                  "border-line hover:outline-brand-500 focus-visible:outline-brand-500 rounded-mini block w-full overflow-hidden border hover:outline-2 hover:outline-offset-2",
                   elegida === uid && "outline-brand-500 outline-4 outline-offset-2",
                 )}
               >
@@ -97,7 +97,7 @@ export function DialogoRevelado(props: DialogoReveladoProps) {
             const card = porUid.get(uid)?.card;
             return (
               <li key={uid} className="flex w-28 flex-col items-center gap-1.5">
-                <div className="border-line w-full overflow-hidden rounded-[6px] border">
+                <div className="border-line rounded-mini w-full overflow-hidden border">
                   <CaraOdorso card={card} bocaAbajo={false} />
                 </div>
                 <span className="text-muted w-full truncate text-center text-[12px]">

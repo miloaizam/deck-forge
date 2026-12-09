@@ -104,7 +104,7 @@ export function ColeccionLista({
                       if (el?.complete && el.naturalWidth) el.dataset.cargada = "";
                     }}
                     className={cn(
-                      "imagen-carga w-9 shrink-0 rounded",
+                      "imagen-carga rounded-mini w-9 shrink-0",
                       vista === "faltan" && "opacity-60 grayscale",
                     )}
                   />

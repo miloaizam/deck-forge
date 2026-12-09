@@ -392,7 +392,7 @@ function Impresiones({
                 aria-label={`${etiqueta} (${c.frecuencia})${enBaraja ? `, ${enBaraja} ${enDestino}` : ""}`}
                 title={etiqueta}
                 className={cn(
-                  "rounded-chip focus-visible:outline-brand-500 block overflow-hidden border-2 transition-colors",
+                  "rounded-mini focus-visible:outline-brand-500 block overflow-hidden border-2 transition-colors",
                   elegida
                     ? "border-brand-500"
                     : "hover:outline-brand-500 border-transparent opacity-80 hover:opacity-100 hover:outline-2 hover:outline-offset-2",
