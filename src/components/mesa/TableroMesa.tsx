@@ -36,6 +36,8 @@ import {
   enJuego,
   jugador as jugadorDe,
   ubicar,
+  CONTADORES,
+  NOMBRE_CONTADOR,
   NOMBRE_ZONA,
   ZONA_CON_ARTICULO,
   ZONAS,
@@ -546,6 +548,15 @@ export function TableroMesa({
     const colgadas = dependientes(mesa, uid).slice(0, 3);
     const arrastrada = arrastre?.uid === uid && arrastre.x !== null;
     const marcas = Object.entries(f.contadores);
+    // Las pastillas dicen solo la inicial (H2, C1): el nombre entero va en el
+    // nombre de la carta y en su title, porque ellas no reciben el puntero.
+    const leyenda = [
+      ...CONTADORES.flatMap((c) => {
+        const n = f.contadores[c];
+        return n ? [`${NOMBRE_CONTADOR[c]} ${n}`] : [];
+      }),
+      ...(f.fuerza !== 0 ? [`Fuerza ${f.fuerza > 0 ? `+${f.fuerza}` : f.fuerza}`] : []),
+    ].join(" · ");
     return (
       <div
         key={uid}
@@ -580,7 +591,8 @@ export function TableroMesa({
             colgadas.length
               ? `, con ${colgadas.length} anexada${colgadas.length > 1 ? "s" : ""}`
               : ""
-          }`}
+          }${leyenda ? `. ${leyenda}` : ""}`}
+          title={leyenda || undefined}
           aria-haspopup="menu"
           onPointerDown={(e) => empezarArrastre(e, uid)}
           onPointerMove={moverArrastre}

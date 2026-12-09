@@ -45,6 +45,14 @@ export const CONTADORES = ["honor", "conquista", "alimento", "generico"] as cons
 
 export type Contador = (typeof CONTADORES)[number];
 
+/** El nombre de cada contador sobre la carta, que se ve por su inicial. */
+export const NOMBRE_CONTADOR: Record<Contador, string> = {
+  honor: "Honor",
+  conquista: "Conquista",
+  alimento: "Alimento",
+  generico: "Genérico",
+};
+
 /** Largo maximo de la nota libre de una carta. */
 export const MAX_NOTA = 200;
 
