@@ -94,11 +94,9 @@ export function ColeccionAcciones({
       title="Descargar la lista que se ve como imagen"
       className={BOTON_ICONO}
     >
-      <ImageDown
-        size={16}
-        aria-hidden="true"
-        className={cn(generandoImagen && "animate-pulse motion-reduce:animate-none")}
-      />
+      {/* Sin latido: mientras se genera, el boton queda deshabilitado y dice
+          que trabaja (aria-busy); al terminar avisa un toast. */}
+      <ImageDown size={16} aria-hidden="true" />
     </button>
   );
   const lista = (
