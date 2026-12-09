@@ -12,8 +12,10 @@ import {
   Scale,
   Wifi,
   WifiOff,
+  CloudOff,
 } from "lucide-react";
 
+import { Vacio } from "../Vacio";
 import { ConfirmDialog } from "../ConfirmDialog";
 import { token } from "../nube/nube";
 import { TableroSkeleton } from "../Skeleton";
@@ -63,7 +65,6 @@ import {
   ENLACE,
   HOVER_AVISO,
   HOVER_PELIGRO,
-  VACIO,
 } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -152,13 +153,11 @@ export function MesaEnLinea(props: MesaEnLineaProps) {
   if (escritorio === null) return <TableroSkeleton />;
   if (!escritorio) {
     return (
-      <div className={VACIO}>
-        <Monitor size={28} aria-hidden="true" className="text-accent mx-auto" />
-        <p className="text-ink mt-3 font-bold">La mesa es para escritorio</p>
-        <p className="text-muted mt-2 text-[14px]">
-          Entra a esta sala desde una pantalla de al menos 1024 píxeles de ancho.
-        </p>
-      </div>
+      <Vacio
+        icono={Monitor}
+        titulo="La mesa es para escritorio"
+        texto="Entra a esta sala desde una pantalla de al menos 1024 píxeles de ancho."
+      />
     );
   }
   return <Conectada {...props} />;
@@ -590,26 +589,29 @@ function Conectada({
 
   if (estado.fase === "error") {
     return (
-      <div className={VACIO}>
-        <p className="text-ink">{estado.mensaje}</p>
-        <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={() => {
-              fallos.current = 0;
-              setEstado({ fase: "preparando" });
-              setIntento((n) => n + 1);
-            }}
-            className={BOTON_PRIMARIO_COMPACTO}
-          >
-            <RotateCw size={14} aria-hidden="true" />
-            Reintentar
-          </button>
-          <Link href="/mesa/" className={ENLACE}>
-            Volver a la mesa
-          </Link>
-        </div>
-      </div>
+      <Vacio
+        icono={CloudOff}
+        titulo={estado.mensaje}
+        salida={
+          <>
+            <button
+              type="button"
+              onClick={() => {
+                fallos.current = 0;
+                setEstado({ fase: "preparando" });
+                setIntento((n) => n + 1);
+              }}
+              className={BOTON_PRIMARIO_COMPACTO}
+            >
+              <RotateCw size={14} aria-hidden="true" />
+              Reintentar
+            </button>
+            <Link href="/mesa/" className={ENLACE}>
+              Volver a la mesa
+            </Link>
+          </>
+        }
+      />
     );
   }
   if (!tablero) {

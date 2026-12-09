@@ -2,10 +2,12 @@
 
 import type { ReactNode } from "react";
 
+import { WifiOff } from "lucide-react";
+
+import { Vacio } from "./Vacio";
 import { cartasDelFormato, reintentarCatalogo, useCatalogo } from "./use-catalogo";
 import type { Card, Formato } from "@/lib/types";
-import { ENLACE, VACIO } from "@/lib/ui";
-import { cn } from "@/lib/utils";
+import { ENLACE } from "@/lib/ui";
 
 interface ConCatalogoProps {
   /** Lo que se ve mientras baja el catalogo: la silueta de la vista. */
@@ -37,18 +39,15 @@ export function ConCatalogo({ esqueleto, children }: ConCatalogoProps) {
   if (cards) return children(cards, deFormato);
   if (!error) return esqueleto;
   return (
-    <div className={VACIO}>
-      <p className="text-ink">No se pudo cargar el catálogo.</p>
-      <p className="text-muted mt-2 text-[14px]">
-        Revisa la conexión. Tus barajas y tu colección siguen guardadas.
-      </p>
-      <button
-        type="button"
-        onClick={reintentarCatalogo}
-        className={cn(ENLACE, "mt-3 text-[15px]")}
-      >
-        Reintentar
-      </button>
-    </div>
+    <Vacio
+      icono={WifiOff}
+      titulo="No se pudo cargar el catálogo."
+      texto="Revisa la conexión. Tus barajas y tu colección siguen guardadas."
+      salida={
+        <button type="button" onClick={reintentarCatalogo} className={ENLACE}>
+          Reintentar
+        </button>
+      }
+    />
   );
 }

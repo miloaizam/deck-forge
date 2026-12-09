@@ -157,7 +157,7 @@ componente, busca la que ya existe:
   ninguna sirve, se agrega una ahí y en DESIGN.md §6.
 - **Componentes**: `Select` (filtros, y con `requerido` un selector de valor
   fijo), `Filters` (la fila del buscador de todas las vistas), `toast()` +
-  `Toaster` (todo aviso), `ConfirmDialog` con `tono`, `Skeleton` y un
+  `Toaster` (todo aviso), `ConfirmDialog` con `tono`, `Vacio`, `Skeleton` y un
   `loading.tsx` por ruta, `AutoHeight` (cambios de alto), `RequiereCuenta`,
   `ConCatalogo` / `useCatalogo`, `CardModal`, `CardTile`, `DeckIssues` (el
   estado de una baraja, en todas partes), `ErrorScreen`.

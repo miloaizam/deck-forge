@@ -15,6 +15,7 @@ import {
   Trash2,
 } from "lucide-react";
 
+import { Vacio } from "../Vacio";
 import { DeckSections } from "./DeckSections";
 import { CardModal } from "../CardModal";
 import { ConfirmDialog } from "../ConfirmDialog";
@@ -55,7 +56,6 @@ import {
   ENLACE,
   HOVER_PELIGRO,
   PASTILLA,
-  VACIO,
   TITULO_PAGINA,
   PANEL,
 } from "@/lib/ui";
@@ -204,17 +204,15 @@ function DeckDetail({ deFormato }: DeckDetailViewProps) {
 
   if (error || !deck) {
     return (
-      <div className={VACIO}>
-        <Layers
-          size={28}
-          aria-hidden="true"
-          className="text-muted mx-auto mb-4 opacity-60"
-        />
-        <p className="text-ink text-lg">{error || "No hay ninguna baraja aquí."}</p>
-        <Link href="/barajas" className={cn(ENLACE, "mt-4 inline-block text-[15px]")}>
-          Ver mis barajas
-        </Link>
-      </div>
+      <Vacio
+        icono={Layers}
+        titulo={error || "No hay ninguna baraja aquí."}
+        salida={
+          <Link href="/barajas" className={ENLACE}>
+            Ver mis barajas
+          </Link>
+        }
+      />
     );
   }
 

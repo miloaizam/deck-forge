@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 
+import { Swords } from "lucide-react";
+
+import { Vacio } from "@/components/Vacio";
 import { MesaPracticaView } from "@/components/mesa/MesaPracticaView";
 import { MESA_ACTIVA } from "@/lib/mesa/activa";
-import { VACIO } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Mesa de práctica",
@@ -21,10 +23,12 @@ export default function MesaPracticaPage() {
       {MESA_ACTIVA ? (
         <MesaPracticaView />
       ) : (
-        <div className={VACIO}>
-          <h1 className="text-ink text-lg font-bold">Práctica en solitario</h1>
-          <p className="text-muted mt-2 text-[14px]">Todavía no está disponible.</p>
-        </div>
+        <Vacio
+          encabezado="h1"
+          icono={Swords}
+          titulo="Práctica en solitario"
+          texto="Todavía no está disponible."
+        />
       )}
     </main>
   );

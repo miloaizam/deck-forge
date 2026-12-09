@@ -2,8 +2,9 @@
 
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Save } from "lucide-react";
+import { Check, Save, SearchX } from "lucide-react";
 
+import { Vacio } from "../Vacio";
 import { DeckClearButton, DeckPanel } from "./DeckPanel";
 import { DeckParamLoader, type DraftState } from "./DeckParamLoader";
 import { DraftNotice } from "./DraftNotice";
@@ -87,7 +88,6 @@ import {
   DECK_NAME_FIELD,
   DECK_NOTE_FIELD,
   ENLACE,
-  VACIO,
   TITULO_PANEL,
 } from "@/lib/ui";
 import { irArriba } from "@/lib/scroll";
@@ -576,21 +576,24 @@ export function BuilderView({
           {!visible ? (
             <CardGridSkeleton variante="constructor" cuantas={12} />
           ) : cuantos === 0 ? (
-            <div className={VACIO}>
-              <p className="text-ink">Ninguna carta coincide con esa búsqueda.</p>
-              {hasActiveFilters(filters) && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setFilters(EMPTY_FILTERS);
-                    setPage(1);
-                  }}
-                  className={cn(ENLACE, "mt-3 text-[15px]")}
-                >
-                  Limpiar los filtros
-                </button>
-              )}
-            </div>
+            <Vacio
+              icono={SearchX}
+              titulo="Ninguna carta coincide con esa búsqueda."
+              salida={
+                hasActiveFilters(filters) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFilters(EMPTY_FILTERS);
+                      setPage(1);
+                    }}
+                    className={ENLACE}
+                  >
+                    Limpiar los filtros
+                  </button>
+                )
+              }
+            />
           ) : (
             <>
               <CardGrid

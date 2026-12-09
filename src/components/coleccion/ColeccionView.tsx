@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Share2 } from "lucide-react";
+import { Share2, SearchX, Library, Heart } from "lucide-react";
 
+import { Vacio } from "../Vacio";
 import { CardModal } from "../CardModal";
 import { Filters } from "../Filters";
 import { Select } from "../Select";
@@ -45,7 +46,7 @@ import {
 import { decodeColeccion } from "@/lib/coleccion-code";
 import { editionTitle, origenTitle } from "@/lib/editions";
 import type { Card, Formato } from "@/lib/types";
-import { AVISO_EN_LINEA, ENLACE, VACIO } from "@/lib/ui";
+import { AVISO_EN_LINEA, ENLACE } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 const VISTAS: { valor: VistaColeccion; titulo: string }[] = [
@@ -330,40 +331,46 @@ function Coleccion({
           acciones={compartida ? undefined : acciones}
         />
       ) : (
-        <div className={VACIO}>
-          <p className="text-ink">
-            {hasActiveFilters(filters)
+        <Vacio
+          icono={
+            hasActiveFilters(filters) ? SearchX : vistaReal === "tengo" ? Library : Heart
+          }
+          titulo={
+            hasActiveFilters(filters)
               ? "Ninguna carta de esta lista coincide con la búsqueda."
               : compartida
                 ? "Esta lista está vacía."
                 : vistaReal === "tengo"
                   ? "Todavía no marcaste ninguna carta que tengas."
-                  : "No hay cartas en tu lista de las que te faltan."}
-          </p>
-          {compartida ? null : hasActiveFilters(filters) ? (
-            <button
-              type="button"
-              onClick={() => setFilters(EMPTY_FILTERS)}
-              className={cn(ENLACE, "mt-3 text-[15px]")}
-            >
-              Limpiar los filtros
-            </button>
-          ) : (
-            <p className="text-muted mt-2 text-[14px]">
-              Búscalas en{" "}
+                  : "No hay cartas en tu lista de las que te faltan."
+          }
+          texto={
+            !compartida &&
+            !hasActiveFilters(filters) &&
+            (vistaReal === "tengo"
+              ? "Búscalas en Agregar cartas y márcalas con «Tengo»."
+              : "Búscalas en Agregar cartas y márcalas con el corazón.")
+          }
+          salida={
+            compartida ? null : hasActiveFilters(filters) ? (
+              <button
+                type="button"
+                onClick={() => setFilters(EMPTY_FILTERS)}
+                className={ENLACE}
+              >
+                Limpiar los filtros
+              </button>
+            ) : (
               <button
                 type="button"
                 onClick={() => setVista("agregar")}
                 className={ENLACE}
               >
                 Agregar cartas
-              </button>{" "}
-              {vistaReal === "tengo"
-                ? "y márcalas con «Tengo»."
-                : "y márcalas con el corazón."}
-            </p>
-          )}
-        </div>
+              </button>
+            )
+          }
+        />
       )}
 
       <CardModal

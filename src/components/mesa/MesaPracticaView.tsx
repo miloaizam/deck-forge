@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Monitor } from "lucide-react";
+import { Monitor, Layers } from "lucide-react";
 
+import { Vacio } from "../Vacio";
 import { ConCatalogo } from "../ConCatalogo";
 import { TarjetaBaraja } from "../decks/TarjetaBaraja";
 import { useDecks, useHydrated } from "../decks/use-decks";
@@ -14,8 +15,7 @@ import { useEscritorio } from "./use-escritorio";
 import { totalCards } from "@/lib/deck";
 import { indiceDe } from "@/lib/deck-rules";
 import type { Card, Deck, Formato } from "@/lib/types";
-import { ENLACE, VACIO, TITULO_PAGINA } from "@/lib/ui";
-import { cn } from "@/lib/utils";
+import { ENLACE, TITULO_PAGINA } from "@/lib/ui";
 
 /**
  * La mesa de practica: elegir una baraja guardada y jugarla en solitario.
@@ -48,13 +48,12 @@ function Practica({ cards, deFormato }: PracticaProps) {
 
   if (!escritorio) {
     return (
-      <div className={VACIO}>
-        <Monitor size={28} aria-hidden="true" className="text-accent mx-auto" />
-        <h1 className="text-ink mt-3 text-lg font-bold">La mesa es para escritorio</h1>
-        <p className="text-muted mt-2 text-[14px]">
-          Ábrela en una pantalla de al menos 1024 píxeles de ancho.
-        </p>
-      </div>
+      <Vacio
+        encabezado="h1"
+        icono={Monitor}
+        titulo="La mesa es para escritorio"
+        texto="Ábrela en una pantalla de al menos 1024 píxeles de ancho."
+      />
     );
   }
 
@@ -83,12 +82,16 @@ function Practica({ cards, deFormato }: PracticaProps) {
       </p>
 
       {conCartas.length === 0 ? (
-        <div className={cn(VACIO, "mt-10")}>
-          <p className="text-ink">No tienes barajas con cartas.</p>
-          <Link href="/constructor/" className={cn(ENLACE, "mt-2 inline-block")}>
-            Armar una baraja
-          </Link>
-        </div>
+        <Vacio
+          icono={Layers}
+          titulo="No tienes barajas con cartas."
+          salida={
+            <Link href="/constructor/" className={ENLACE}>
+              Armar una baraja
+            </Link>
+          }
+          className="mt-10"
+        />
       ) : (
         // Las tarjetas de Mis barajas, sin sus botones: aqui solo se elige.
         <ul className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">

@@ -13,6 +13,7 @@ import {
   CARD_RATIO,
   CONTORNO_CARTA,
   SECCION,
+  VACIO,
 } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -97,7 +98,7 @@ export function HandTester({ res, oroInicial, onVer, className }: HandTesterProp
             La baraja no tiene cartas para robar.
           </p>
         ) : mano === null ? (
-          <p className="text-muted border-line rounded-card border border-dashed px-4 py-10 text-center text-[13px]">
+          <p className={cn(VACIO, "rounded-card text-muted px-4 py-10 text-[13px]")}>
             Pulsa «Robar mano» para ver una mano inicial al azar.
           </p>
         ) : (

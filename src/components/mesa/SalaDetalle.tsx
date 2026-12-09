@@ -3,9 +3,20 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Check, Flag, Link2, LogOut, Trophy, Undo2 } from "lucide-react";
+import {
+  Check,
+  Flag,
+  Link2,
+  LogOut,
+  Trophy,
+  Undo2,
+  CloudOff,
+  DoorClosed,
+  Layers,
+} from "lucide-react";
 import * as z from "zod/mini";
 
+import { Vacio } from "../Vacio";
 import { ConCatalogo } from "../ConCatalogo";
 import { ConfirmDialog } from "../ConfirmDialog";
 import { TarjetaBaraja } from "../decks/TarjetaBaraja";
@@ -37,7 +48,6 @@ import {
   BOTON_SECUNDARIO,
   ENLACE,
   HOVER_PELIGRO,
-  VACIO,
 } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -88,16 +98,32 @@ export function SalaDetalle({ id, uid }: { id: string; uid: string }) {
   }, [id, refrescar]);
 
   if (sala === "cargando") {
-    return error ? <p className={VACIO}>{error}</p> : <DeckListSkeleton />;
+    return error ? (
+      <Vacio
+        role="alert"
+        icono={CloudOff}
+        titulo={error}
+        salida={
+          <Link href="/mesa/" className={ENLACE}>
+            Volver a la mesa
+          </Link>
+        }
+      />
+    ) : (
+      <DeckListSkeleton />
+    );
   }
   if (sala === null) {
     return (
-      <div className={VACIO}>
-        <p className="text-ink">Esta sala no existe o no eres parte de ella.</p>
-        <Link href="/mesa/" className={cn(ENLACE, "mt-2 inline-block")}>
-          Volver a la mesa
-        </Link>
-      </div>
+      <Vacio
+        icono={DoorClosed}
+        titulo="Esta sala no existe o no eres parte de ella."
+        salida={
+          <Link href="/mesa/" className={ENLACE}>
+            Volver a la mesa
+          </Link>
+        }
+      />
     );
   }
   return (
@@ -413,12 +439,15 @@ function SalaAbierta({
           </div>
 
           {decks.length === 0 ? (
-            <div className={VACIO}>
-              <p className="text-ink">No tienes barajas guardadas.</p>
-              <Link href="/constructor/" className={cn(ENLACE, "mt-2 inline-block")}>
-                Armar una baraja
-              </Link>
-            </div>
+            <Vacio
+              icono={Layers}
+              titulo="No tienes barajas guardadas."
+              salida={
+                <Link href="/constructor/" className={ENLACE}>
+                  Armar una baraja
+                </Link>
+              }
+            />
           ) : (
             <>
               {!listo && legales.length === 0 && (

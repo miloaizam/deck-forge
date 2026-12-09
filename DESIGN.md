@@ -234,7 +234,7 @@ Un botón de icono lleva **`aria-label` y `title`**. Un botón con texto
 | Aviso en línea | `AVISO_EN_LINEA` | algo que espera una decisión (borrador) |
 | Error en línea | `AVISO_ERROR` + `CircleAlert` de 14 | un error con `role="alert"` junto a lo que falló (alias, inicio de sesión) |
 | Aviso flotante | `toast()` → `Toaster` | filete e icono del tono, barra de tiempo; se detiene con el cursor |
-| Vacío | `VACIO` | caja punteada con su salida en `ENLACE` |
+| Vacío | `Vacio` (sobre `VACIO`) | caja punteada con icono, título, texto y su salida en `ENLACE`; todo vacío lleva una salida o la tiene justo encima |
 | Modal | `MODAL` + su forma; `MODAL_CHICO` el centrado | detalle, confirmar, reportar, ayuda, hoja; el título en `TITULO_PANEL` |
 | Popover | `bg-panel rounded-card shadow-panel` | lista de un `Select` |
 

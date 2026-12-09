@@ -1,10 +1,12 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 
+import { Swords } from "lucide-react";
+
+import { Vacio } from "@/components/Vacio";
 import { SalaView } from "@/components/mesa/SalaView";
 import { DeckListSkeleton } from "@/components/Skeleton";
 import { MESA_ACTIVA } from "@/lib/mesa/activa";
-import { VACIO } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Mesa",
@@ -26,10 +28,12 @@ export default function MesaPage() {
           <SalaView />
         </Suspense>
       ) : (
-        <div className={VACIO}>
-          <h1 className="text-ink text-lg font-bold">Mesa</h1>
-          <p className="text-muted mt-2 text-[14px]">Todavía no está disponible.</p>
-        </div>
+        <Vacio
+          encabezado="h1"
+          icono={Swords}
+          titulo="Mesa"
+          texto="Todavía no está disponible."
+        />
       )}
     </main>
   );

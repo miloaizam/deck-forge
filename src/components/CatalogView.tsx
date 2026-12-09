@@ -1,7 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { PackageOpen, SearchX, WifiOff } from "lucide-react";
 
+import { Vacio } from "./Vacio";
 import { CardGrid } from "./CardGrid";
 import { CardModal } from "./CardModal";
 import { Filters } from "./Filters";
@@ -26,9 +29,8 @@ import { agruparImpresiones, ordenarCartas } from "@/lib/card-order";
 import { cartasEnFormato } from "@/lib/en-formato";
 import { esFormato } from "@/lib/formatos";
 import type { Card, Formato } from "@/lib/types";
-import { ENLACE, VACIO } from "@/lib/ui";
+import { ENLACE } from "@/lib/ui";
 import { irArriba } from "@/lib/scroll";
-import { cn } from "@/lib/utils";
 
 interface CatalogViewProps {
   /**
@@ -151,33 +153,44 @@ export function CatalogView({ inicial, total, facets, edicion }: CatalogViewProp
       />
 
       {total === 0 ? (
-        <p className={cn(VACIO, "text-muted")}>Esta edición todavía no está cargada.</p>
+        <Vacio
+          icono={PackageOpen}
+          titulo="Esta edición todavía no está cargada."
+          salida={
+            <Link href="/catalogo/" className={ENLACE}>
+              Ver todas las cartas
+            </Link>
+          }
+        />
       ) : catalogo.error && !visible ? (
-        <div className={VACIO}>
-          <p className="text-ink">No se pudo cargar el catálogo.</p>
-          <button
-            type="button"
-            onClick={reintentarCatalogo}
-            className={cn(ENLACE, "mt-3 text-[15px]")}
-          >
-            Reintentar
-          </button>
-        </div>
+        <Vacio
+          icono={WifiOff}
+          titulo="No se pudo cargar el catálogo."
+          texto="Revisa la conexión."
+          salida={
+            <button type="button" onClick={reintentarCatalogo} className={ENLACE}>
+              Reintentar
+            </button>
+          }
+        />
       ) : !visible ? (
         <CardGridSkeleton />
       ) : cuantos === 0 ? (
-        <div className={VACIO}>
-          <p className="text-ink">Ninguna carta coincide con esa búsqueda.</p>
-          {hasActiveFilters(filters) && (
-            <button
-              type="button"
-              onClick={() => update(EMPTY_FILTERS)}
-              className={cn(ENLACE, "mt-3 text-[15px]")}
-            >
-              Limpiar los filtros
-            </button>
-          )}
-        </div>
+        <Vacio
+          icono={SearchX}
+          titulo="Ninguna carta coincide con esa búsqueda."
+          salida={
+            hasActiveFilters(filters) && (
+              <button
+                type="button"
+                onClick={() => update(EMPTY_FILTERS)}
+                className={ENLACE}
+              >
+                Limpiar los filtros
+              </button>
+            )
+          }
+        />
       ) : (
         <>
           <CardGrid cards={visible} onSelect={setSelected} formato={formato} />

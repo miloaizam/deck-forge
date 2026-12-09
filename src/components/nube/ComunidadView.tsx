@@ -13,8 +13,10 @@ import {
   Heart,
   Search,
   Users,
+  CloudOff,
 } from "lucide-react";
 
+import { Vacio } from "../Vacio";
 import { marcarCargada } from "../CardTile";
 import { Pagination } from "../Pagination";
 import { Select } from "../Select";
@@ -48,7 +50,6 @@ import {
   CONTADOR,
   ENLACE,
   TEXT_FIELD,
-  VACIO,
 } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -185,7 +186,9 @@ export function ComunidadView() {
   // `me_gusta` y compania no se piden aqui, pero se vuelve a pedir al entrar
   // o salir por si cambio que barajas se ven (las propias, por ejemplo).
   const quien = nube.fase === "con-sesion" ? nube.usuario.id : nube.fase;
-  const clave = JSON.stringify([consulta, quien]);
+  // `intento` cambia la clave para que «Reintentar» vuelva a pedir lo mismo.
+  const [intento, setIntento] = useState(0);
+  const clave = JSON.stringify([consulta, quien, intento]);
 
   useEffect(() => {
     if (!leidaUrl || !NUBE_ACTIVA) return;
@@ -360,32 +363,41 @@ export function ComunidadView() {
       )}
 
       {r.fase === "error" && (
-        <div className={VACIO} role="alert">
-          <p className="text-ink text-lg">No se pudo cargar la Comunidad.</p>
-          <p className="text-muted mt-2">{r.mensaje}</p>
-        </div>
+        <Vacio
+          role="alert"
+          icono={CloudOff}
+          titulo="No se pudo cargar la Comunidad."
+          texto={r.mensaje}
+          salida={
+            <button
+              type="button"
+              onClick={() => setIntento((n) => n + 1)}
+              className={ENLACE}
+            >
+              Reintentar
+            </button>
+          }
+        />
       )}
 
       {r.fase === "ok" && r.filas.length === 0 && (
-        <div className={VACIO}>
-          <Users
-            size={28}
-            aria-hidden="true"
-            className="text-muted mx-auto mb-4 opacity-60"
-          />
-          <p className="text-ink text-lg">
-            {consulta.q || consulta.afinidad || consulta.formato
+        <Vacio
+          icono={Users}
+          titulo={
+            consulta.q || consulta.afinidad || consulta.formato
               ? "No hay barajas que coincidan con tu búsqueda."
-              : "Todavía no hay barajas públicas."}
-          </p>
-          <p className="text-muted mx-auto mt-3 max-w-[46ch] leading-relaxed">
-            Puedes publicar una desde{" "}
-            <Link href="/barajas" className={ENLACE}>
-              Mis barajas
-            </Link>
-            .
-          </p>
-        </div>
+              : "Todavía no hay barajas públicas."
+          }
+          texto={
+            <>
+              Puedes publicar una desde{" "}
+              <Link href="/barajas" className={ENLACE}>
+                Mis barajas
+              </Link>
+              .
+            </>
+          }
+        />
       )}
 
       {r.fase === "ok" && r.filas.length > 0 && (

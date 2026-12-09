@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Copy, Hammer, ImageDown, Layers, Link2, Plus, Trash2 } from "lucide-react";
 
+import { Vacio } from "../Vacio";
 import { copyShareLink } from "./actions";
 import { descargarImagenDeBaraja } from "./deck-image";
 import { ConfirmDialog } from "../ConfirmDialog";
@@ -23,7 +24,6 @@ import {
   BOTON_PRIMARIO,
   BOTON_SECUNDARIO_COMPACTO,
   HOVER_PELIGRO,
-  VACIO,
 } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -86,19 +86,17 @@ export function DeckListView() {
 
 function SinBarajas({ className }: { className?: string }) {
   return (
-    <div className={cn(VACIO, className)}>
-      <Layers
-        size={28}
-        aria-hidden="true"
-        className="text-muted mx-auto mb-4 opacity-60"
-      />
-      <p className="text-ink text-lg">Todavía no tienes barajas.</p>
-      <p className="text-muted mx-auto mt-3 max-w-[46ch] leading-relaxed">
-        {NUBE_ACTIVA
+    // Sin salida propia: «Armar una baraja» va justo encima, como primario.
+    <Vacio
+      icono={Layers}
+      titulo="Todavía no tienes barajas."
+      texto={
+        NUBE_ACTIVA
           ? "Las barajas que armes se guardan en este navegador y, si entras con tu cuenta, también en la nube, para tenerlas en cualquier equipo."
-          : "Las barajas que armes se guardan en este navegador."}
-      </p>
-    </div>
+          : "Las barajas que armes se guardan en este navegador."
+      }
+      className={className}
+    />
   );
 }
 
