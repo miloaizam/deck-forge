@@ -255,6 +255,7 @@ mientras baja.
 | Grilla (`CardTile`) | hasta 200 px | `CONTORNO_CARTA` | lazos, «Oro inicial», pie `− n +` en el constructor |
 | Mesa de `/baraja` | 10 por fila, copias apiladas | `CONTORNO_CARTA_GRUPO` (la pila entera) | lazos chicos, moneda, estrella de portada |
 | Mano de prueba | hasta 88 px | `CONTORNO_CARTA` | nada |
+| Mesa (`/mesa`) | 100 px lógicos, `rounded-mini` | `CONTORNO_CARTA` (cartas, montones y ventanas de mirar o buscar) | marcas y Fuerza |
 | Detalle (`CardModal`) | 420 px | — | lazos y selector de impresiones |
 | Filas (colección, panel) | 28–36 px, `rounded-mini` | la fila | — |
 

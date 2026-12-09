@@ -6,7 +6,12 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { CaraOdorso } from "./CaraOdorso";
 import { VentanaMesa } from "./VentanaMesa";
 import type { Card } from "@/lib/types";
-import { BOTON_ICONO_COMPACTO, BOTON_PRIMARIO, BOTON_SECUNDARIO } from "@/lib/ui";
+import {
+  BOTON_ICONO_COMPACTO,
+  BOTON_PRIMARIO,
+  BOTON_SECUNDARIO,
+  CONTORNO_CARTA,
+} from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 interface CartaRevelada {
@@ -81,8 +86,10 @@ export function DialogoRevelado(props: DialogoReveladoProps) {
                 aria-pressed={elegida === uid}
                 onClick={() => setElegida(elegida === uid ? null : uid)}
                 className={cn(
-                  "border-line hover:outline-brand-500 focus-visible:outline-brand-500 rounded-mini block w-full overflow-hidden border hover:outline-2 hover:outline-offset-2",
-                  elegida === uid && "outline-brand-500 outline-4 outline-offset-2",
+                  "border-line focus-visible:outline-brand-500 block w-full overflow-hidden border",
+                  CONTORNO_CARTA,
+                  "rounded-mini",
+                  elegida === uid && "outline-brand-500 outline-4",
                 )}
               >
                 <span className="sr-only">{card?.nombre ?? "Carta"}</span>

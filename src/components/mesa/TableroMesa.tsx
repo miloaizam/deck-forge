@@ -40,6 +40,7 @@ import {
   AVISO_EN_LINEA,
   BOTON_PRIMARIO_COMPACTO,
   BOTON_SECUNDARIO_COMPACTO,
+  CONTORNO_CARTA,
 } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 import {
@@ -575,7 +576,12 @@ export function TableroMesa({
           onPointerCancel={() => setArrastre(null)}
           onClick={(e) => alPulsarCarta(e, uid)}
           onContextMenu={(e) => alMenuContextual(e, uid)}
-          className="border-line focus-visible:outline-brand-500 hover:outline-brand-500 rounded-mini relative block size-full cursor-grab touch-none overflow-hidden border hover:outline-2 hover:outline-offset-2 active:cursor-grabbing"
+          // El contorno de la casa: anillo y alza de 4 px, como en el catalogo.
+          className={cn(
+            "border-line focus-visible:outline-brand-500 relative block size-full cursor-grab touch-none overflow-hidden border active:cursor-grabbing",
+            CONTORNO_CARTA,
+            "rounded-mini",
+          )}
         >
           <span className={cn("block size-full", girada && "rotate-180")}>
             <CaraOdorso card={card} bocaAbajo={f.bocaAbajo} />
@@ -732,7 +738,9 @@ export function TableroMesa({
           }
         }}
         className={cn(
-          "border-line focus-visible:outline-brand-500 hover:outline-brand-500 rounded-mini absolute cursor-grab touch-none overflow-hidden border hover:outline-2 hover:outline-offset-2",
+          "border-line focus-visible:outline-brand-500 absolute cursor-grab touch-none overflow-hidden border",
+          CONTORNO_CARTA,
+          "rounded-mini",
           arrastre?.uid === tope.uid && arrastre.x !== null && "opacity-30",
         )}
         // El grosor del monton se insinua con sombras apiladas.
@@ -1012,8 +1020,10 @@ export function TableroMesa({
                             )
                       }
                       className={cn(
-                        "border-line focus-visible:outline-brand-500 hover:outline-brand-500 rounded-mini block w-full overflow-hidden border hover:outline-2 hover:outline-offset-2",
-                        elegida && "outline-brand-500 outline-4 outline-offset-2",
+                        "border-line focus-visible:outline-brand-500 block w-full overflow-hidden border",
+                        CONTORNO_CARTA,
+                        "rounded-mini",
+                        elegida && "outline-brand-500 outline-4",
                       )}
                     >
                       <span className="sr-only">{card?.nombre ?? "Carta"}</span>
