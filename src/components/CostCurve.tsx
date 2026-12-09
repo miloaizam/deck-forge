@@ -27,9 +27,13 @@ interface CostCurveProps {
 
 const cartas = (n: number) => `${n} ${n === 1 ? "carta" : "cartas"}`;
 
-/** Lo que tarda cada barra en crecer, y el desfase entre una y la siguiente. */
-const CRECER_MS = 700;
-const DESFASE_MS = 70;
+/**
+ * Lo que tarda cada barra en crecer, y el desfase entre una y la siguiente:
+ * en la escala de movimiento del sitio (DESIGN.md §5), la curva entera entra
+ * en medio segundo. Iba a 700 y 70 ms, mas de un segundo de espera.
+ */
+const CRECER_MS = 250;
+const DESFASE_MS = 40;
 
 /**
  * Cuantas cartas del principal hay de cada coste, en barras. La usan el panel
@@ -121,7 +125,7 @@ export function CostCurve({
                   transitionDelay: visto ? `${i * DESFASE_MS + CRECER_MS / 2}ms` : "0ms",
                 }}
                 className={cn(
-                  "text-[11px] tabular-nums transition-opacity duration-300",
+                  "text-[11px] tabular-nums transition-opacity duration-200",
                   p.n > 0 ? "text-ink" : "text-muted/50",
                   visto ? "opacity-100" : "opacity-0",
                 )}
@@ -139,7 +143,7 @@ export function CostCurve({
                   style={{
                     height: p.n > 0 ? `${(p.n / max) * 100}%` : "2px",
                     // Dos transiciones con su propio ritmo: la de entrada,
-                    // lenta y escalonada; la de despues, corta y sin retraso.
+                    // escalonada; la de despues, sin retraso.
                     transition: `scale ${CRECER_MS}ms var(--ease-out-soft) ${retraso}, height 200ms var(--ease-out-soft)`,
                   }}
                 />
