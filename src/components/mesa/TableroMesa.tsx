@@ -42,26 +42,19 @@ import {
   BOTON_SECUNDARIO_COMPACTO,
 } from "@/lib/ui";
 import { cn } from "@/lib/utils";
+import {
+  ALTO,
+  ALTO_DUO,
+  ALTO_RIVAL,
+  ANCHO,
+  MANO_RIVAL,
+  SEPARACION,
+} from "@/lib/mesa/medidas";
 
-/**
- * La mesa tiene un tamano LOGICO fijo y se escala a la ventana con CSS
- * (GAME.md §5): asi las cartas guardan sus proporciones en cualquier pantalla
- * de escritorio y las coordenadas del arrastre se calculan una sola vez.
- */
-const ANCHO = 1600;
-const ALTO = 790;
 const CARTA_W = 100;
 const CARTA_H = 143;
 /** Alto del rotulo de cada zona, sobre las cartas. */
 const ROTULO = 26;
-/**
- * Con rival, su mitad va arriba: su mano en una franja de dorsos y sus tres
- * filas en espejo, con su Linea de Ataque frente a la propia (GAME.md §5).
- */
-const MANO_RIVAL = 80;
-const ALTO_RIVAL = 16 + MANO_RIVAL + 10 + 554;
-const SEPARACION = 6;
-const ALTO_DUO = ALTO_RIVAL + SEPARACION + ALTO;
 
 interface Caja {
   x: number;

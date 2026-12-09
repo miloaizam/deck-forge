@@ -1,3 +1,4 @@
+import { ALTO_DUO, ANCHO } from "@/lib/mesa/medidas";
 import { CARD_RATIO, COLUMNAS_GRILLA } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -144,6 +145,30 @@ function DeckPanelSkeleton() {
       <Skeleton className="h-24 w-full" />
       <Skeleton className="h-4 w-1/2" />
       <Skeleton className="h-4 w-2/3" />
+    </div>
+  );
+}
+
+/**
+ * La mesa del 1v1 mientras se conecta: la fila de acciones, el tablero con su
+ * proporcion de dos jugadores y el registro al lado, como en TableroMesa.
+ */
+export function TableroSkeleton() {
+  return (
+    <div aria-hidden="true" className="flex flex-col gap-3">
+      <div className="flex flex-wrap gap-2">
+        <Skeleton className="rounded-chip h-9 w-44" />
+        <Skeleton className="rounded-chip h-9 w-28" />
+        <Skeleton className="rounded-chip h-9 w-28" />
+        <Skeleton className="rounded-chip h-9 w-28" />
+      </div>
+      <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_17rem] xl:items-start">
+        <div
+          className="esqueleto rounded-panel w-full"
+          style={{ aspectRatio: `${ANCHO} / ${ALTO_DUO}` }}
+        />
+        <Skeleton className="rounded-card h-80 xl:h-[30rem]" />
+      </div>
     </div>
   );
 }

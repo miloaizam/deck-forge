@@ -16,7 +16,7 @@ import {
 
 import { ConfirmDialog } from "../ConfirmDialog";
 import { token } from "../nube/nube";
-import { DeckListSkeleton } from "../Skeleton";
+import { TableroSkeleton } from "../Skeleton";
 import { toast } from "../toast";
 import { DialogoResultado, type Eleccion } from "./DialogoResultado";
 import {
@@ -149,7 +149,7 @@ interface MesaEnLineaProps {
  */
 export function MesaEnLinea(props: MesaEnLineaProps) {
   const escritorio = useEscritorio();
-  if (escritorio === null) return <DeckListSkeleton />;
+  if (escritorio === null) return <TableroSkeleton />;
   if (!escritorio) {
     return (
       <div className={VACIO}>
@@ -624,6 +624,7 @@ function Conectada({
               : `Preparando la mesa: esperando a que ${nombres[rival]} entre.`
             : "Conectando a la mesa…"}
         </p>
+        <TableroSkeleton />
         {dialogoAbandonar}
       </div>
     );
