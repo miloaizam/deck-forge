@@ -273,10 +273,11 @@
   color: var(--color-accent);
 }
 
-/* Una imagen de carta que todavia esta bajando: su hueco late con un brillo
-   que cruza. Va en el fondo del propio <img>, asi que el arte lo tapa al
-   llegar; y al llegar se apaga (`data-cargada`, lo pone `marcarCargada` de
-   CardTile) para no seguir repintando detras de una imagen opaca. */
+/* Lo que todavia esta bajando lleva un brillo que cruza: el unico lenguaje
+   de carga del sitio. `.imagen-carga` va en el fondo del propio <img>, asi
+   que el arte lo tapa al llegar; y al llegar se apaga (`data-cargada`, lo
+   pone `marcarCargada` de CardTile) para no seguir repintando detras de una
+   imagen opaca. `.esqueleto` es el mismo brillo en los bloques de `Skeleton`. */
 @keyframes brillo-carga {
   from {
     background-position: 100% 0;
@@ -286,7 +287,8 @@
   }
 }
 @layer components {
-  .imagen-carga {
+  .imagen-carga,
+  .esqueleto {
     background-color: var(--color-panel);
     background-image: linear-gradient(
       100deg,

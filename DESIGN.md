@@ -167,7 +167,7 @@ Las cifras de contadores y tablas van siempre con `tabular-nums`.
 | Desplegables, panel de filtros, preguntas | `despliegue`, `pliegue`, `desplegable` |
 | Avisos flotantes | `aviso` / `aviso-saliendo` (+ barra `aviso-tiempo`) |
 | Elementos de una lista que entran | `aparece` (fundido y sube 4 px), `fila-entra` |
-| Imagen que carga | `imagen-carga` (su hueco late) |
+| Lo que carga | `imagen-carga` en una imagen, `.esqueleto` en un `Skeleton`: el mismo brillo que cruza |
 | Cambio de página desde la navbar | View Transition `pagina` (la navbar queda quieta) |
 | Carta del detalle | `CartaInclinable` (se inclina hasta 10° con un reflejo; sin brillo holográfico ni giroscopio) |
 

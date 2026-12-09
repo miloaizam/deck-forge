@@ -2,29 +2,23 @@ import { CARD_RATIO, COLUMNAS_GRILLA } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 /**
- * Esqueletos de carga: la forma de lo que viene, en gris y latiendo, mientras
- * llega. Sin spinner, que no dice nada de lo que va a aparecer ni de donde.
+ * Esqueletos de carga: la forma de lo que viene, en gris y con el brillo que
+ * cruza de las cartas que bajan (`.esqueleto`), mientras llega. Sin spinner, que no dice nada de lo que va a aparecer ni de donde.
  *
  * Todos son decorado (`aria-hidden`). Lo que se anuncia es el `aria-busy` y el
  * "Cargando…" de `PageSkeleton`, una vez por pantalla y no por bloque.
  *
- * Con "reducir movimiento" el latido se queda quieto (globals.css).
+ * Con "reducir movimiento" el brillo se queda quieto (globals.css).
  */
 export function Skeleton({ className }: { className?: string }) {
-  return (
-    <div aria-hidden="true" className={cn("bg-panel animate-pulse rounded", className)} />
-  );
+  return <div aria-hidden="true" className={cn("esqueleto rounded", className)} />;
 }
 
 /** Una carta de la grilla: el arte y las dos lineas de texto de debajo. */
 function CardSkeleton() {
   return (
     <div className="border-line rounded-card overflow-hidden border">
-      <div
-        aria-hidden="true"
-        className="bg-panel animate-pulse"
-        style={{ aspectRatio: CARD_RATIO }}
-      />
+      <div aria-hidden="true" className="esqueleto" style={{ aspectRatio: CARD_RATIO }} />
       <div className="flex flex-col gap-1.5 px-2.5 py-2.5">
         <Skeleton className="h-3 w-3/4" />
         <Skeleton className="h-2.5 w-1/2" />
@@ -131,7 +125,7 @@ export function DeckDetailSkeleton() {
         {Array.from({ length: 10 }, (_, i) => (
           <div
             key={i}
-            className="bg-panel rounded-card animate-pulse"
+            className="esqueleto rounded-card"
             style={{ aspectRatio: CARD_RATIO }}
           />
         ))}
