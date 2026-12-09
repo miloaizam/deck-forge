@@ -224,7 +224,14 @@ export function CuentaView() {
         </div>
       </section>
 
-      <section className="border-line rounded-panel flex flex-col gap-3 border border-dashed p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-6 md:col-span-2 lg:col-span-3">
+      {/* Un panel mas, sin borde punteado: el peligro lo dicen el texto y el
+          HOVER_PELIGRO del boton, no una caja distinta. */}
+      <section
+        className={cn(
+          PANEL,
+          "flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6 md:col-span-2 lg:col-span-3",
+        )}
+      >
         <div className="flex-1">
           <h2 className="font-semibold">Borrar la cuenta</h2>
           <p className="text-muted mt-1 text-[13px] leading-relaxed">
