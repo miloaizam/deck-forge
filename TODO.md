@@ -77,8 +77,8 @@ inicio del teléfono como una app.
 
 Sale de la auditoría visual del 09-12-2026 (código en `779ce8d` y recorrido
 del sitio publicado). Va por sesiones, en orden: cada una deja el sitio
-revisable. Las sesiones 5 y 6 esperan decisiones del dueño, que van anotadas
-en cada una; no se toman solas (CLAUDE.md §5).
+revisable. La sesión 6 espera una decisión del dueño, anotada en ella; no
+se toma sola (CLAUDE.md §5).
 
 ### Sesión 1 · Probar con cuenta lo que ya se arregló
 
@@ -94,21 +94,6 @@ sesión iniciada, que el preview sin Supabase no muestra:
 - recargar una sala estando listo: debe volver a mostrar la baraja.
 - **Terminado cuando:** los cinco se ven bien en el sitio publicado, o con
   `pnpm run e2e:nube` y `e2e/sala.spec.ts`.
-
-### Sesión 5 · Piezas sueltas
-
-- **Por dónde empezar:** iconos a 14 (con texto), 16 (solos) y 12 (en
-  pastillas); `Pagination`, `BotonPortada` y `ScrollTopButton` sobre las
-  constantes; un chip
-  «×N» compartido; `PASTILLA` en el Oro de `CardTile` y en la fe de erratas;
-  `CONTADOR` en `CardModal`; `BLOQUEADO` y `disabled` en un solo valor;
-  transiciones con nombre y de 250 ms o menos; el disparador de `Select`
-  igual que Filtros; `ComunidadView` sin copias de `Filters` ni de
-  `TarjetaBaraja`.
-- **Decisiones pendientes:** la curva de costes (700 ms y escala) y los
-  chevrons que giran.
-- **Terminado cuando:** las mismas acciones se ven iguales en todas las
-  vistas.
 
 ### Sesión 6 · Tema claro y documentos
 

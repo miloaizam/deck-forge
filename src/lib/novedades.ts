@@ -85,6 +85,16 @@ const MESA_PIEZAS: Novedad = {
 };
 
 export const NOVEDADES: Novedad[] = [
+  {
+    fecha: "2026-12-09",
+    version: "7.6.0",
+    tipo: "Mejora",
+    titulo: "Los mismos botones, iconos y etiquetas en todas las vistas",
+    texto: [
+      "La Comunidad, la paginación y el botón de volver arriba usan los mismos botones que el resto del sitio, y una lista de filtro se ve igual que el botón «Filtros» que tiene al lado. Lo que no se puede pulsar se atenúa siempre igual.",
+      "La curva de costes entra en medio segundo en vez de más de uno, y las flechas que se despliegan giran con el mismo ritmo en todas partes.",
+    ],
+  },
   ...(MESA_ACTIVA ? [MESA_PIEZAS] : []),
   {
     fecha: "2026-12-09",
