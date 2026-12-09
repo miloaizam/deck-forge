@@ -3,7 +3,7 @@
 import { RotateCw } from "lucide-react";
 
 import type { Turno } from "@/lib/mesa/table";
-import { BOTON_SECUNDARIO_COMPACTO } from "@/lib/ui";
+import { BOTON_PRIMARIO_COMPACTO } from "@/lib/ui";
 
 interface MarcadorTurnoProps {
   turno: Turno;
@@ -20,7 +20,8 @@ export function MarcadorTurno({ turno, onPasar }: MarcadorTurnoProps) {
   return (
     <nav aria-label="Turno" className="flex items-center gap-2">
       <p className="text-ink text-[14px] font-bold tabular-nums">Turno {turno.numero}</p>
-      <button type="button" onClick={onPasar} className={BOTON_SECUNDARIO_COMPACTO}>
+      {/* El unico primario del tablero: es lo que se pulsa cada turno. */}
+      <button type="button" onClick={onPasar} className={BOTON_PRIMARIO_COMPACTO}>
         <RotateCw size={14} aria-hidden="true" />
         Pasar turno
       </button>
