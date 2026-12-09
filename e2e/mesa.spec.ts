@@ -193,7 +193,7 @@ test("mirar, buscar, barajar desde el Cementerio, marcas, turno y registro", asy
   const mirando = page.getByRole("dialog", { name: "Mirar las 3 de arriba" });
   await expect(mirando).toBeVisible();
   await mirando
-    .getByRole("button", { name: /^Bajar / })
+    .getByRole("button", { name: /^Mover .* después$/ })
     .first()
     .click();
   await mirando.getByRole("button", { name: "Devolver arriba en este orden" }).click();

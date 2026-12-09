@@ -115,7 +115,11 @@ export function DialogoRevelado(props: DialogoReveladoProps) {
                     type="button"
                     onClick={() => correr(i, -1)}
                     disabled={i === 0}
-                    aria-label={`Subir ${card?.nombre ?? "carta"}`}
+                    // «Antes» y no «Subir»: la fila es horizontal y las
+                    // flechas la siguen; el texto de arriba dice que la
+                    // primera queda arriba del Castillo.
+                    aria-label={`Mover ${card?.nombre ?? "carta"} antes`}
+                    title="Mover antes"
                     className={BOTON_ICONO_COMPACTO}
                   >
                     <ChevronLeft size={14} aria-hidden="true" />
@@ -124,7 +128,8 @@ export function DialogoRevelado(props: DialogoReveladoProps) {
                     type="button"
                     onClick={() => correr(i, 1)}
                     disabled={i === orden.length - 1}
-                    aria-label={`Bajar ${card?.nombre ?? "carta"}`}
+                    aria-label={`Mover ${card?.nombre ?? "carta"} después`}
+                    title="Mover después"
                     className={BOTON_ICONO_COMPACTO}
                   >
                     <ChevronRight size={14} aria-hidden="true" />
