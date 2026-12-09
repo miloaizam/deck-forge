@@ -149,7 +149,8 @@ export function TarjetaBaraja({
               {stats.totalPrincipal}/{DECK_TOTAL} cartas
               {stats.totalSide > 0 && ` · side ${stats.totalSide}`}
               {` · ${NOMBRE_FORMATO[deck.formato]} · `}
-              {formatFecha(deck.actualizado)}
+              {/* Entera o en la linea siguiente: se partia en «06-12-» / «2026». */}
+              <span className="whitespace-nowrap">{formatFecha(deck.actualizado)}</span>
             </p>
             {/* Dos lineas como mucho: la tarjeta tiene que seguir midiendo lo
                 mismo lleve nota o no. */}

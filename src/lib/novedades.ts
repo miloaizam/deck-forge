@@ -74,6 +74,16 @@ const MESA_SALAS_VACIAS: Novedad = {
 
 export const NOVEDADES: Novedad[] = [
   {
+    fecha: "2026-12-09",
+    version: "7.2.1",
+    tipo: "Arreglo",
+    titulo: "La barra de arriba entra en los teléfonos más angostos",
+    texto: [
+      "En pantallas muy angostas, el botón del menú quedaba cortado y la página se corría de lado. Ahí la barra muestra ahora solo el logo de la llama y todo cabe.",
+      "Con el tema claro, la barra del navegador del teléfono también se pone clara. El botón para volver arriba aparece deslizándose, y en Mis barajas la fecha de una baraja ya no se parte en dos líneas.",
+    ],
+  },
+  {
     fecha: "2026-11-27",
     version: "7.2.0",
     tipo: "Mejora",

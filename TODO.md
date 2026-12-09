@@ -87,8 +87,6 @@ en cada una; no se toman solas (CLAUDE.md §5).
 - **Id repetido**: `ConfirmDialog.tsx` usa el id fijo `confirm-titulo` y
   `BuilderView` monta dos diálogos. `useId()`.
 - **Spinner en Cuenta**: `animate-spin` al sincronizar (`CuentaView.tsx`).
-- **La fecha se parte**: «06-12-» / «2026» en `TarjetaBaraja.tsx` cuando hay
-  pastilla «Pública».
 - **Recargar la sala pierde la baraja de quien está listo**:
   `SalaDetalle.tsx` la busca con el estado local `elegida`.
 - **Terminado cuando:** cada uno se ve bien en el navegador, a 320 px y en los
