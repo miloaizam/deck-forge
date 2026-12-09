@@ -7,6 +7,7 @@ import {
   BOTON_SECUNDARIO,
   type TonoAccion,
   TITULO_PANEL,
+  MODAL_CHICO,
 } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -81,7 +82,7 @@ export function ConfirmDialog({
       // el estado de quien lo abrio nunca se queda creyendo que sigue abierto.
       onClose={onCancel}
       aria-labelledby={tituloId}
-      className="panel-anim panel-crece bg-surface border-line text-ink shadow-panel rounded-panel m-auto w-[min(30rem,calc(100vw-2rem))] border p-0 backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+      className={MODAL_CHICO}
     >
       <div className="flex flex-col gap-2 p-5 sm:p-6">
         <h2 id={tituloId} className={TITULO_PANEL}>

@@ -214,6 +214,17 @@ export const AVISO_EN_LINEA =
 export const VACIO =
   "border-line rounded-panel border border-dashed px-6 py-16 text-center";
 
+/**
+ * La caja de todo `<dialog>`: superficie, sombra, entrada con `panel-anim` y
+ * el fondo oscurecido y borroso. Cada uno suma su forma (centrado, de lado o
+ * desde abajo), su direccion de entrada y el lado del borde.
+ */
+export const MODAL =
+  "panel-anim bg-surface border-line text-ink shadow-panel p-0 backdrop:bg-black/70 backdrop:backdrop-blur-sm";
+
+/** El modal chico y centrado: confirmar, reportar. */
+export const MODAL_CHICO = `${MODAL} panel-crece rounded-panel m-auto w-[min(30rem,calc(100vw-2rem))] border`;
+
 /** Una etiqueta chica de texto: estado de una baraja, tipo de novedad, tipo de carta. */
 export const PASTILLA =
   "rounded-chip inline-flex shrink-0 items-center gap-1 px-2 py-0.5 text-[12px] font-medium";

@@ -6,7 +6,7 @@ import { ChevronDown, CircleHelp, Sparkles, X } from "lucide-react";
 
 import { Skeleton } from "./Skeleton";
 import type { FaqSection, Segmento } from "@/lib/faq";
-import { BOTON_ICONO_LIBRE, TITULO_PANEL, ROTULO } from "@/lib/ui";
+import { BOTON_ICONO_LIBRE, TITULO_PANEL, ROTULO, MODAL } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 /**
@@ -91,7 +91,10 @@ export function HelpButton() {
         onClick={(e) => {
           if (e.target === ref.current) cerrar();
         }}
-        className="panel-anim panel-derecha bg-surface border-line text-ink shadow-panel sm:rounded-l-panel m-0 ml-auto h-dvh max-h-dvh w-[min(30rem,100vw)] max-w-none border-l p-0 backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+        className={cn(
+          MODAL,
+          "panel-derecha sm:rounded-l-panel m-0 ml-auto h-dvh max-h-dvh w-[min(30rem,100vw)] max-w-none border-l",
+        )}
       >
         <div className="flex h-full flex-col">
           {/* Un <div> y no un <header>: el panel vive dentro de la navbar, y un

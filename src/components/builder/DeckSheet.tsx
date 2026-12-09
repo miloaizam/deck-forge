@@ -6,7 +6,8 @@ import { ChevronUp, X } from "lucide-react";
 import { AutoHeight } from "../AutoHeight";
 import { EstadoPastilla, type EstadoDeBaraja } from "../decks/DeckIssues";
 import { DECK_TOTAL } from "@/lib/deck-rules";
-import { BOTON_ICONO_LIBRE, TITULO_PANEL } from "@/lib/ui";
+import { BOTON_ICONO_LIBRE, TITULO_PANEL, MODAL } from "@/lib/ui";
+import { cn } from "@/lib/utils";
 
 interface DeckSheetProps {
   total: number;
@@ -87,7 +88,10 @@ export function DeckSheet({
         onClick={(e) => {
           if (e.target === ref.current) ref.current?.close();
         }}
-        className="panel-anim panel-abajo bg-surface border-line text-ink shadow-panel rounded-t-panel mt-auto mb-0 w-full max-w-none border-t p-0 backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+        className={cn(
+          MODAL,
+          "panel-abajo rounded-t-panel mt-auto mb-0 w-full max-w-none border-t",
+        )}
       >
         <div className="relative">
           <div className="border-line bg-surface sticky top-0 z-10 flex items-center justify-between border-b px-4 py-3">

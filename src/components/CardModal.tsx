@@ -27,6 +27,7 @@ import {
   BOTON_SUAVE,
   PASTILLA,
   ROTULO,
+  MODAL,
 } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -161,7 +162,10 @@ export function CardModal({
       // El alto lo pone el area que scrollea, no el dialogo: asi hay un solo
       // lugar donde vive el tope y el dialogo se dimensiona por su contenido.
       // `overflow-hidden` esta solo para que las esquinas redondeadas recorten.
-      className="panel-anim panel-sube bg-surface border-line text-ink shadow-panel rounded-panel m-auto w-[min(56rem,calc(100vw-2rem))] overflow-hidden border p-0 backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+      className={cn(
+        MODAL,
+        "panel-sube rounded-panel m-auto w-[min(56rem,calc(100vw-2rem))] overflow-hidden border",
+      )}
     >
       {mostrada && (
         <div className="relative">
