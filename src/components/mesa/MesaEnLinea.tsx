@@ -6,6 +6,7 @@ import * as z from "zod/mini";
 import {
   Flag,
   Hourglass,
+  DoorOpen,
   LogOut,
   Monitor,
   RotateCw,
@@ -507,11 +508,13 @@ function Conectada({
         <LogOut size={14} aria-hidden="true" />
         Abandonar la serie
       </button>
+      {/* El mismo «Salir por ahora» que entre juegos: boton e icono. */}
       <Link
         href="/mesa/"
         title="La sala queda abierta: si no vuelves en 2 minutos, la serie es de tu rival."
-        className={cn(ENLACE, "text-[14px]")}
+        className={BOTON_SECUNDARIO_COMPACTO}
       >
+        <DoorOpen size={14} aria-hidden="true" />
         Salir por ahora
       </Link>
     </div>
