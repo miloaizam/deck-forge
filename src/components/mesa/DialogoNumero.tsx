@@ -11,6 +11,8 @@ interface DialogoNumeroProps {
   /** El verbo del boton: «Mirar», «Botar». */
   accion: string;
   maximo: number;
+  /** De quien es el Castillo: «tu Castillo», «el Castillo de Ana». */
+  castillo: string;
   onAceptar: (n: number) => void;
   onCerrar: () => void;
 }
@@ -20,6 +22,7 @@ export function DialogoNumero({
   titulo,
   accion,
   maximo,
+  castillo,
   onAceptar,
   onCerrar,
 }: DialogoNumeroProps) {
@@ -53,7 +56,7 @@ export function DialogoNumero({
         </button>
       </div>
       <p className="text-muted mt-2 text-center text-[13px]">
-        Quedan {maximo} en el Castillo.
+        Quedan {maximo} en {castillo}.
       </p>
       <div className="mt-5 flex justify-end gap-2">
         <button type="button" onClick={onCerrar} className={BOTON_SECUNDARIO}>

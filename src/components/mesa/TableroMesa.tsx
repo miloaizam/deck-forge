@@ -1079,6 +1079,13 @@ export function TableroMesa({
           }
           accion={PEDIDO[pedido.tipo].accion}
           maximo={objetivoPedido.zonas.castillo.length}
+          // Sobre el del rival, el aviso decia «en el Castillo» como si fuera
+          // el propio.
+          castillo={
+            pedido.jugador === YO
+              ? "tu Castillo"
+              : `el Castillo de ${quien(pedido.jugador)}`
+          }
           onAceptar={(n) =>
             hacer(
               pedido.tipo === "botar"
