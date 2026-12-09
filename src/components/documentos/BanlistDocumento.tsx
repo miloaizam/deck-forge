@@ -6,7 +6,7 @@ import { DocumentSection } from "./DocumentSection";
 import { ID_NOTAS, NotasTranscripcion } from "./NotasTranscripcion";
 import { DOCUMENTO_BANLIST, fechaLarga } from "@/lib/documentos";
 import { BANLISTS, pesoDelPdf } from "@/lib/documentos-data";
-import { DESCRIPCION_FORMATO, NOMBRE_FORMATO } from "@/lib/formatos";
+import { NOMBRE_FORMATO } from "@/lib/formatos";
 import type { Formato } from "@/lib/types";
 import { CONTADOR } from "@/lib/ui";
 
@@ -17,12 +17,12 @@ const ITEM =
   "bg-panel border-line rounded-card flex items-center gap-2.5 border px-3.5 py-2.5 text-[14px] font-medium";
 
 /** Lo que dice la cabecera de cada Banlist. */
+// Una linea en escritorio (DESIGN.md §5, la cabecera de cada pagina).
 const BAJADA: Record<Formato, string> = {
   estandar:
-    "Qué cartas no se pueden jugar, cuáles van con una sola copia y las erratas que se aplican al formato.",
-  vcr: "Qué cartas no se pueden jugar, cuáles van con una sola copia, cuáles son Errantes y qué cartas de fuera del bloque se admiten.",
-  infanteria:
-    "Qué cartas no se pueden jugar, cuáles van con una sola copia y cuáles son Errantes.",
+    "Todas las frecuencias: las cartas prohibidas, las Únicas y las erratas del formato.",
+  vcr: "Solo Vasallos, Cortesanos y Reales: prohibidas, Únicas, Errantes y cartas de fuera del bloque.",
+  infanteria: "Solo Vasallos y Cortesanos: prohibidas, Únicas y Errantes.",
 };
 
 /**
@@ -47,7 +47,7 @@ export function BanlistDocumento({ formato }: { formato: Formato }) {
       <DocumentHeader
         doc={ficha}
         titulo={`Banlist ${NOMBRE_FORMATO[formato]}`}
-        bajada={`${formato === "estandar" ? "" : `${DESCRIPCION_FORMATO[formato]} `}${BAJADA[formato]}`}
+        bajada={BAJADA[formato]}
         origen={origen}
         peso={pesoDelPdf(ficha)}
       />

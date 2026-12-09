@@ -54,7 +54,7 @@ export default async function DarPage() {
       <DocumentHeader
         doc={DOCUMENTOS.dar}
         titulo={DAR.titulo}
-        bajada="Cómo se juega, regla por regla: las partes de una carta, las zonas, las habilidades, las fases del turno y los conceptos del juego."
+        bajada="Cómo se juega, regla por regla: cartas, zonas, habilidades, fases del turno y conceptos."
         origen={`Transcripción de DeckForge del documento oficial «${DAR.original.titulo}», revisión de ${DAR.original.revision}. Versión del ${fechaLarga(DAR.version)}. El texto de las reglas se copia del original; lo que se corrigió está al final, en las notas de la transcripción.`}
         peso={pesoDelPdf(DOCUMENTOS.dar)}
       />

@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { ChevronLeft } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { DocumentActions } from "./DocumentActions";
 import type { Documento } from "@/lib/documentos";
 import { TITULO_PAGINA } from "@/lib/ui";
 
-/** La cabecera de la pagina de un documento: volver, titulo, origen y el PDF. */
+/** La cabecera de la pagina de un documento: titulo, origen y el PDF. */
 export function DocumentHeader({
   doc,
   titulo,
@@ -25,14 +24,13 @@ export function DocumentHeader({
 }) {
   return (
     <header>
-      <Link
-        href="/documentos"
-        className="text-muted hover:text-ink focus-visible:outline-brand-500 rounded-chip -ml-1 inline-flex items-center gap-1 px-1 text-[13px] transition-colors"
-      >
-        <ChevronLeft size={14} aria-hidden="true" />
-        Documentos
-      </Link>
-      <p className="eyebrow mt-4 mb-3">Documentos</p>
+      {/* El eyebrow es la vuelta, como en el detalle de una baraja: un enlace
+          «‹ Documentos» encima repetia la misma palabra. */}
+      <p className="eyebrow mb-3">
+        <Link href="/documentos" className="hover:text-ink">
+          Documentos
+        </Link>
+      </p>
       <h1 className={TITULO_PAGINA}>{titulo}</h1>
       <p className="text-muted mt-3 leading-relaxed">{bajada}</p>
       <p className="text-muted mt-2 text-[13px] leading-relaxed">{origen}</p>

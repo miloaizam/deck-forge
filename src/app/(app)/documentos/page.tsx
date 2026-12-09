@@ -25,9 +25,8 @@ export default function DocumentosPage() {
       <p className="eyebrow mb-3">Documentos</p>
       <h1 className={TITULO_PAGINA}>Reglas del formato</h1>
       <p className="text-muted mt-3 leading-relaxed">
-        Los documentos oficiales del formato, puedes leerlos aquí mismo o descargarlos en
-        formato PDF. El DAR y la Fe de Erratas valen para los tres formatos de juego; la
-        Banlist, cada uno tiene la suya.
+        Léelos aquí o descárgalos en PDF. El DAR y la Fe de Erratas valen para los tres
+        formatos; cada uno tiene su Banlist.
       </p>
 
       {/* Una sobre otra hasta xl, y de a tres desde ahi, todas del mismo
