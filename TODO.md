@@ -80,12 +80,20 @@ del sitio publicado). Va por sesiones, en orden: cada una deja el sitio
 revisable. Las sesiones 3 a 6 esperan decisiones del dueño, que van anotadas
 en cada una; no se toman solas (CLAUDE.md §5).
 
-### Sesión 1 · Bugs que se ven hoy
+### Sesión 1 · Probar con cuenta lo que ya se arregló
 
-- **Recargar la sala pierde la baraja de quien está listo**:
-  `SalaDetalle.tsx` la busca con el estado local `elegida`.
-- **Terminado cuando:** cada uno se ve bien en el navegador, a 320 px y en los
-  dos temas, y `pnpm run check` pasa.
+Los arreglos de la sesión 1 están hechos y probados sin cuenta (navbar a
+320 px, color de la barra del navegador, «Volver arriba»). Falta verlos con
+sesión iniciada, que el preview sin Supabase no muestra:
+
+- el esqueleto del panel del constructor (`bg-line`) mientras baja el
+  catálogo;
+- los dos `ConfirmDialog` del constructor con ids distintos;
+- el icono quieto de «Sincronizando…» en Cuenta;
+- la fecha entera en una tarjeta de Mis barajas con la pastilla «Pública»;
+- recargar una sala estando listo: debe volver a mostrar la baraja.
+- **Terminado cuando:** los cinco se ven bien en el sitio publicado, o con
+  `pnpm run e2e:nube` y `e2e/sala.spec.ts`.
 
 ### Sesión 2 · Las constantes que faltan
 

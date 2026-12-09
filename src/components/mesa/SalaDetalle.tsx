@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Check, Flag, Link2, LogOut, Trophy, Undo2 } from "lucide-react";
+import * as z from "zod/mini";
 
 import { ConCatalogo } from "../ConCatalogo";
 import { ConfirmDialog } from "../ConfirmDialog";
@@ -18,6 +19,7 @@ import { DeckListSkeleton } from "../Skeleton";
 import { toast } from "../toast";
 import {
   guardarBaraja,
+  leerPrivado,
   latido,
   marcarLista,
   mensajeDeSala,
@@ -27,7 +29,7 @@ import {
 import { indiceDe, isLegal, validateDeck } from "@/lib/deck-rules";
 import { NOMBRE_FORMATO } from "@/lib/formatos";
 import { miLado, NOMBRE_ESTADO_SALA, nombreEnSala, type Sala } from "@/lib/mesa/sala";
-import type { Card, Formato } from "@/lib/types";
+import { deckSchema, type Card, type Deck, type Formato } from "@/lib/types";
 import {
   AVISO_EN_LINEA,
   BOTON_ICONO,
@@ -217,6 +219,9 @@ interface SalaAbiertaProps {
   refrescar: () => Promise<void>;
 }
 
+/** Lo que hace falta de la fila privada: la baraja con que se marco listo. */
+const privadoSchema = z.object({ baraja: deckSchema });
+
 function SalaAbierta({
   sala,
   uid,
@@ -251,6 +256,24 @@ function SalaAbierta({
     return m;
   }, [decks, deFormato, sala.formato]);
 
+  // Al recargar, `elegida` vuelve vacia aunque el jugador ya este listo: la
+  // baraja con que se marco listo se lee de su fila privada (solo la ve el).
+  const [guardada, setGuardada] = useState<Deck | null>(null);
+  useEffect(() => {
+    if (!listo || elegida) return;
+    let vivo = true;
+    leerPrivado(sala.id, uid)
+      .then((d) => {
+        const r = privadoSchema.safeParse(d);
+        if (vivo && r.success) setGuardada(r.data.baraja);
+      })
+      // Sin la fila, queda como antes: el aviso de listo sin tarjeta.
+      .catch(() => {});
+    return () => {
+      vivo = false;
+    };
+  }, [listo, elegida, sala.id, uid]);
+
   const legales = decks.filter((d) => motivos.get(d.id) === null);
   const baraja = decks.find((d) => d.id === elegida) ?? null;
 
@@ -280,7 +303,11 @@ function SalaAbierta({
   // Las barajas se eligen con las tarjetas de Mis barajas, validadas con el
   // formato de la SALA: la pastilla dice si cumplen ahi.
   const indiceSala = indiceDe(deFormato(sala.formato), sala.formato);
-  const listoConBaraja = listo ? (decks.find((d) => d.id === elegida) ?? null) : null;
+  // La de Mis barajas si sigue ahi; si no, la copia que quedo en la sala.
+  const idListo = elegida || guardada?.id;
+  const listoConBaraja = listo
+    ? (decks.find((d) => d.id === idListo) ?? guardada ?? null)
+    : null;
   const visibles = listo ? (listoConBaraja ? [listoConBaraja] : []) : decks;
 
   return (
