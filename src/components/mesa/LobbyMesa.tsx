@@ -128,7 +128,8 @@ export function LobbyMesa({ codigoInicial }: { codigoInicial: string | null }) {
               onChange={(v) => setMejorDe(v === "5" ? 5 : 3)}
               format={(v) => `Al mejor de ${v}`}
             />
-            {/* Crear sala y la practica en solitario, mitad y mitad. */}
+            {/* Crear sala y la practica en solitario, mitad y mitad. Crear es
+                lo principal del lobby: un solo primario (DESIGN.md §6). */}
             <div className="mt-auto grid grid-cols-2 gap-3">
               <button
                 type="button"
@@ -139,7 +140,7 @@ export function LobbyMesa({ codigoInicial }: { codigoInicial: string | null }) {
                 <Plus size={16} aria-hidden="true" />
                 Crear sala
               </button>
-              <Link href="/mesa/practica/" className={BOTON_PRIMARIO}>
+              <Link href="/mesa/practica/" className={BOTON_SECUNDARIO}>
                 <User size={16} aria-hidden="true" />
                 Solitario
               </Link>
