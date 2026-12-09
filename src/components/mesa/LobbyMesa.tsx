@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { DoorOpen, LogIn, Plus, User } from "lucide-react";
 
 import { Select } from "../Select";
+import { Skeleton } from "../Skeleton";
 import { crearSala, mensajeDeSala, misSalas, unirseASala } from "./sala-api";
 import { NOMBRE_FORMATO } from "@/lib/formatos";
 import {
@@ -177,7 +178,12 @@ export function LobbyMesa({ codigoInicial }: { codigoInicial: string | null }) {
           <div className={cn(PANEL, "md:col-span-2 lg:col-span-1")}>
             <h2 className="text-ink text-lg font-bold">Tus salas abiertas</h2>
             {salas === null ? (
-              <p className="text-muted text-[14px]">Cargando…</p>
+              // La forma de la lista de salas: dos filas del alto de cada enlace.
+              <div aria-busy="true" className="flex flex-col gap-2">
+                <span className="sr-only">Cargando tus salas…</span>
+                <Skeleton className="rounded-chip h-[70px] w-full" />
+                <Skeleton className="rounded-chip h-[70px] w-full" />
+              </div>
             ) : salas.length === 0 ? (
               <p className="text-muted text-[14px]">No tienes salas abiertas.</p>
             ) : (

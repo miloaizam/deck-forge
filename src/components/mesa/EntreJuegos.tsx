@@ -18,6 +18,7 @@ import { CabeceraSala } from "./CabeceraSala";
 import { Enfrentamiento } from "./Enfrentamiento";
 import { toast } from "../toast";
 import { Select } from "../Select";
+import { Skeleton } from "../Skeleton";
 import {
   abandonarSala,
   guardarPrivado,
@@ -171,7 +172,13 @@ export function EntreJuegos({
 
   let side: ReactNode;
   if (privado === null) {
-    side = <p className="text-muted mt-3 text-[14px]">Cargando tu baraja…</p>;
+    side = (
+      <div aria-busy="true" className="mt-3 flex flex-col gap-2">
+        <span className="sr-only">Cargando tu baraja…</span>
+        <Skeleton className="h-4 w-2/3" />
+        <Skeleton className="h-4 w-1/2" />
+      </div>
+    );
   } else if (privado === "error") {
     side = (
       <p className="text-ink mt-3 text-[14px]">
