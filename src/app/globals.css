@@ -120,7 +120,9 @@
  * ------------------------------------------------------------------ */
 :root[data-theme="light"] {
   --color-bg: #f5f3fb;
-  --color-surface: #ffffff;
+  /* Entre el fondo y el panel, como en oscuro: con el mismo blanco que
+     `panel`, los campos no se separaban de su contenedor. */
+  --color-surface: #faf9fd;
   --color-panel: #ffffff;
   --color-line: #e3def2;
   --color-ink: #1b1730;

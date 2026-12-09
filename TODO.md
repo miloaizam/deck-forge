@@ -102,9 +102,6 @@ sesión iniciada, que el preview sin Supabase no muestra:
   sin «Documentos» dos veces; subtítulos de una línea; privacidad con
   subtítulo y a 54ch; la zona de borrar la cuenta sin borde punteado; el
   texto de Cuenta sin «sincronización» (DESIGN §9).
-- **Decidido:** en el tema claro, `surface` pasa a un lila casi blanco
-  (~`#faf9fd`), entre `bg` y `panel`, para que se vean los tres niveles como
-  en oscuro.
 - **Terminado cuando:** las dos vistas de documentos y Cuenta siguen el
   patrón de cabecera y los tres niveles se ven en el tema claro.
 

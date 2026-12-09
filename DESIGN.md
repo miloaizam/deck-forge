@@ -48,7 +48,7 @@ Siempre como utilidades de Tailwind. **Nunca un hex en un componente.**
 | Token | Oscuro | Claro | Uso |
 |---|---|---|---|
 | `bg` | `#0D0B14` | `#F5F3FB` | fondo de página |
-| `surface` | `#15121F` | `#FFFFFF` | lo que flota (modales, hoja, ayuda) y el panel de filtros |
+| `surface` | `#15121F` | `#FAF9FD` | lo que flota (modales, hoja, ayuda) y el panel de filtros |
 | `panel` | `#1B1730` | `#FFFFFF` | tarjetas, paneles, popovers, campos |
 | `line` | `#2A2342` | `#E3DEF2` | bordes y separadores |
 | `ink` | `#EDE9F7` | `#1B1730` | texto principal |
