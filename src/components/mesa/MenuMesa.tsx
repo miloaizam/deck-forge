@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 
 import { cn } from "@/lib/utils";
+import { ROTULO } from "@/lib/ui";
 
 export type ItemMenu =
   | {
@@ -88,18 +89,17 @@ export function MenuMesa({ x, y, titulo, items, onCerrar }: MenuMesaProps) {
       role="menu"
       aria-label={titulo}
       onKeyDown={alTeclear}
-      className="bg-panel border-line fixed z-[60] flex max-h-[80vh] min-w-52 flex-col overflow-y-auto rounded-[10px] border p-1 shadow-2xl"
+      // La caja y las filas del menu de un Select, y entra con su `despliegue`.
+      className="despliegue border-line bg-panel shadow-panel rounded-card fixed z-[60] flex max-h-[80vh] min-w-52 flex-col overflow-y-auto border py-1.5"
       style={{ left: x, top: y }}
     >
-      <p className="text-muted truncate px-3 pt-1.5 pb-1 text-[12px] font-bold">
-        {titulo}
-      </p>
+      <p className="text-muted truncate px-3 pt-1 pb-1.5 text-[13px]">{titulo}</p>
       {items.map((item, i) =>
         "separador" in item ? (
           <p
             key={`s-${i}`}
             role="presentation"
-            className="text-muted border-line mt-1 border-t px-3 pt-2 pb-1 text-[11px] tracking-[0.08em] uppercase"
+            className={cn(ROTULO, "border-line mt-1 border-t px-3 pt-2.5 pb-1")}
           >
             {item.separador}
           </p>
@@ -114,8 +114,8 @@ export function MenuMesa({ x, y, titulo, items, onCerrar }: MenuMesaProps) {
               if (!item.mantiene) onCerrar();
             }}
             className={cn(
-              "text-ink hover:bg-accent-soft focus-visible:bg-accent-soft rounded-[6px] px-3 py-1.5 text-left text-[14px] focus-visible:outline-none",
-              "disabled:text-muted/50 disabled:hover:bg-transparent",
+              "text-ink hover:bg-surface focus-visible:bg-surface px-3 py-2.5 text-left text-sm transition-colors focus-visible:outline-none",
+              "disabled:text-muted/40 disabled:hover:bg-transparent",
             )}
           >
             {item.etiqueta}
