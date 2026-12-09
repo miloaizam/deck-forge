@@ -42,6 +42,8 @@ import {
   BOTON_SECUNDARIO_COMPACTO,
   CONTORNO_CARTA,
   ROTULO,
+  CONTADOR,
+  PASTILLA,
 } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 import {
@@ -591,14 +593,15 @@ export function TableroMesa({
         {(marcas.length > 0 || f.fuerza !== 0) && (
           <div className="pointer-events-none absolute right-1 bottom-1 left-1 flex flex-wrap justify-end gap-0.5">
             {f.fuerza !== 0 && (
-              <span className="bg-brand-600 rounded px-1 text-[11px] font-bold text-white tabular-nums">
-                {f.fuerza > 0 ? `+${f.fuerza}` : f.fuerza}
-              </span>
+              <span className={CONTADOR}>{f.fuerza > 0 ? `+${f.fuerza}` : f.fuerza}</span>
             )}
             {marcas.map(([c, n]) => (
               <span
                 key={c}
-                className="bg-panel text-ink rounded px-1 text-[11px] tabular-nums"
+                className={cn(
+                  PASTILLA,
+                  "bg-panel text-ink border-line border tabular-nums",
+                )}
               >
                 {c[0].toUpperCase()}
                 {n}
