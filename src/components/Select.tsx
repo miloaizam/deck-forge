@@ -3,7 +3,13 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Check, ChevronDown, Search, X } from "lucide-react";
 
-import { BOTON_ICONO_LIBRE_COMPACTO, TEXT_FIELD, ROTULO, CHEVRON } from "@/lib/ui";
+import {
+  BOTON_ICONO_LIBRE_COMPACTO,
+  TEXT_FIELD,
+  ROTULO,
+  CHEVRON,
+  ANILLO,
+} from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 interface SelectProps {
@@ -239,15 +245,18 @@ export function Select({
               ? `${id}-label ${id}-value ${id}-detalle`
               : `${id}-label ${id}-value`
           }
+          // Como «Filtros» (BOTON_SECUNDARIO): 13 px, el ANILLO al apuntar
+          // tambien activo, y deshabilitado al 40.
           className={cn(
-            "focus-visible:outline-brand-500 rounded-chip flex h-11 w-full items-center gap-2 border pr-10 pl-3 text-sm transition-colors",
+            "rounded-chip flex h-11 w-full items-center gap-2 border pr-10 pl-3 text-[13px] transition-colors",
+            ANILLO,
             activo
               ? "border-brand-600 bg-accent-soft text-ink"
               : cn(
-                  "border-line bg-panel hover:outline-brand-500 hover:text-ink hover:outline-2 hover:outline-offset-2",
+                  "border-line bg-panel hover:text-ink",
                   requerido ? "text-ink" : "text-muted",
                 ),
-            disabled && "cursor-wait opacity-60",
+            disabled && "cursor-wait opacity-40",
           )}
         >
           {value && icono && <span className="text-muted shrink-0">{icono(value)}</span>}
