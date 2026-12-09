@@ -165,7 +165,7 @@ export function AbilityText({ text, resaltes = [], notas = [] }: AbilityTextProp
           className="bg-errata-soft text-errata border-errata/40 border-l-errata rounded-card flex items-start gap-2.5 border border-l-[3px] px-3 py-2 text-[13px] leading-relaxed"
         >
           <span aria-hidden="true" className="flex h-[1lh] shrink-0 items-center">
-            <TriangleAlert size={15} />
+            <TriangleAlert size={14} />
           </span>
           <span className="min-w-0">{nota}</span>
         </p>

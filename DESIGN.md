@@ -188,8 +188,11 @@ Cada pieza que se repite tiene **una** versión en `src/lib/ui.ts`. Si ninguna
 sirve, se agrega allí (y aquí) antes de escribir clases sueltas.
 
 ### Botones
-- Texto de 13 px. Iconos de 14 en botones con texto y de 16 en los de solo
-  icono.
+- Texto de 13 px. **Iconos en tres tamaños**: 14 junto a texto y en los
+  botones compactos de solo icono, 16 en los de solo icono (y en la lupa de
+  un buscador) y 12 en pastillas y en las cifras de una tarjeta (likes,
+  copias). Más grandes, solo los botones de portada (19) y lo ilustrativo
+  (tarjetas de documentos, estado de la cuenta, vacíos).
 - **Alto 44** (`h-11`). Donde no cabe, el **compacto**: se ve de 36 y
   `AREA_TACTIL` lleva lo que se pulsa a 44 (necesita `relative`).
 - `disabled`: opacidad 40. **Bloqueado** (`aria-disabled`, que al pulsarlo

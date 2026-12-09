@@ -118,7 +118,7 @@ export function DialogoRevelado(props: DialogoReveladoProps) {
                     aria-label={`Subir ${card?.nombre ?? "carta"}`}
                     className={BOTON_ICONO_COMPACTO}
                   >
-                    <ChevronLeft size={16} aria-hidden="true" />
+                    <ChevronLeft size={14} aria-hidden="true" />
                   </button>
                   <button
                     type="button"
@@ -127,7 +127,7 @@ export function DialogoRevelado(props: DialogoReveladoProps) {
                     aria-label={`Bajar ${card?.nombre ?? "carta"}`}
                     className={BOTON_ICONO_COMPACTO}
                   >
-                    <ChevronRight size={16} aria-hidden="true" />
+                    <ChevronRight size={14} aria-hidden="true" />
                   </button>
                 </div>
               </li>

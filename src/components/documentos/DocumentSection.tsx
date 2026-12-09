@@ -15,7 +15,7 @@ export function EnlaceAncla({ id, nombre }: { id: string; nombre: string }) {
       href={`#${id}`}
       className="text-muted hover:text-accent focus-visible:outline-brand-500 rounded-chip inline-flex size-6 shrink-0 items-center justify-center self-center opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
     >
-      <Hash size={15} aria-hidden="true" />
+      <Hash size={16} aria-hidden="true" />
       <span className="sr-only">Enlace a {nombre}</span>
     </a>
   );

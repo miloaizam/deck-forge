@@ -242,7 +242,7 @@ export function ComunidadView() {
       <div className="@container flex flex-wrap items-center gap-2 sm:gap-3">
         <div className="relative min-w-64 flex-1 @lg:max-w-80">
           <Search
-            size={17}
+            size={16}
             aria-hidden="true"
             className="text-muted pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2"
           />
@@ -430,7 +430,7 @@ export function ComunidadView() {
                     </p>
                     <p className="text-muted mt-auto flex gap-3 text-[13px] tabular-nums">
                       <span className="inline-flex items-center gap-1">
-                        <Heart size={13} aria-hidden="true" />
+                        <Heart size={12} aria-hidden="true" />
                         {f.likes}
                         <span className="sr-only">likes</span>
                       </span>
@@ -438,7 +438,7 @@ export function ComunidadView() {
                         <span>+{f.likes_semana} esta semana</span>
                       )}
                       <span className="inline-flex items-center gap-1">
-                        <Copy size={13} aria-hidden="true" />
+                        <Copy size={12} aria-hidden="true" />
                         {f.copias}
                         <span className="sr-only">copias guardadas</span>
                       </span>

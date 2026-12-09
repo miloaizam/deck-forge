@@ -76,7 +76,7 @@ export function FotoControles({ conAlias, conFoto }: FotoControlesProps) {
           title="Quitar foto"
           className={cn(BOTON_ICONO, HOVER_PELIGRO)}
         >
-          <Trash2 size={18} aria-hidden="true" />
+          <Trash2 size={16} aria-hidden="true" />
         </button>
       )}
       <input

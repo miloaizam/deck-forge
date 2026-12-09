@@ -296,7 +296,7 @@ export function Select({
           </button>
         ) : (
           <ChevronDown
-            size={15}
+            size={16}
             aria-hidden="true"
             className={cn(
               CHEVRON,
@@ -320,7 +320,7 @@ export function Select({
         {buscable && (
           <div className="relative px-1.5 pb-1.5">
             <Search
-              size={15}
+              size={14}
               aria-hidden="true"
               className="text-muted pointer-events-none absolute top-1/2 left-4 -translate-y-1/2"
             />

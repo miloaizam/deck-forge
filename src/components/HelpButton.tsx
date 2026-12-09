@@ -165,7 +165,7 @@ export function HelpButton() {
               onClick={cerrar}
               className="border-line hover:outline-brand-500 focus-visible:outline-brand-500 rounded-card text-muted hover:text-ink flex items-center gap-2 border px-4 py-3 text-[14px] transition-colors hover:outline-2 hover:outline-offset-2"
             >
-              <Sparkles size={15} aria-hidden="true" className="text-accent" />
+              <Sparkles size={14} aria-hidden="true" className="text-accent" />
               ¿Qué cambió últimamente? Mira las novedades
             </Link>
           </div>

@@ -46,7 +46,7 @@ export function AccountButton() {
           className="bg-brand-600 text-white"
         />
       ) : (
-        <LogIn size={18} aria-hidden="true" />
+        <LogIn size={16} aria-hidden="true" />
       )}
     </Link>
   );

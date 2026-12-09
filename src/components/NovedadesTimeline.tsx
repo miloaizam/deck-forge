@@ -101,7 +101,7 @@ export function NovedadesTimeline() {
                   >
                     <div className="flex flex-wrap items-center gap-2">
                       <span className={cn(PASTILLA, "gap-1.5 border", clase)}>
-                        <Icon size={13} aria-hidden="true" />
+                        <Icon size={12} aria-hidden="true" />
                         {n.tipo}
                       </span>
                       <span className="text-muted text-[12px] font-medium tabular-nums">

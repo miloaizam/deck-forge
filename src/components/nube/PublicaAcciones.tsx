@@ -130,7 +130,7 @@ export function PublicaAcciones({ baraja }: PublicaAccionesProps) {
             like.si && "border-brand-500 text-accent bg-accent-soft",
           )}
         >
-          <Heart size={15} aria-hidden="true" className={cn(like.si && "fill-current")} />
+          <Heart size={14} aria-hidden="true" className={cn(like.si && "fill-current")} />
           <span className="tabular-nums">{like.n}</span>
           <span className="sr-only">{like.si ? "Quitar el like" : "Dar like"}</span>
         </button>
@@ -140,7 +140,7 @@ export function PublicaAcciones({ baraja }: PublicaAccionesProps) {
           title="Inicia sesión para dar like"
           className={BOTON_SECUNDARIO}
         >
-          <Heart size={15} aria-hidden="true" />
+          <Heart size={14} aria-hidden="true" />
           <span className="tabular-nums">{like.n}</span>
           <span className="sr-only">likes. Inicia sesión para dar like</span>
         </Link>

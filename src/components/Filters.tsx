@@ -109,7 +109,7 @@ export function Filters({
             botones pasan a una segunda linea, a la derecha. */}
         <div className="relative min-w-48 flex-1 @lg:max-w-80">
           <Search
-            size={17}
+            size={16}
             aria-hidden="true"
             className="text-muted pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2"
           />

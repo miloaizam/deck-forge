@@ -150,12 +150,12 @@ function usePublicar(
             </Link>
           )}
           <span className="inline-flex items-center gap-1 tabular-nums">
-            <Heart size={13} aria-hidden="true" />
+            <Heart size={12} aria-hidden="true" />
             {publico.likes}
             <span className="sr-only">likes</span>
           </span>
           <span className="inline-flex items-center gap-1 tabular-nums">
-            <Copy size={13} aria-hidden="true" />
+            <Copy size={12} aria-hidden="true" />
             {publico.copias}
             <span className="sr-only">copias guardadas</span>
           </span>

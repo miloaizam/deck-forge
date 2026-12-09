@@ -84,7 +84,7 @@ export function BanlistDocumento({ formato }: { formato: Formato }) {
           <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
             {ordenar(doc.prohibidas).map((c) => (
               <li key={c} className={`${ITEM} border-danger/40`}>
-                <X size={15} aria-hidden="true" className="text-danger shrink-0" />
+                <X size={14} aria-hidden="true" className="text-danger shrink-0" />
                 {c}
               </li>
             ))}
@@ -120,7 +120,7 @@ export function BanlistDocumento({ formato }: { formato: Formato }) {
               {ordenar(errantes).map((c) => (
                 <li key={c} className={ITEM}>
                   <RefreshCw
-                    size={15}
+                    size={14}
                     aria-hidden="true"
                     className="text-accent shrink-0"
                   />

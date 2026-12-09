@@ -201,7 +201,7 @@ export function EstadoPastilla({
         className,
       )}
     >
-      <Icono size={13} aria-hidden="true" />
+      <Icono size={12} aria-hidden="true" />
       {
         {
           legal: "Legal",

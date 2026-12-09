@@ -161,7 +161,7 @@ export function Navbar() {
               )}
             >
               <Icon
-                size={15}
+                size={14}
                 aria-hidden="true"
                 className={cn("opacity-70", ICONO_ANGOSTA)}
               />
@@ -224,7 +224,7 @@ export function Navbar() {
                       : "text-muted hover:text-ink",
                   )}
                 >
-                  <Icon size={17} aria-hidden="true" className="opacity-70" />
+                  <Icon size={16} aria-hidden="true" className="opacity-70" />
                   {label}
                 </Link>
               </li>
