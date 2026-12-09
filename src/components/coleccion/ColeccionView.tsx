@@ -348,8 +348,8 @@ function Coleccion({
             !compartida &&
             !hasActiveFilters(filters) &&
             (vistaReal === "tengo"
-              ? "Búscalas en Agregar cartas y márcalas con «Tengo»."
-              : "Búscalas en Agregar cartas y márcalas con el corazón.")
+              ? "Búscalas y márcalas con «Tengo»."
+              : "Búscalas y márcalas con el corazón.")
           }
           salida={
             compartida ? null : hasActiveFilters(filters) ? (

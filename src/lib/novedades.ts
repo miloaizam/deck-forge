@@ -75,6 +75,16 @@ const MESA_SALAS_VACIAS: Novedad = {
 export const NOVEDADES: Novedad[] = [
   {
     fecha: "2026-12-09",
+    version: "7.4.0",
+    tipo: "Mejora",
+    titulo: "Lo que carga y lo que está vacío se ve igual en todo el sitio",
+    texto: [
+      "Mientras algo carga, su forma lleva el mismo brillo que cruza las cartas que bajan, y ya no salta al llegar: el constructor, la colección y Mis barajas dibujan sus botones y su grilla tal como van a quedar. En la mesa en línea se ve el tablero mientras se conecta, en vez de un texto.",
+      "Cuando una lista está vacía o algo no se pudo cargar, el aviso tiene siempre el mismo orden: un icono, qué pasó y qué hacer. Si la Comunidad no carga, ahora se puede reintentar.",
+    ],
+  },
+  {
+    fecha: "2026-12-09",
     version: "7.3.0",
     tipo: "Mejora",
     titulo: "Títulos, etiquetas y avisos con un solo estilo",

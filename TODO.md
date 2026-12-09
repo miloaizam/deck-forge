@@ -77,7 +77,7 @@ inicio del teléfono como una app.
 
 Sale de la auditoría visual del 09-12-2026 (código en `779ce8d` y recorrido
 del sitio publicado). Va por sesiones, en orden: cada una deja el sitio
-revisable. Las sesiones 3 a 6 esperan decisiones del dueño, que van anotadas
+revisable. Las sesiones 4 a 6 esperan decisiones del dueño, que van anotadas
 en cada una; no se toman solas (CLAUDE.md §5).
 
 ### Sesión 1 · Probar con cuenta lo que ya se arregló
@@ -94,19 +94,6 @@ sesión iniciada, que el preview sin Supabase no muestra:
 - recargar una sala estando listo: debe volver a mostrar la baraja.
 - **Terminado cuando:** los cinco se ven bien en el sitio publicado, o con
   `pnpm run e2e:nube` y `e2e/sala.spec.ts`.
-
-### Sesión 3 · Carga y vacío
-
-- **Por dónde empezar:** un componente `Vacio` (icono, título, texto y
-  salida) para todos los vacíos; esqueletos que copien la grilla real
-  (`Skeleton.tsx`: buscador, carta del constructor con su pie, lista y
-  detalle de barajas); un `TableroSkeleton` para la mesa; fuera los
-  «Cargando…» (LobbyMesa, EntreJuegos, MesaEnLinea) y el icono que late de
-  `ColeccionAcciones`.
-- **Decisión pendiente:** ¿`Skeleton` adopta el brillo de `imagen-carga` en
-  vez de latir?
-- **Terminado cuando:** ninguna página salta al terminar de cargar y todo
-  vacío ofrece una salida.
 
 ### Sesión 4 · La mesa con las piezas de la casa
 
