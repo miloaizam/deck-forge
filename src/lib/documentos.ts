@@ -98,7 +98,7 @@ export const banlistSchema = z.strictObject({
   errantes: z.optional(z.array(texto).check(z.minLength(1))),
   /**
    * Las cartas de fuera del bloque EE que el formato admite, y como. Se
-   * publican (las de `observacion`, no: decision del proyecto, CLAUDE.md).
+   * publican (las de `observacion`, no: decision del proyecto).
    */
   fueraDelBloque: z.optional(
     z

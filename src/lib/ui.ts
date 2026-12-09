@@ -77,7 +77,7 @@ export const SECONDARY_BUTTON =
  *
  * Las usan la grilla (CardGrid) y su esqueleto de carga (Skeleton). Viven aqui y
  * no en CardGrid porque ese modulo es de cliente: importado desde un Server
- * Component entregaria una referencia, no el valor (CLAUDE.md, THEME_KEY).
+ * Component entregaria una referencia, no el valor (CLAUDE.md §5).
  */
 export const COLUMNAS_GRILLA: Record<"catalogo" | "constructor", string> = {
   catalogo:

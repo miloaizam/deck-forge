@@ -77,8 +77,7 @@ inicio del teléfono como una app.
 
 ### Los enlaces viejos `/mazo/?d=…` dan 404
 
-Desde que `/mazo` pasó a `/baraja`, los enlaces compartidos antes no abren
-(CLAUDE.md, «Constructor de barajas»).
+Desde que `/mazo` pasó a `/baraja`, los enlaces compartidos antes no abren.
 
 - **Por dónde empezar:** un `public/_redirects` de Cloudflare Pages hacia
   `/baraja/` que conserve la query (la página ya lee `?d=`). Revisar que

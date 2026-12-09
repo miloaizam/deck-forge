@@ -31,7 +31,7 @@
  * con otro coste. Van a su impresion de ContraAtaque. Sale tambien el Oro
  * Inicial de Dinastia del Dragon (`ad-041`), sin entrada: no hay otra
  * impresion de esa carta a la que mandarlo.
- * Ver CLAUDE.md.
+ * Ver CLAUDE.md §5 («solo se agrega»).
  */
 export const ID_ANTERIORES: Readonly<Record<string, string>> = {
   "pb-001": "ad-001",

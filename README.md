@@ -27,7 +27,8 @@ los Mercenarios), una única afinidad y un side de
 hasta 10 cartas. Llevar la cuenta de todo eso a mano, mientras buscas cartas en
 diez ediciones distintas, es justo el trabajo que hace esta página.
 
-Gratis, sin cuenta y sin instalar nada. Abres el sitio y armas.
+Gratis y sin instalar nada. El catálogo se mira sin cuenta; para armar y
+guardar barajas, inicias sesión con Google.
 
 ## Qué encuentras
 
@@ -43,9 +44,12 @@ diciendo cómo vas: cuántas cartas llevas, cuántas copias te quedan de cada un
 si la afinidad de la baraja sigue en pie y qué oro inicial elegiste. No
 descubres al final que la baraja era ilegal.
 
-**Tus barajas, guardadas en tu navegador.** Las armas, las guardas, las duplicas y
-las editas cuando quieras. Y puedes bajarlas como archivo para llevártelas a
-otro computador o tenerlas de respaldo.
+**Tus barajas, en tu cuenta.** Las armas, las guardas, las duplicas y las editas
+desde cualquier equipo, en Estándar, VCR o Infantería. Puedes bajarlas como
+imagen y llevar tu colección: las cartas que tienes y las que te faltan.
+
+**Una Comunidad.** Publica tus barajas, mira las de otros jugadores, dales like
+y guarda las que te sirvan.
 
 **Un enlace para compartir.** La baraja entera viaja dentro de la dirección: se la
 mandas a alguien por WhatsApp o Discord y la abre al tiro, sin registrarse ni
@@ -53,15 +57,11 @@ instalar nada.
 
 ## Cómo funciona
 
-DeckForge **no tiene servidor**. Es un sitio estático: cuando lo abres, tu
-navegador se descarga el catálogo y ahí mismo hace todo el trabajo. De eso salen
-tres cosas que valen la pena:
-
-- **No hay cuentas ni contraseñas.** No hay nada que registrar.
-- **Tus barajas son tuyos.** Viven en tu navegador, no en una base de datos
-  nuestra. El único que los ve eres tú, salvo que compartas el enlace.
-- **Nadie te sigue.** Sin analytics, sin cookies de terceros, sin píxeles de
-  seguimiento.
+DeckForge **no tiene servidor propio**. Es un sitio estático: cuando lo abres,
+tu navegador se descarga el catálogo y ahí mismo hace todo el trabajo. La
+cuenta se crea con Google, sin contraseñas, y solo guarda tus barajas, tu
+colección y tu alias. **Nadie te sigue**: sin analytics, sin cookies y sin
+píxeles de seguimiento.
 
 El catálogo se arma con los datos de la API oficial de MyL, pero **revisados
 carta por carta contra el arte impreso**: la API tiene textos cambiados, nombres
@@ -75,17 +75,19 @@ formato cargadas: Bushido, Sol Naciente, Dominio, ContraAtaque, Águila Imperial
 Steampunk, Axis Mundi, Hijos del Sol, Legado Gótico y Escuelas Elementales (con
 su extensión).
 
-La **Fe de Erratas** y la **banlist** se pueden leer y descargar en
-**Documentos**; falta aplicarlas al catálogo y al constructor.
+El catálogo muestra el texto con la **Fe de Erratas** aplicada, y el
+constructor valida cada baraja con la **Banlist** de su formato. Los dos
+documentos, junto con el reglamento (DAR), se leen y descargan en
+**Documentos**.
 
 ## ¿Quieres ayudar?
 
 Se agradecen los reportes de erratas en las cartas y los arreglos por pull
 request. Cómo levantar el proyecto y cómo se trabaja aquí está en
-**[DEVELOPMENT.md](DEVELOPMENT.md)**.
+**[CLAUDE.md](CLAUDE.md)** (código) y **[DESIGN.md](DESIGN.md)** (diseño).
 
 ## Créditos y derechos
 
 Proyecto sin fines de lucro, hecho por fans. El arte y los nombres de las cartas
-son propiedad de su editor. Se acredita a los ilustradores en cada carta: son 73
+son propiedad de su editor. Se acredita a los ilustradores en cada carta: son 77
 en el catálogo.

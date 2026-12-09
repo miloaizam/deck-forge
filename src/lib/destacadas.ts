@@ -6,7 +6,7 @@ import type { Card } from "./types";
  * Las cartas de la cinta de la portada: las mas usadas en las barajas
  * publicas de la Comunidad.
  *
- * La base guarda solo ids (CLAUDE.md, "Cuentas y Comunidad"): la funcion
+ * La base guarda solo ids (docs/cuentas.md): la funcion
  * `cartas_destacadas()` de `supabase/esquema.sql` devuelve las 80 ids que
  * estan en mas barajas, ya calculadas. Agruparlas por carta (las impresiones
  * de Kirin suman juntas) y quitar los Oros sin habilidad, que estan en todas

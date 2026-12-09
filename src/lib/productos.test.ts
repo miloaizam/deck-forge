@@ -10,8 +10,7 @@ import { catalogSchema, RAZAS_POR_ESCUELA, type Card } from "./types";
 /**
  * Los productos especiales del formato, segun la tabla de "Escuelas
  * Elementales (Formato)" del fandom: cada carta que traen tiene que estar en
- * el catalogo, en una de las diez ediciones o en Adicionales (ver CLAUDE.md,
- * "Los mazos especiales del formato").
+ * el catalogo, en una de las diez ediciones o en Adicionales (ver CLAUDE.md §6).
  *
  * Las listas son las del fandom, carta a carta. Kit Sanctum, Kit Terra
  * Orientalis y la extension de Escuelas Elementales no estan aqui: son

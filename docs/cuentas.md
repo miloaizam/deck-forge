@@ -298,7 +298,7 @@ programó) junte todo. De las lápidas borra solo las que viajaron.
   y visibles de las últimas 8 semanas está cada una, y sobre cuántas barajas
   se contó. El sitio agrupa por carta y quita los Oros sin habilidad
   (`src/lib/destacadas.ts`); con menos de 10 barajas se queda con un grupo
-  fijo. Más en CLAUDE.md, «La portada lleva una cinta de cartas».
+  fijo.
 - **El detalle público** es `/baraja/?p=<public_id>`: el alias, el like (uno
   por persona, no a la propia), «Guardar en mis barajas» (cuenta una copia por
   persona con sesión) y «Reportar».

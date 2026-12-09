@@ -25,7 +25,7 @@ que se cierra pasa a «Decisiones tomadas».
 - **Solo escritorio**, al menos al principio. Bajo `lg` la mesa dice que es
   para escritorio y no se carga.
 - **Derechos:** es un uso del arte distinto de consultar y armar barajas
-  (CLAUDE.md §8). La mesa se construye **apagada** (`MESA_ACTIVA`, §5) y se
+  (CLAUDE.md §11). La mesa se construye **apagada** (`MESA_ACTIVA`, §5) y se
   enciende recién cuando se haya consultado a la editorial.
 
 ## 2. Decisiones tomadas
@@ -61,7 +61,7 @@ que se cierra pasa a «Decisiones tomadas».
 - **El tiempo real va con `@supabase/realtime-js`** (22-11-2026), y no con
   un websocket propio. Ya resuelve el protocolo de canales, los latidos, la
   reconexión, la presencia y la renovación del token. Es de la misma familia
-  que `auth-js` y no es el cliente completo que CLAUDE.md §7 prohíbe. Trae
+  que `auth-js` y no es el cliente completo que CLAUDE.md §9 prohíbe. Trae
   dos dependencias (`tslib` y `@supabase/phoenix`) y ningún script de
   instalación.
   - Va con versión exacta, como las demás, y se carga diferido y solo en
@@ -86,7 +86,7 @@ que se cierra pasa a «Decisiones tomadas».
     compruebe que cumple.
   - En las dos, al terminar **se baraja el Castillo** (DAR §10.8).
 - **Side deck de 0 a 10 cartas**, como en el constructor, aunque el DAR pida
-  0 o 10 (decisión del proyecto, CLAUDE.md «Constructor de barajas»).
+  0 o 10 (decisión del proyecto, CLAUDE.md «Decisiones del proyecto»).
 - **Un registro de acciones** a un costado («X robó una carta», «Y mandó Z
   al Cementerio») para que ninguno se pierda.
 
@@ -233,7 +233,7 @@ mismas reglas que lo ya existente: RLS y funciones `security definer`, ver
 - Una mesa de **tamaño lógico fijo**, escalada a la ventana con
   transformaciones de CSS. Es DOM, no canvas: así se reutilizan las imágenes,
   el `CardModal` y la accesibilidad.
-- Arrastrar con **eventos de puntero**, sin librería nueva (CLAUDE.md §7).
+- Arrastrar con **eventos de puntero**, sin librería nueva (CLAUDE.md §9).
 - **Menú contextual** por carta (voltear, contadores, anexar, mandar a…) y por
   zona (barajar, robar, botar N, mirar N, mostrar N, buscar).
 - Las cartas del rival, giradas 180°, en la mitad de arriba.
@@ -647,7 +647,7 @@ Cada sesión termina con algo que funciona y se puede probar, y con
   con las dos señales de hace más de un día (y su foto y sus filas
   privadas), para que «sin historial» valga aunque los dos se vayan para
   siempre. **Hay que volver a pegar `supabase/mesa.sql`.**
-- **Documentación:** CLAUDE.md («La mesa de juego» en §9, la CSP, la
+- **Documentación:** CLAUDE.md (§10, la CSP, la
   auditoría, las rutas y la navbar) y `docs/cuentas.md` (las tablas, las
   funciones, cómo pegarlo, cómo moderar y cómo probarlo).
 

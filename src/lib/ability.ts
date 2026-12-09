@@ -96,7 +96,7 @@ export const ABRE_CON_KEYWORD_CON_COSTE = new RegExp(
  * recordatorio de reglas, y por lo tanto tampoco hay que explicarlos.
  *
  * Son mecanicas —cosas que la carta HACE— y por eso quedaron fuera de
- * `KEYWORDS_IMPRESAS` (ver la seccion de datos de CLAUDE.md). El recordatorio
+ * `KEYWORDS_IMPRESAS`. El recordatorio
  * es el mismo trozo repetido carta a carta: "(Cada carta elegida, puedes
  * Desterrarla o Barajarla en el Baraja Castillo de su dueño)" sale en trece.
  *

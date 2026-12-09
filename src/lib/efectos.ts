@@ -6,7 +6,7 @@ import type { Card } from "./types";
  * proyecto, 18-11-2026). Va aparte de "Habilidad", que es lo que la carta ES
  * (las keywords que declara): mezclarlos dejaria un filtro donde unas opciones
  * dicen una cosa y otras la contraria, que es por lo que Alimentar, Purificar
- * y Honor salieron de `KEYWORDS_IMPRESAS` (ver CLAUDE.md).
+ * y Honor salieron de `KEYWORDS_IMPRESAS`.
  *
  * No se resalta nada en el texto: solo se filtra. Se lee la habilidad tal
  * como la muestra el catalogo (erratada para el formato y sin recordatorios),

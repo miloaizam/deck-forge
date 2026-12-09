@@ -9,7 +9,7 @@ import type { Page } from "@playwright/test";
  * la mesa no conectaba al entrar desde la navbar, porque la pagina seguia
  * con la CSP del catalogo, sin el wss:// del tiempo real, y aqui todo
  * pasaba. Esto le pone a cada documento la CSP que le daria Cloudflare, con
- * sus mismas reglas (CLAUDE.md, «La CSP por hashes»): en orden, ruta exacta
+ * sus mismas reglas (CLAUDE.md, seguridad #2): en orden, ruta exacta
  * o con `*` al final, `!` borra y una cabecera repetida se une con coma.
  */
 
