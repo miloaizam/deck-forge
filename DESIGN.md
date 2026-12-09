@@ -193,7 +193,9 @@ sirve, se agrega allí (y aquí) antes de escribir clases sueltas.
 - **Alto 44** (`h-11`). Donde no cabe, el **compacto**: se ve de 36 y
   `AREA_TACTIL` lleva lo que se pulsa a 44 (necesita `relative`).
 - `disabled`: opacidad 40. **Bloqueado** (`aria-disabled`, que al pulsarlo
-  explica el motivo en un aviso): `BLOQUEADO`.
+  explica el motivo en un aviso): `BLOQUEADO`, también al 40. Lo que se
+  atenúa pero se tiene que leer (una opción de `Select` o una tarjeta de
+  baraja que no se puede elegir, con su motivo) va al 60.
 
 | Constante | Para qué |
 |---|---|

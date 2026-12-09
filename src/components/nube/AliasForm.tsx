@@ -85,7 +85,7 @@ export function AliasForm({
         <button
           type="submit"
           disabled={guardando || !cambio}
-          className={cn(BOTON_PRIMARIO_COMPACTO, "disabled:opacity-50")}
+          className={BOTON_PRIMARIO_COMPACTO}
         >
           {guardando ? "Guardando…" : "Guardar"}
         </button>

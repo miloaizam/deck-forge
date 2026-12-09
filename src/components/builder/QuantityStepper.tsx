@@ -88,7 +88,7 @@ export function QuantityStepper({
           className={cn(
             CAJA_FILA,
             addBlocked
-              ? "text-muted/30"
+              ? "text-muted/40"
               : // Sumar es LA accion de la fila, asi que al apuntarla se pinta
                 // entera: distingue el boton que agrega del que deshace.
                 "text-muted group-hover/b:outline-brand-500 group-hover/b:bg-brand-600 group-hover/b:text-white group-hover/b:outline-2 group-hover/b:outline-offset-2",
