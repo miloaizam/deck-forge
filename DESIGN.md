@@ -93,8 +93,9 @@ oscura y «Baneada» en rojo con letra blanca, iguales en los dos temas.
   `shadow-panel` (modales y menús) y `shadow-carta` (una carta suelta sobre
   la página: la cinta de la portada, los ejemplos del DAR). Nada de sombras negras duras: la
   profundidad sale del contraste entre superficies.
-- **Gradientes**: `bg-forge` (fondo de forja: tiles, portadas, isotipo) y
-  `text-wordmark` (solo el nombre de marca y los títulos de portada).
+- **Gradientes**: `bg-forge` (fondo de forja: tiles, portadas, isotipo),
+  `text-wordmark` (solo el nombre de marca y los títulos de portada) y
+  `bg-dorso` (el dorso de una carta en la mesa).
 
 ### Al pasar el cursor
 Todo lo que se pulsa y tiene contorno responde igual: **el `ANILLO`

@@ -97,6 +97,13 @@
   --gradient-forge: radial-gradient(120% 120% at 30% 20%, #1d1633 0%, #0c0a13 70%);
   --gradient-wordmark: linear-gradient(92deg, #a78bfa, #7c3aed);
   --gradient-appicon: linear-gradient(155deg, #2a1d52, #120c22);
+  /* El dorso de una carta en la mesa: violeta de marca en los dos temas, para
+     que el isotipo blanco se lea siempre. */
+  --gradient-dorso: linear-gradient(
+    to bottom right,
+    var(--color-brand-600),
+    var(--color-brand-800)
+  );
 }
 
 /* ------------------------------------------------------------------ *
@@ -225,6 +232,10 @@
 
 @utility bg-forge {
   background-image: var(--gradient-forge);
+}
+
+@utility bg-dorso {
+  background-image: var(--gradient-dorso);
 }
 
 /* Scroll funcional pero sin barra a la vista: la lista de un filtro no debe

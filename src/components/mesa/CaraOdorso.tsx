@@ -15,7 +15,7 @@ export function CaraOdorso({
   if (bocaAbajo || !card) {
     return (
       <span
-        className="from-brand-600 to-brand-800 flex size-full items-center justify-center bg-linear-to-br"
+        className="bg-dorso flex size-full items-center justify-center"
         style={{ aspectRatio: CARD_RATIO }}
       >
         <Image
