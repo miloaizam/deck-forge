@@ -409,7 +409,7 @@ export const FAQ: FaqSection[] = [
       {
         pregunta: "¿Qué se guarda en la cuenta?",
         respuesta: [
-          "Tus **barajas** y tu **colección**. Se sincronizan solas cada vez que guardas, y en **«Tu cuenta»** puedes forzarlo con **«Sincronizar ahora»**.",
+          "Tus **barajas** y tu **colección**. Quedan en tu cuenta cada vez que guardas, y en **«Tu cuenta»** puedes forzarlo con **«Actualizar ahora»**.",
           "Lo único que no se guarda en la cuenta es el borrador del constructor: queda en el navegador donde lo dejaste, hasta que cierres sesión.",
         ],
       },

@@ -178,7 +178,7 @@ export function CuentaView() {
       </section>
 
       <section className={CAJA}>
-        <h2 className={TITULO_PANEL}>Sincronización</h2>
+        <h2 className={TITULO_PANEL}>En tu cuenta</h2>
         <div className="flex items-center gap-3" aria-live="polite">
           {sincronizando ? (
             // Quieto: el texto ya dice que esta en curso, y DESIGN no usa spinners.
@@ -190,25 +190,26 @@ export function CuentaView() {
           )}
           <p className="text-sm leading-snug">
             {sincronizando ? (
-              "Sincronizando…"
+              "Guardando…"
             ) : error ? (
               <span role="alert" className="text-warning">
                 {error}
               </span>
             ) : ultima ? (
               <>
-                <span className="block font-medium">Sincronizado</span>
+                <span className="block font-medium">Al día</span>
                 <span className="text-muted whitespace-nowrap">
                   {cuandoSincronizo(ultima)}
                 </span>
               </>
             ) : (
-              "Todavía no se ha sincronizado."
+              "Todavía no se ha guardado nada."
             )}
           </p>
         </div>
         <p className="text-muted text-[13px] leading-relaxed">
-          Tus barajas y tu colección se sincronizan solas cada vez que guardas.
+          Cada vez que guardas una baraja o marcas una carta, queda en tu cuenta y la ves
+          en cualquier dispositivo donde inicies sesión.
         </p>
         <div className="lg:mt-auto">
           <button
@@ -218,7 +219,7 @@ export function CuentaView() {
             className={BOTON_SECUNDARIO}
           >
             <RefreshCw size={16} aria-hidden="true" />
-            Sincronizar ahora
+            Actualizar ahora
           </button>
         </div>
       </section>

@@ -89,7 +89,7 @@ sesión iniciada, que el preview sin Supabase no muestra:
 - el esqueleto del panel del constructor (`bg-line`) mientras baja el
   catálogo;
 - los dos `ConfirmDialog` del constructor con ids distintos;
-- el icono quieto de «Sincronizando…» en Cuenta;
+- el icono quieto de «Guardando…» en Cuenta;
 - la fecha entera en una tarjeta de Mis barajas con la pastilla «Pública»;
 - recargar una sala estando listo: debe volver a mostrar la baraja.
 - **Terminado cuando:** los cinco se ven bien en el sitio publicado, o con
