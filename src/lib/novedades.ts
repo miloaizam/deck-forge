@@ -87,6 +87,16 @@ const MESA_PIEZAS: Novedad = {
 export const NOVEDADES: Novedad[] = [
   {
     fecha: "2026-12-09",
+    version: "7.7.0",
+    tipo: "Mejora",
+    titulo: "Documentos, Cuenta y el tema claro, más ordenados",
+    texto: [
+      "En el tema claro, los paneles de filtros y las ventanas se separan de las tarjetas, y lo que cambia una errata se resalta con un violeta más suave.",
+      "En Documentos, la tarjeta entera lleva a leer cada documento, y cada página dice «Documentos» una sola vez. Tu cuenta habla de lo que guardas, con el botón «Actualizar ahora», y Privacidad abre con un resumen.",
+    ],
+  },
+  {
+    fecha: "2026-12-09",
     version: "7.6.0",
     tipo: "Mejora",
     titulo: "Los mismos botones, iconos y etiquetas en todas las vistas",

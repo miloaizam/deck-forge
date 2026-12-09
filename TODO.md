@@ -95,16 +95,6 @@ sesión iniciada, que el preview sin Supabase no muestra:
 - **Terminado cuando:** los cinco se ven bien en el sitio publicado, o con
   `pnpm run e2e:nube` y `e2e/sala.spec.ts`.
 
-### Sesión 6 · Tema claro y documentos
-
-- **Por dónde empezar:** `DiffText` sin `bg-brand-600/30`; en Documentos, la
-  tarjeta entera como enlace para leer y un solo primario; `DocumentHeader`
-  sin «Documentos» dos veces; subtítulos de una línea; privacidad con
-  subtítulo y a 54ch; la zona de borrar la cuenta sin borde punteado; el
-  texto de Cuenta sin «sincronización» (DESIGN §9).
-- **Terminado cuando:** las dos vistas de documentos y Cuenta siguen el
-  patrón de cabecera y los tres niveles se ven en el tema claro.
-
 ### Sesión 7 · Uso de la mesa
 
 - **Por dónde empezar:** iconos distintos para Mulligan y Barajar (y para
