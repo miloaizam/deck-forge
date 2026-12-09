@@ -27,6 +27,7 @@ import {
   PANEL,
   TITULO_PANEL,
   CODIGO_SALA,
+  ROTULO,
 } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -156,7 +157,7 @@ export function LobbyMesa({ codigoInicial }: { codigoInicial: string | null }) {
           >
             <h2 className={TITULO_PANEL}>Unirse con un código</h2>
             <label className="flex flex-col gap-1.5">
-              <span className="text-muted text-[13px]">Código de la sala</span>
+              <span className={ROTULO}>Código de la sala</span>
               <input
                 value={codigo}
                 onChange={(e) => setCodigo(e.target.value)}
