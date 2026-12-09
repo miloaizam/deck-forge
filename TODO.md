@@ -91,8 +91,6 @@ en cada una; no se toman solas (CLAUDE.md §5).
 - **Spinner en Cuenta**: `animate-spin` al sincronizar (`CuentaView.tsx`).
 - **Barra del navegador oscura en el tema claro**: `themeColor` y
   `colorScheme` fijos en `layout.tsx`.
-- **La navbar se desborda a 320 px**: el grupo ayuda · tema · cuenta · menú
-  mide 17 px de más (WCAG 1.4.10).
 - **La fecha se parte**: «06-12-» / «2026» en `TarjetaBaraja.tsx` cuando hay
   pastilla «Pública».
 - **Recargar la sala pierde la baraja de quien está listo**:

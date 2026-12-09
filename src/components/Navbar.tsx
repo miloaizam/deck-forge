@@ -114,9 +114,13 @@ export function Navbar() {
         aria-label="Principal"
         className="mx-auto flex max-w-[1480px] items-center gap-2 px-4 py-3 sm:px-6"
       >
+        {/* Bajo 380 px el logotipo entero empuja el menu fuera de la pantalla
+            (a 320 px sobraban 17): ahi el enlace se recorta al isotipo, que
+            ocupa los primeros 30 px del SVG (`max-w-none` en las imagenes, o el
+            max-width: 100% de la base las encoge en vez de recortarlas). */}
         <Link
           href="/"
-          className="focus-visible:outline-brand-500 mr-1 shrink-0 rounded sm:mr-2"
+          className="focus-visible:outline-brand-500 mr-1 shrink-0 rounded max-[380px]:w-[30px] max-[380px]:overflow-hidden sm:mr-2"
         >
           {/* El logotipo blanco es invisible sobre el fondo claro: cada tema
               usa su version y el CSS elige cual se muestra. */}
@@ -126,7 +130,7 @@ export function Navbar() {
             width={140}
             height={28}
             priority
-            className="solo-oscuro h-auto w-28 sm:w-[140px]"
+            className="solo-oscuro h-auto w-28 max-w-none sm:w-[140px]"
           />
           <Image
             src="/brand/logo-violet.svg"
@@ -134,7 +138,7 @@ export function Navbar() {
             width={140}
             height={28}
             priority
-            className="solo-claro h-auto w-28 sm:w-[140px]"
+            className="solo-claro h-auto w-28 max-w-none sm:w-[140px]"
           />
         </Link>
 
