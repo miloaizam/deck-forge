@@ -82,8 +82,6 @@ en cada una; no se toman solas (CLAUDE.md §5).
 
 ### Sesión 1 · Bugs que se ven hoy
 
-- **Esqueleto del panel invisible**: los `Skeleton` del panel del constructor
-  son `bg-panel` dentro del `<aside>` `bg-panel` (`BuilderView.tsx`).
 - **Id repetido**: `ConfirmDialog.tsx` usa el id fijo `confirm-titulo` y
   `BuilderView` monta dos diálogos. `useId()`.
 - **Spinner en Cuenta**: `animate-spin` al sincronizar (`CuentaView.tsx`).

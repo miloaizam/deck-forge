@@ -507,12 +507,13 @@ export function BuilderView({
   };
 
   // Sin el catalogo, la silueta del panel: resolverla con cartas de menos
-  // mostraria una baraja que no es.
+  // mostraria una baraja que no es. En `bg-line` porque va sobre el panel
+  // (escritorio) o la hoja (telefono), y el `bg-panel` de Skeleton no se veia.
   const panel = !completo ? (
     <div aria-hidden="true" className="flex flex-col gap-3">
-      <Skeleton className="h-24 w-full" />
-      <Skeleton className="h-4 w-1/2" />
-      <Skeleton className="h-4 w-2/3" />
+      <Skeleton className="bg-line h-24 w-full" />
+      <Skeleton className="bg-line h-4 w-1/2" />
+      <Skeleton className="bg-line h-4 w-2/3" />
     </div>
   ) : (
     <DeckPanel
