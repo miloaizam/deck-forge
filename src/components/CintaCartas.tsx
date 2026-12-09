@@ -167,7 +167,7 @@ export function CintaCartas({ fijas }: { fijas: CartaCinta[] }) {
       <div className="cinta-marco overflow-hidden py-3 motion-reduce:overflow-x-auto">
         <div
           className={cn(
-            "cinta-pista flex w-max transition-opacity duration-300",
+            "cinta-pista flex w-max transition-opacity duration-200",
             !visible && "opacity-0",
           )}
           // `as`: una variable CSS no esta en el tipo de `style`, y el valor

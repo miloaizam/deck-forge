@@ -93,7 +93,7 @@ export function TarjetaBaraja({
       // botones van por encima con z-10. `@container`: lo de adentro se
       // acomoda al ancho de la tarjeta, no al de la pantalla.
       className={cn(
-        "aparece border-line bg-panel rounded-panel ease-out-soft hover:outline-brand-500 group @container relative flex cursor-pointer gap-3 border p-3.5 transition duration-200 focus-within:-translate-y-0.5 hover:-translate-y-0.5 hover:outline-2 hover:outline-offset-2",
+        "aparece border-line bg-panel rounded-panel ease-out-soft hover:outline-brand-500 group @container relative flex cursor-pointer gap-3 border p-3.5 transition-[translate,outline-color,opacity] duration-200 focus-within:-translate-y-0.5 hover:-translate-y-0.5 hover:outline-2 hover:outline-offset-2",
         // La elegida lleva fijo el anillo del cursor; la que no se puede
         // elegir se atenua y no se levanta.
         elegida && "outline-brand-500 outline-2 outline-offset-2",

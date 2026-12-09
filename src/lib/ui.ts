@@ -89,14 +89,14 @@ export const DECK_NOTE_FIELD = cn(
  * con brillo, porque es la unica salida que se le ofrece al usuario.
  */
 export const PRIMARY_BUTTON =
-  "bg-brand-600 hover:bg-brand-500 shadow-glow focus-visible:outline-brand-500 rounded-card ease-out-soft inline-flex h-14 items-center gap-2.5 px-8 text-[17px] font-medium text-white transition duration-200 hover:-translate-y-0.5";
+  "bg-brand-600 hover:bg-brand-500 shadow-glow focus-visible:outline-brand-500 rounded-card ease-out-soft inline-flex h-14 items-center gap-2.5 px-8 text-[17px] font-medium text-white transition-[background-color,translate] duration-200 hover:-translate-y-0.5";
 
 /**
  * Su acompanante: mismo tamano y sin color, para que al lado del principal
  * quede claro cual es la salida recomendada.
  */
 export const SECONDARY_BUTTON =
-  "border-line text-ink hover:outline-2 hover:outline-offset-2 hover:outline-brand-500 focus-visible:outline-brand-500 rounded-card ease-out-soft inline-flex h-14 items-center gap-2.5 border px-8 text-[17px] font-medium transition duration-200";
+  "border-line text-ink hover:outline-2 hover:outline-offset-2 hover:outline-brand-500 focus-visible:outline-brand-500 rounded-card ease-out-soft inline-flex h-14 items-center gap-2.5 border px-8 text-[17px] font-medium transition-[outline-color] duration-200";
 
 /**
  * Las clases van escritas enteras y no armadas con plantillas: Tailwind lee el

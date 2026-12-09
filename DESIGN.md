@@ -151,10 +151,15 @@ Las cifras de contadores y tablas van siempre con `tabular-nums`.
 
 ## 5. Movimiento
 
-- **Duraciones**: color 150 ms (`transition-colors`); movimiento 200–220 ms
-  con `--ease-out-soft`. La entrada dura algo más que la salida.
-- **Nada rebota, gira ni escala.** Los paneles que se deslizan no se
-  desvanecen a la vez.
+- **Duraciones**: color 150 ms (`transition-colors`); movimiento 200–250 ms
+  con `--ease-out-soft`. La entrada dura algo más que la salida. La única
+  más larga es la vuelta de la carta 3D del detalle (400 ms), que sigue al
+  puntero.
+- **Cada transición nombra lo que anima** (`transition-[translate,outline-color]`),
+  nunca `transition` a secas, que también anima lo que no debía.
+- **Nada rebota.** Solo giran las flechas que se despliegan (`CHEVRON`) y
+  solo escalan las barras de la curva de coste al entrar. Los paneles que se
+  deslizan no se desvanecen a la vez.
 - **Todo es CSS** (`@starting-style`, `allow-discrete`, clases de
   `globals.css`), **sin librerías de animación**. Un navegador sin soporte
   abre y cierra de golpe.
