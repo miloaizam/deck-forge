@@ -84,8 +84,6 @@ en cada una; no se toman solas (CLAUDE.md §5).
 
 - **Esqueleto del panel invisible**: los `Skeleton` del panel del constructor
   son `bg-panel` dentro del `<aside>` `bg-panel` (`BuilderView.tsx`).
-- **«Volver arriba» aparece de golpe**: `ScrollTopButton.tsx` transiciona
-  `transform`, pero `translate-y-*` escribe `translate`.
 - **Id repetido**: `ConfirmDialog.tsx` usa el id fijo `confirm-titulo` y
   `BuilderView` monta dos diálogos. `useId()`.
 - **Spinner en Cuenta**: `animate-spin` al sincronizar (`CuentaView.tsx`).
@@ -139,7 +137,8 @@ Varias piezas se repiten escritas a mano porque `ui.ts` no tiene su versión.
 ### Sesión 5 · Piezas sueltas
 
 - **Por dónde empezar:** iconos a 14 (con texto), 16 (solos) y 12 (en
-  pastillas); `Pagination` y `BotonPortada` sobre las constantes; un chip
+  pastillas); `Pagination`, `BotonPortada` y `ScrollTopButton` sobre las
+  constantes; un chip
   «×N» compartido; `PASTILLA` en el Oro de `CardTile` y en la fe de erratas;
   `CONTADOR` en `CardModal`; `BLOQUEADO` y `disabled` en un solo valor;
   transiciones con nombre y de 250 ms o menos; el disparador de `Select`
