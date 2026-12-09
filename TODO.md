@@ -82,8 +82,6 @@ en cada una; no se toman solas (CLAUDE.md §5).
 
 ### Sesión 1 · Bugs que se ven hoy
 
-- **Id repetido**: `ConfirmDialog.tsx` usa el id fijo `confirm-titulo` y
-  `BuilderView` monta dos diálogos. `useId()`.
 - **Spinner en Cuenta**: `animate-spin` al sincronizar (`CuentaView.tsx`).
 - **Recargar la sala pierde la baraja de quien está listo**:
   `SalaDetalle.tsx` la busca con el estado local `elegida`.
