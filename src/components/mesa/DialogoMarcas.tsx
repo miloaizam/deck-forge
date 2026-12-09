@@ -63,10 +63,18 @@ export function DialogoMarcas({ nombre, ficha, hacer, onCerrar }: DialogoMarcasP
     </li>
   );
 
+  const cambio = nota.trim() !== ficha.nota;
+  const guardar = () => hacer({ tipo: "nota", uid: ficha.uid, texto: nota });
+
   return (
     <VentanaMesa
       titulo={`Marcas de ${nombre}`}
-      onCerrar={onCerrar}
+      // Lo escrito no se pierde al cerrar: los contadores ya se aplican al
+      // pulsarlos, y la nota tiene que portarse igual.
+      onCerrar={() => {
+        if (cambio) guardar();
+        onCerrar();
+      }}
       className="w-[min(26rem,92vw)]"
     >
       <ul className="mt-4 flex flex-col gap-2.5">
@@ -105,8 +113,8 @@ export function DialogoMarcas({ nombre, ficha, hacer, onCerrar }: DialogoMarcasP
       <div className="mt-4 flex justify-end">
         <button
           type="button"
-          onClick={() => hacer({ tipo: "nota", uid: ficha.uid, texto: nota })}
-          disabled={nota.trim() === ficha.nota}
+          onClick={guardar}
+          disabled={!cambio}
           className={BOTON_SECUNDARIO}
         >
           Guardar nota
