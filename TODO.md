@@ -77,8 +77,8 @@ inicio del teléfono como una app.
 
 Sale de la auditoría visual del 09-12-2026 (código en `779ce8d` y recorrido
 del sitio publicado). Va por sesiones, en orden: cada una deja el sitio
-revisable. La sesión 6 espera una decisión del dueño, anotada en ella; no
-se toma sola (CLAUDE.md §5).
+revisable. Las decisiones del dueño van anotadas en cada sesión
+(CLAUDE.md §5).
 
 ### Sesión 1 · Probar con cuenta lo que ya se arregló
 
@@ -102,8 +102,9 @@ sesión iniciada, que el preview sin Supabase no muestra:
   sin «Documentos» dos veces; subtítulos de una línea; privacidad con
   subtítulo y a 54ch; la zona de borrar la cuenta sin borde punteado; el
   texto de Cuenta sin «sincronización» (DESIGN §9).
-- **Decisión pendiente:** ¿`surface` claro apenas teñido? Hoy es el mismo
-  blanco que `panel` y los campos no se separan de su contenedor.
+- **Decidido:** en el tema claro, `surface` pasa a un lila casi blanco
+  (~`#faf9fd`), entre `bg` y `panel`, para que se vean los tres niveles como
+  en oscuro.
 - **Terminado cuando:** las dos vistas de documentos y Cuenta siguen el
   patrón de cabecera y los tres niveles se ven en el tema claro.
 
@@ -116,6 +117,8 @@ sesión iniciada, que el preview sin Supabase no muestra:
   «Mandar a» en un submenú; «Pasar turno» como único primario; un solo
   «Salir por ahora»; flechas arriba y abajo en «Subir/Bajar»; guardar la
   nota al cerrar las marcas; «Castillo del rival».
+- **Decidido:** Barajar sigue con `Shuffle`; Mulligan y «Nueva mano» del
+  `HandTester` comparten `RotateCcw`; «Robar mano» pasa a `Hand`.
 - **Terminado cuando:** con e2e de la mesa y prueba a mano con teclado.
 
 ### Sesión 8 · Uso en el resto
@@ -126,6 +129,10 @@ sesión iniciada, que el preview sin Supabase no muestra:
   ayuda; Novedades con índice a la derecha; portada con salida a Comunidad,
   Reglas y Mesa; un solo panel de «Iniciar sesión»; la flecha del detalle de
   una baraja por «·».
+- **Decidido:** el panel de iniciar sesión es uno solo, `RequiereCuenta`, y
+  `/cuenta` lo usa con «Inicia sesión para guardar tus barajas en la nube».
+  La portada suma enlaces secundarios a Comunidad y a Reglas (Documentos),
+  sin Mesa ni Mis barajas.
 - **Terminado cuando:** `faq.ts` y `novedades.ts` al día y e2e en verde.
 
 ## Técnico
