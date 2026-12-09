@@ -3,7 +3,14 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CloudAlert, CloudCheck, LogOut, RefreshCw, Trash2 } from "lucide-react";
+import {
+  CloudAlert,
+  CloudCheck,
+  CloudSync,
+  LogOut,
+  RefreshCw,
+  Trash2,
+} from "lucide-react";
 
 import { ConfirmDialog } from "../ConfirmDialog";
 import { Skeleton } from "../Skeleton";
@@ -169,11 +176,8 @@ export function CuentaView() {
         <h2 className="text-lg font-semibold">Sincronización</h2>
         <div className="flex items-center gap-3" aria-live="polite">
           {sincronizando ? (
-            <RefreshCw
-              size={22}
-              aria-hidden="true"
-              className="text-accent shrink-0 animate-spin motion-reduce:animate-none"
-            />
+            // Quieto: el texto ya dice que esta en curso, y DESIGN no usa spinners.
+            <CloudSync size={22} aria-hidden="true" className="text-accent shrink-0" />
           ) : error ? (
             <CloudAlert size={22} aria-hidden="true" className="text-warning shrink-0" />
           ) : (

@@ -82,7 +82,6 @@ en cada una; no se toman solas (CLAUDE.md §5).
 
 ### Sesión 1 · Bugs que se ven hoy
 
-- **Spinner en Cuenta**: `animate-spin` al sincronizar (`CuentaView.tsx`).
 - **Recargar la sala pierde la baraja de quien está listo**:
   `SalaDetalle.tsx` la busca con el estado local `elegida`.
 - **Terminado cuando:** cada uno se ve bien en el navegador, a 320 px y en los
