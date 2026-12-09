@@ -245,15 +245,21 @@ export const PANEL = "border-line bg-panel rounded-panel border p-5 sm:p-6";
 export const TARJETA = "border-line bg-panel rounded-card border p-4 sm:p-5";
 
 /**
- * La tarjeta de una baraja (Mis barajas, la Comunidad, elegir baraja en la
- * mesa): entera es un enlace (`ENLACE_TARJETA`, cuyo ::after la cubre), se
- * levanta al apuntarla y lleva la portada a la izquierda (`PORTADA_BARAJA`).
- * `@container`: lo de adentro se acomoda al ancho de la tarjeta.
+ * Una tarjeta que entera es un enlace (`ENLACE_TARJETA`, cuyo ::after la
+ * cubre): se levanta al apuntarla, con el anillo de marca. Lo que se pulsa
+ * aparte dentro de ella va con `relative z-10`.
  */
-export const TARJETA_BARAJA =
-  "aparece border-line bg-panel rounded-panel ease-out-soft hover:outline-brand-500 group @container relative flex cursor-pointer gap-3 border p-3.5 transition-[translate,outline-color,opacity] duration-200 focus-within:-translate-y-0.5 hover:-translate-y-0.5 hover:outline-2 hover:outline-offset-2";
+export const TARJETA_ENLACE =
+  "ease-out-soft hover:outline-brand-500 group relative cursor-pointer transition-[translate,outline-color,opacity] duration-200 focus-within:-translate-y-0.5 hover:-translate-y-0.5 hover:outline-2 hover:outline-offset-2";
 
-/** El titulo de una tarjeta de baraja, estirado sobre toda ella. */
+/**
+ * La tarjeta de una baraja (Mis barajas, la Comunidad, elegir baraja en la
+ * mesa), con la portada a la izquierda (`PORTADA_BARAJA`). `@container`: lo
+ * de adentro se acomoda al ancho de la tarjeta.
+ */
+export const TARJETA_BARAJA = `aparece border-line bg-panel rounded-panel @container flex gap-3 border p-3.5 ${TARJETA_ENLACE}`;
+
+/** El titulo de una tarjeta enlace, estirado sobre toda ella. */
 export const ENLACE_TARJETA =
   "text-ink focus-visible:outline-brand-500 rounded-panel group-hover:text-accent block w-full truncate text-left font-medium transition-colors after:absolute after:inset-0 after:content-['']";
 

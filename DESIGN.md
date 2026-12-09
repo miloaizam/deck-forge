@@ -245,6 +245,7 @@ Un botón de icono lleva **`aria-label` y `title`**. Un botón con texto
 | Copias | `COPIAS` | el «×3» de una fila de la colección y de una pila en `/baraja` |
 | Panel | `PANEL` | tarjetas de análisis y de documento, cajas de Cuenta, panel del constructor |
 | Tarjeta | `TARJETA` | novedades, erratas, casos del DAR |
+| Tarjeta enlace | `TARJETA_ENLACE` + un título con `::after` que la cubre; lo que se pulsa aparte va con `relative z-10` | tarjetas de baraja, tarjetas de `/documentos` |
 | Tarjeta de baraja | `TARJETA_BARAJA`, `ENLACE_TARJETA` (toda la tarjeta es un enlace) y `PORTADA_BARAJA` | Mis barajas, Comunidad, elegir baraja en la mesa |
 | Estado de baraja | `DeckIssues` | caja, barra, título y lista en **un solo tono** |
 | Aviso en línea | `AVISO_EN_LINEA` | algo que espera una decisión (borrador) |

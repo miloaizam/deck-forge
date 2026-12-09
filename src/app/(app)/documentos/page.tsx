@@ -1,12 +1,13 @@
 import { Ban, BookOpenText, FileText } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { DocumentActions } from "@/components/documentos/DocumentActions";
 import { DOCUMENTOS, type Documento } from "@/lib/documentos";
 import { cartasDelDar, conceptosDelDar, reglasDelDar } from "@/lib/dar";
 import { BANLISTS, DAR, FE_DE_ERRATAS, pesoDelPdf } from "@/lib/documentos-data";
-import { TITULO_PAGINA, TITULO_PANEL, PANEL } from "@/lib/ui";
+import { PANEL, TARJETA_ENLACE, TITULO_PAGINA, TITULO_PANEL } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -112,13 +113,25 @@ function Tarjeta({
   const peso = pesoDelPdf(doc);
   const id = `doc-${doc.ruta.split("/").at(-1)}`;
   return (
-    <section aria-labelledby={id} className={cn(PANEL, "aparece flex flex-col")}>
+    // Entera lleva a leerlo en el sitio, como la tarjeta de una baraja; los
+    // botones del PDF van por encima del enlace estirado.
+    <section
+      aria-labelledby={id}
+      className={cn(PANEL, TARJETA_ENLACE, "aparece flex flex-col")}
+    >
       <div className="flex items-center gap-3">
         <span className="bg-accent-soft text-accent rounded-chip inline-flex size-10 items-center justify-center">
           {icono}
         </span>
         <h2 id={id} className={TITULO_PANEL}>
-          {titulo}
+          <Link
+            href={doc.ruta}
+            // Sin ENLACE_TARJETA: su `truncate` cortaba «Documento Actualizado
+            // de Reglas» en una tarjeta de un tercio.
+            className="group-hover:text-accent focus-visible:outline-brand-500 rounded-chip transition-colors after:absolute after:inset-0 after:content-['']"
+          >
+            {titulo}
+          </Link>
         </h2>
       </div>
       {/* Dos lineas en todas: el texto se escribe para que quepa, y el alto
@@ -143,8 +156,8 @@ function Tarjeta({
         doc={doc}
         nombre={titulo}
         peso={peso}
-        verEnElSitio
-        className="mt-5 pt-1 xl:mt-auto xl:pt-5"
+        enTarjeta
+        className="relative z-10 mt-5 pt-1 xl:mt-auto xl:pt-5"
       />
     </section>
   );
