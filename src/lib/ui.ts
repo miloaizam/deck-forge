@@ -195,6 +195,14 @@ export const BOTON_SECUNDARIO_COMPACTO = `${CAJA} ${AREA_TACTIL} h-9 px-3 border
 export const BOTON_ICONO_COMPACTO = `${CAJA} ${AREA_TACTIL} size-9 border border-line text-muted hover:text-ink ${ANILLO}`;
 export const BOTON_ICONO_LIBRE_COMPACTO = `${CAJA} ${AREA_TACTIL} size-9 text-muted hover:text-ink ${ANILLO}`;
 
+/**
+ * La flecha de lo que se despliega (un Select, una pregunta de la ayuda, el
+ * indice de documentos): gira media vuelta al abrir con el movimiento de la
+ * casa. El giro lo pone quien la usa (`rotate-180` o `group-open:rotate-180`).
+ */
+export const CHEVRON =
+  "text-muted shrink-0 transition-[rotate] duration-200 ease-out-soft";
+
 /** Un control bloqueado con `aria-disabled`: atenuado y con el cursor que lo dice. */
 export const BLOQUEADO = "text-muted/40 cursor-not-allowed hover:text-muted/40";
 

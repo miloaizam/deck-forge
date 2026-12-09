@@ -168,6 +168,7 @@ Las cifras de contadores y tablas van siempre con `tabular-nums`.
 |---|---|
 | Modales: detalle, confirmación, ayuda, hoja | `panel-anim` + `panel-sube` / `panel-crece` / `panel-derecha` / `panel-abajo` |
 | Desplegables, panel de filtros, preguntas | `despliegue`, `pliegue`, `desplegable` |
+| Flecha de lo que se despliega | `CHEVRON` + `rotate-180` al abrir (200 ms) |
 | Avisos flotantes | `aviso` / `aviso-saliendo` (+ barra `aviso-tiempo`) |
 | Elementos de una lista que entran | `aparece` (fundido y sube 4 px), `fila-entra` |
 | Lo que carga | `imagen-carga` en una imagen, `.esqueleto` en un `Skeleton`: el mismo brillo que cruza |

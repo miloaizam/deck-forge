@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Check, ChevronDown, Search, X } from "lucide-react";
 
-import { BOTON_ICONO_LIBRE_COMPACTO, TEXT_FIELD, ROTULO } from "@/lib/ui";
+import { BOTON_ICONO_LIBRE_COMPACTO, TEXT_FIELD, ROTULO, CHEVRON } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 interface SelectProps {
@@ -290,7 +290,8 @@ export function Select({
             size={15}
             aria-hidden="true"
             className={cn(
-              "text-muted pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 transition-transform",
+              CHEVRON,
+              "pointer-events-none absolute top-1/2 right-3 -translate-y-1/2",
               open && "rotate-180",
             )}
           />

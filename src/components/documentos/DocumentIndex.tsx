@@ -4,7 +4,7 @@ import { ChevronDown, ListTree } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
-import { ROTULO } from "@/lib/ui";
+import { ROTULO, CHEVRON } from "@/lib/ui";
 
 export interface EntradaIndice {
   id: string;
@@ -106,7 +106,7 @@ export function DocumentIndex({ entradas }: { entradas: EntradaIndice[] }) {
           <ChevronDown
             size={16}
             aria-hidden="true"
-            className="text-muted ml-auto transition-transform group-open:rotate-180"
+            className={cn(CHEVRON, "ml-auto group-open:rotate-180")}
           />
         </summary>
         <nav aria-label="Índice" className="border-line border-t px-2 py-2">

@@ -6,7 +6,7 @@ import { ChevronDown, CircleHelp, Sparkles, X } from "lucide-react";
 
 import { Skeleton } from "./Skeleton";
 import type { FaqSection, Segmento } from "@/lib/faq";
-import { BOTON_ICONO_LIBRE, TITULO_PANEL, ROTULO, MODAL } from "@/lib/ui";
+import { BOTON_ICONO_LIBRE, TITULO_PANEL, ROTULO, MODAL, CHEVRON } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 /**
@@ -135,7 +135,7 @@ export function HelpButton() {
                         <ChevronDown
                           size={16}
                           aria-hidden="true"
-                          className="text-muted shrink-0 transition-transform group-open:rotate-180"
+                          className={cn(CHEVRON, "group-open:rotate-180")}
                         />
                       </summary>
                       <div className="text-muted flex flex-col gap-2 pb-4 text-[14px] leading-relaxed">
