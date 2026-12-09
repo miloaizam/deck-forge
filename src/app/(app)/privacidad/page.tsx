@@ -23,8 +23,12 @@ export default function PrivacidadPage() {
     <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-10 sm:px-6">
       <p className="eyebrow mb-3">Políticas de privacidad</p>
       <h1 className={TITULO_PAGINA}>Qué se guarda y quién lo ve</h1>
+      <p className="text-muted mt-3 leading-relaxed">
+        Sin cookies ni publicidad. Esto es todo lo que DeckForge guarda, y dónde.
+      </p>
 
-      <div className="mt-8 flex max-w-3xl flex-col gap-6">
+      {/* El ancho de lectura del texto corrido (DESIGN.md §4). */}
+      <div className="mt-8 flex max-w-[54ch] flex-col gap-6">
         <section>
           <h2 className={TITULO_PANEL}>Sin iniciar sesión</h2>
           <div className={TEXTO}>
