@@ -109,8 +109,9 @@ function BotonPortada({
       title={activa ? "Quitar de la portada" : "Usar de portada"}
       className={cn(
         // Se ve de 28 sobre la carta, pero se pulsa de 44: el `after` se
-        // estira 8 px hacia cada lado (AREA_TACTIL, mas holgado).
-        "focus-visible:outline-brand-500 rounded-chip relative inline-flex size-7 shrink-0 items-center justify-center transition after:absolute after:-inset-2 after:content-['']",
+        // estira 8 px hacia cada lado (AREA_TACTIL, mas holgado). Sin ANILLO,
+        // como el pie `− n +` de una carta: el anillo ya lo lleva la carta.
+        "focus-visible:outline-brand-500 rounded-chip relative inline-flex size-7 shrink-0 items-center justify-center transition-[opacity,color] after:absolute after:-inset-2 after:content-['']",
         activa
           ? "text-accent"
           : // Oculta hasta pasar el cursor, salvo en pantallas tactiles: sin cursor

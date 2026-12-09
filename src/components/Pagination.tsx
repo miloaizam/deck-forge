@@ -2,6 +2,7 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
+import { BOTON_PRIMARIO, BOTON_SECUNDARIO } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 interface PaginationProps {
@@ -35,10 +36,8 @@ function pageWindow(page: number, total: number): (number | null)[] {
   return out;
 }
 
-const BUTTON =
-  "inline-flex h-11 min-w-11 items-center justify-center rounded-chip border px-3 text-[13px] transition-colors focus-visible:outline-brand-500";
-const NEUTRAL =
-  "border-line text-muted hover:text-ink hover:outline-2 hover:outline-offset-2 hover:outline-brand-500 disabled:pointer-events-none disabled:opacity-40";
+/** Los botones de siempre, cuadrados de 44 cuando llevan un solo numero. */
+const BUTTON = "min-w-11 px-3";
 
 /** Campo para saltar a una pagina concreta. */
 function PageJump({
@@ -116,7 +115,7 @@ export function Pagination({
             onClick={() => onChange(page - 1)}
             disabled={page === 1}
             aria-label="Página anterior"
-            className={cn(BUTTON, NEUTRAL)}
+            className={cn(BOTON_SECUNDARIO, BUTTON)}
           >
             <ChevronLeft size={16} aria-hidden="true" />
           </button>
@@ -134,11 +133,11 @@ export function Pagination({
                 aria-label={`Página ${p}`}
                 aria-current={p === page ? "page" : undefined}
                 className={cn(
+                  p === page
+                    ? cn(BOTON_PRIMARIO, "border-brand-600 border")
+                    : BOTON_SECUNDARIO,
                   BUTTON,
                   "tabular-nums",
-                  p === page
-                    ? "border-brand-600 bg-brand-600 font-medium text-white"
-                    : NEUTRAL,
                 )}
               >
                 {p}
@@ -151,7 +150,7 @@ export function Pagination({
             onClick={() => onChange(page + 1)}
             disabled={page === total}
             aria-label="Página siguiente"
-            className={cn(BUTTON, NEUTRAL)}
+            className={cn(BOTON_SECUNDARIO, BUTTON)}
           >
             <ChevronRight size={16} aria-hidden="true" />
           </button>

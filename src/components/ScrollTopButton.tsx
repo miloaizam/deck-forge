@@ -5,6 +5,7 @@ import { useSyncExternalStore } from "react";
 import { ArrowUp } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { BOTON_ICONO } from "@/lib/ui";
 
 /** Cuanto hay que bajar para que aparezca: en lo alto de la pagina estorba. */
 const UMBRAL = 600;
@@ -49,7 +50,8 @@ export function ScrollTopButton() {
       // `translate` y no `transform`: es la propiedad que escribe translate-y-*
       // en Tailwind v4; con `transform` el desliz no se animaba.
       className={cn(
-        "border-line bg-panel/90 text-muted hover:text-ink hover:outline-brand-500 focus-visible:outline-brand-500 shadow-panel ease-out-soft fixed right-4 z-20 flex size-11 items-center justify-center rounded-full border backdrop-blur transition-[opacity,translate,visibility,color] duration-200 hover:outline-2 hover:outline-offset-2 sm:right-6",
+        BOTON_ICONO,
+        "bg-panel/90 shadow-panel ease-out-soft fixed right-4 z-20 rounded-full backdrop-blur transition-[opacity,translate,visibility,color] duration-200 sm:right-6",
         enConstructor
           ? "bottom-[calc(4.25rem+env(safe-area-inset-bottom))] lg:bottom-6"
           : "bottom-6",
