@@ -8,8 +8,6 @@ import {
   ArrowDownZA,
   ArrowUpDown,
   Copy,
-  Funnel,
-  FunnelX,
   Heart,
   Search,
   Users,
@@ -18,6 +16,7 @@ import {
 
 import { Vacio } from "../Vacio";
 import { marcarCargada } from "../CardTile";
+import { BotonesFiltro } from "../Filters";
 import { Pagination } from "../Pagination";
 import { Select } from "../Select";
 import { DeckListSkeleton } from "../Skeleton";
@@ -44,12 +43,12 @@ import { FORMATOS, type Formato } from "@/lib/types";
 import { irArriba } from "@/lib/scroll";
 import { NUBE_ACTIVA } from "@/lib/supabase-config";
 import {
-  BOTON_ICONO,
   BOTON_ICONO_LIBRE_COMPACTO,
-  BOTON_SECUNDARIO,
-  CONTADOR,
   ENLACE,
   TEXT_FIELD,
+  TARJETA_BARAJA,
+  PORTADA_BARAJA,
+  ENLACE_TARJETA,
 } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -276,41 +275,16 @@ export function ComunidadView() {
             )}
           </button>
         </div>
-        {/* A la derecha, limpiar y el boton que despliega los filtros, como
-            en el catalogo (Filters.tsx): mismas clases y misma insignia. */}
+        {/* A la derecha, los mismos botones que la fila del catalogo. */}
         <div className="ml-auto flex items-center gap-2 @md:gap-3">
-          <button
-            type="button"
-            onClick={limpiar}
-            aria-label="Limpiar filtros"
-            title="Limpiar filtros"
-            disabled={!hayQueLimpiar}
-            className={cn(BOTON_ICONO, !hayQueLimpiar && "invisible @max-md:hidden")}
-          >
-            <FunnelX size={16} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setAbierto((v) => !v)}
-            aria-expanded={abierto}
-            aria-controls={panelId}
-            className={cn(
-              BOTON_SECUNDARIO,
-              "relative min-w-11 px-3 whitespace-nowrap @md:px-4",
-              (abierto || activos > 0) && "border-brand-600 bg-accent-soft text-ink",
-            )}
-          >
-            <Funnel size={14} aria-hidden="true" />
-            <span className="sr-only @md:not-sr-only">Filtros</span>
-            {activos > 0 && (
-              <span
-                aria-label={`${activos} filtros aplicados`}
-                className={cn(CONTADOR, "ring-bg absolute -top-2 -right-2 ring-2")}
-              >
-                {activos}
-              </span>
-            )}
-          </button>
+          <BotonesFiltro
+            abierto={abierto}
+            activos={activos}
+            panelId={panelId}
+            hayQueLimpiar={hayQueLimpiar}
+            onLimpiar={limpiar}
+            onAlternar={() => setAbierto((v) => !v)}
+          />
         </div>
       </div>
 
@@ -416,7 +390,7 @@ export function ComunidadView() {
                   key={f.public_id}
                   // `@container`: la foto se mide con la tarjeta, como en Mis
                   // barajas (92 px de ancho, 64 en una tarjeta angosta).
-                  className="aparece border-line bg-panel rounded-panel ease-out-soft hover:outline-brand-500 group @container relative flex cursor-pointer gap-3 border p-3.5 transition duration-200 focus-within:-translate-y-0.5 hover:-translate-y-0.5 hover:outline-2 hover:outline-offset-2"
+                  className={TARJETA_BARAJA}
                 >
                   {portada ? (
                     <Image
@@ -426,7 +400,7 @@ export function ComunidadView() {
                       height={92}
                       loading="lazy"
                       onLoad={marcarCargada}
-                      className="imagen-carga border-line rounded-mini h-[92px] w-[64px] shrink-0 self-start border object-cover @sm:h-[131px] @sm:w-[92px]"
+                      className={cn("imagen-carga", PORTADA_BARAJA)}
                     />
                   ) : (
                     // Mientras baja el catalogo, el hueco de la foto late como
@@ -434,16 +408,14 @@ export function ComunidadView() {
                     <div
                       aria-hidden="true"
                       className={cn(
-                        "border-line bg-surface rounded-mini h-[92px] w-[64px] shrink-0 border @sm:h-[131px] @sm:w-[92px]",
+                        PORTADA_BARAJA,
+                        "bg-surface",
                         !catalogo.cards && "imagen-carga",
                       )}
                     />
                   )}
                   <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <Link
-                      href={`/baraja/?p=${f.public_id}`}
-                      className="text-ink focus-visible:outline-brand-500 rounded-panel group-hover:text-accent block truncate font-medium transition-colors after:absolute after:inset-0 after:content-['']"
-                    >
+                    <Link href={`/baraja/?p=${f.public_id}`} className={ENLACE_TARJETA}>
                       {f.nombre || "Sin nombre"}
                     </Link>
                     <p className="flex min-w-0 items-center gap-1.5 text-[13px]">

@@ -229,7 +229,8 @@ Un botón de icono lleva **`aria-label` y `title`**. Un botón con texto
   imposible va atenuada con su motivo. En una fila lleva ancho fijo.
 - **La fila del buscador** (`Filters`) es la misma en todas las vistas: el
   campo con el orden dentro, «Filtros» con su `CONTADOR` de insignia y las
-  `acciones` de la vista a la derecha.
+  `acciones` de la vista a la derecha. La Comunidad, con otros filtros, usa
+  los mismos botones (`BotonesFiltro`).
 
 ### Pastillas, contenedores y avisos
 | Pieza | Clase o componente | Uso |
@@ -238,7 +239,7 @@ Un botón de icono lleva **`aria-label` y `title`**. Un botón con texto
 | Contador | `CONTADOR` | número blanco sobre violeta |
 | Panel | `PANEL` | tarjetas de análisis y de documento, cajas de Cuenta, panel del constructor |
 | Tarjeta | `TARJETA` | novedades, erratas, casos del DAR |
-| Tarjeta de baraja | `rounded-panel`; toda la tarjeta es un enlace (`::after` del título) | Mis barajas, Comunidad |
+| Tarjeta de baraja | `TARJETA_BARAJA`, `ENLACE_TARJETA` (toda la tarjeta es un enlace) y `PORTADA_BARAJA` | Mis barajas, Comunidad, elegir baraja en la mesa |
 | Estado de baraja | `DeckIssues` | caja, barra, título y lista en **un solo tono** |
 | Aviso en línea | `AVISO_EN_LINEA` | algo que espera una decisión (borrador) |
 | Error en línea | `AVISO_ERROR` + `CircleAlert` de 14 | un error con `role="alert"` junto a lo que falló (alias, inicio de sesión) |

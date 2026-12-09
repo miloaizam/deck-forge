@@ -17,7 +17,7 @@ import {
 } from "@/lib/deck-rules";
 import { NOMBRE_FORMATO } from "@/lib/formatos";
 import type { Deck } from "@/lib/types";
-import { PASTILLA } from "@/lib/ui";
+import { ENLACE_TARJETA, PASTILLA, PORTADA_BARAJA, TARJETA_BARAJA } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 const FECHA = new Intl.DateTimeFormat("es-CL", { dateStyle: "medium" });
@@ -55,11 +55,6 @@ type TarjetaBarajaProps = Destino & {
   noDisponible?: string | null;
 };
 
-// Toda la tarjeta responde al clic: un solo enlace o boton, con su ::after
-// cubriendola, en vez de envolver los botones (no se anida lo interactivo).
-const ESTIRADO =
-  "text-ink focus-visible:outline-brand-500 rounded-panel group-hover:text-accent block w-full truncate text-left font-medium transition-colors after:absolute after:inset-0 after:content-['']";
-
 /**
  * La tarjeta de una baraja: la de Mis barajas y la de elegir baraja en la
  * mesa (la practica y la sala), para que se vean igual en todas.
@@ -93,7 +88,7 @@ export function TarjetaBaraja({
       // botones van por encima con z-10. `@container`: lo de adentro se
       // acomoda al ancho de la tarjeta, no al de la pantalla.
       className={cn(
-        "aparece border-line bg-panel rounded-panel ease-out-soft hover:outline-brand-500 group @container relative flex cursor-pointer gap-3 border p-3.5 transition-[translate,outline-color,opacity] duration-200 focus-within:-translate-y-0.5 hover:-translate-y-0.5 hover:outline-2 hover:outline-offset-2",
+        TARJETA_BARAJA,
         // La elegida lleva fijo el anillo del cursor; la que no se puede
         // elegir se atenua y no se levanta.
         elegida && "outline-brand-500 outline-2 outline-offset-2",
@@ -119,7 +114,7 @@ export function TarjetaBaraja({
           onLoad={marcarCargada}
           // En una tarjeta angosta (el telefono) la foto se achica y le deja
           // ese sitio al titulo.
-          className="imagen-carga border-line rounded-mini h-[92px] w-[64px] shrink-0 self-start border object-cover @sm:h-[131px] @sm:w-[92px]"
+          className={cn("imagen-carga", PORTADA_BARAJA)}
         />
       )}
 
@@ -131,7 +126,7 @@ export function TarjetaBaraja({
         <div className="flex flex-col items-start gap-x-2 gap-y-1.5 @xs:flex-row @xs:justify-between">
           <div className="w-full min-w-0 @xs:w-auto @xs:flex-1">
             {href !== undefined ? (
-              <Link href={href} className={ESTIRADO}>
+              <Link href={href} className={ENLACE_TARJETA}>
                 {deckTitle(deck)}
               </Link>
             ) : (
@@ -140,7 +135,7 @@ export function TarjetaBaraja({
                 onClick={onElegir}
                 aria-pressed={elegida}
                 disabled={noDisponible !== null}
-                className={cn(ESTIRADO, noDisponible && "group-hover:text-ink")}
+                className={cn(ENLACE_TARJETA, noDisponible && "group-hover:text-ink")}
               >
                 {deckTitle(deck)}
               </button>

@@ -148,49 +148,14 @@ export function Filters({
         </div>
 
         <div className="ml-auto flex flex-wrap items-center justify-end gap-2 @md:gap-3">
-          {/* Siempre montado, invisible si no hay nada que limpiar: asi el
-              buscador mide lo mismo con y sin filtros, y no se estira ni se
-              encoge al poner o quitar uno. `invisible` lo saca tambien del
-              foco y de los lectores. En una fila de telefono (bajo 28rem) no
-              reserva nada: ahi el campo ocupa todo lo que queda, y esos 44 px
-              eran los que cortaban «Nombre o habilidad…». */}
-          <button
-            type="button"
-            onClick={onReset}
-            aria-label="Limpiar filtros"
-            title="Limpiar filtros"
-            disabled={!hayQueLimpiar}
-            className={cn(BOTON_ICONO, !hayQueLimpiar && "invisible @max-md:hidden")}
-          >
-            <FunnelX size={16} aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls={panelId}
-            className={cn(
-              BOTON_SECUNDARIO,
-              "relative min-w-11 px-3 whitespace-nowrap @md:px-4",
-              // Abierto o con filtros puestos queda marcado, como un segmento activo.
-              (open || activos > 0) && "border-brand-600 bg-accent-soft text-ink",
-            )}
-          >
-            <Funnel size={14} aria-hidden="true" />
-            <span className="sr-only @md:not-sr-only">Filtros</span>
-            {/* El numero va de insignia sobre la esquina y no dentro: el boton
-                mide lo mismo con y sin filtros, sin reservar un hueco vacio. El
-                anillo del color del fondo lo despega del borde. */}
-            {activos > 0 && (
-              <span
-                aria-label={`${activos} filtros aplicados`}
-                className={cn(CONTADOR, "ring-bg absolute -top-2 -right-2 ring-2")}
-              >
-                {activos}
-              </span>
-            )}
-          </button>
+          <BotonesFiltro
+            abierto={open}
+            activos={activos}
+            panelId={panelId}
+            hayQueLimpiar={hayQueLimpiar}
+            onLimpiar={onReset}
+            onAlternar={() => setOpen((v) => !v)}
+          />
           {acciones}
         </div>
       </div>
@@ -298,5 +263,75 @@ export function Filters({
         </div>
       </div>
     </section>
+  );
+}
+
+interface BotonesFiltroProps {
+  abierto: boolean;
+  activos: number;
+  panelId: string;
+  hayQueLimpiar: boolean;
+  onLimpiar: () => void;
+  onAlternar: () => void;
+}
+
+/**
+ * Limpiar y «Filtros» con su insignia: los usa esta fila y la de la
+ * Comunidad, que tiene otros filtros pero tiene que verse igual.
+ */
+export function BotonesFiltro({
+  abierto,
+  activos,
+  panelId,
+  hayQueLimpiar,
+  onLimpiar,
+  onAlternar,
+}: BotonesFiltroProps) {
+  return (
+    <>
+      {/* Siempre montado, invisible si no hay nada que limpiar: asi el
+              buscador mide lo mismo con y sin filtros, y no se estira ni se
+              encoge al poner o quitar uno. `invisible` lo saca tambien del
+              foco y de los lectores. En una fila de telefono (bajo 28rem) no
+              reserva nada: ahi el campo ocupa todo lo que queda, y esos 44 px
+              eran los que cortaban «Nombre o habilidad…». */}
+      <button
+        type="button"
+        onClick={onLimpiar}
+        aria-label="Limpiar filtros"
+        title="Limpiar filtros"
+        disabled={!hayQueLimpiar}
+        className={cn(BOTON_ICONO, !hayQueLimpiar && "invisible @max-md:hidden")}
+      >
+        <FunnelX size={16} aria-hidden="true" />
+      </button>
+
+      <button
+        type="button"
+        onClick={onAlternar}
+        aria-expanded={abierto}
+        aria-controls={panelId}
+        className={cn(
+          BOTON_SECUNDARIO,
+          "relative min-w-11 px-3 whitespace-nowrap @md:px-4",
+          // Abierto o con filtros puestos queda marcado, como un segmento activo.
+          (abierto || activos > 0) && "border-brand-600 bg-accent-soft text-ink",
+        )}
+      >
+        <Funnel size={14} aria-hidden="true" />
+        <span className="sr-only @md:not-sr-only">Filtros</span>
+        {/* El numero va de insignia sobre la esquina y no dentro: el boton
+                mide lo mismo con y sin filtros, sin reservar un hueco vacio. El
+                anillo del color del fondo lo despega del borde. */}
+        {activos > 0 && (
+          <span
+            aria-label={`${activos} filtros aplicados`}
+            className={cn(CONTADOR, "ring-bg absolute -top-2 -right-2 ring-2")}
+          >
+            {activos}
+          </span>
+        )}
+      </button>
+    </>
   );
 }
