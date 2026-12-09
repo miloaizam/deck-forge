@@ -9,6 +9,8 @@ import {
   BOTON_ICONO_LIBRE_COMPACTO,
   BOTON_SECUNDARIO,
   BOTON_SECUNDARIO_COMPACTO,
+  SECCION,
+  CONTADOR,
 } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -67,12 +69,13 @@ export function ColeccionLista({
         <section key={g.tipo} aria-labelledby={`coleccion-${g.tipo}`}>
           <h3
             id={`coleccion-${g.tipo}`}
-            className="border-line mb-3 flex items-baseline gap-2 border-b pb-2 text-lg font-bold"
+            className={cn(
+              SECCION,
+              "border-line mb-3 flex items-center gap-2 border-b pb-2",
+            )}
           >
             {g.titulo}
-            <span className="text-muted text-[13px] font-normal tabular-nums">
-              {g.cards.length}
-            </span>
+            <span className={cn(CONTADOR, "tracking-normal")}>{g.cards.length}</span>
           </h3>
           <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
             {g.cards.slice(0, mostradas[g.tipo] ?? TANDA).map((c) => (

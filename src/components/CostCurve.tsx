@@ -5,6 +5,7 @@ import { ChartColumn } from "lucide-react";
 
 import { costCurve } from "@/lib/deck-rules";
 import { cn } from "@/lib/utils";
+import { SECCION } from "@/lib/ui";
 
 interface CostCurveProps {
   curva: Map<number, number>;
@@ -84,7 +85,7 @@ export function CostCurve({
       {tarjeta ? (
         <h2
           id={titulo}
-          className="text-ink mb-4 flex items-center justify-center gap-2 text-sm font-bold tracking-[0.1em] uppercase"
+          className={cn(SECCION, "mb-4 flex items-center justify-center gap-2")}
         >
           <ChartColumn size={16} aria-hidden="true" className="text-accent" />
           Curva de coste
@@ -92,7 +93,7 @@ export function CostCurve({
       ) : (
         <h3
           id={titulo}
-          className="text-ink mb-2 flex items-baseline justify-between gap-2 text-sm font-bold tracking-[0.1em] uppercase"
+          className={cn(SECCION, "mb-2 flex items-baseline justify-between gap-2")}
         >
           Curva de coste
           {oros > 0 && (

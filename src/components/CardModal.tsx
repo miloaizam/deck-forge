@@ -26,6 +26,7 @@ import {
   BOTON_SECUNDARIO,
   BOTON_SUAVE,
   PASTILLA,
+  ROTULO,
 } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -82,7 +83,7 @@ function Stat({
   if (value === null || value === "") return null;
   return (
     <div>
-      <dt className="text-muted text-[11px] tracking-[0.18em] uppercase">{label}</dt>
+      <dt className={ROTULO}>{label}</dt>
       <dd className="text-ink mt-1 text-[15px] tabular-nums">
         {errata ? (
           <ins className={MARCA_ERRATA} title={TITULO_ERRATA}>
@@ -227,7 +228,7 @@ export function CardModal({
               </div>
 
               <div className="min-w-0">
-                <p className="text-muted pr-12 text-[11px] tracking-[0.22em] uppercase">
+                <p className={cn(ROTULO, "pr-12")}>
                   {editionTitle(mostrada.edicion)}
                   {/* Un arte alternativo dice de que edicion sale su impresion. */}
                   {mostrada.origen && ` · Arte de ${origenTitle(mostrada.origen)}`}
@@ -284,9 +285,7 @@ export function CardModal({
 
                 {mostrada.habilidad && (
                   <div className="border-line mt-5 border-t pt-5">
-                    <h3 className="text-muted text-[11px] tracking-[0.18em] uppercase">
-                      Habilidad
-                    </h3>
+                    <h3 className={ROTULO}>Habilidad</h3>
                     <div className="mt-2">
                       <AbilityText
                         text={mostrada.habilidad}
@@ -372,9 +371,7 @@ function Impresiones({
 }) {
   return (
     <div className="mt-4">
-      <p className="text-muted text-[11px] tracking-[0.18em] uppercase">
-        Impresiones ({impresiones.length})
-      </p>
+      <p className={ROTULO}>Impresiones ({impresiones.length})</p>
       <ul className="scrollbar-slim mt-1 flex gap-2 overflow-x-auto p-1 pb-2">
         {impresiones.map((c) => {
           const elegida = c.id === actual.id;

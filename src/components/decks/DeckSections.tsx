@@ -5,7 +5,7 @@ import { CardRibbons } from "../CardRibbons";
 import { marcarCargada } from "../CardTile";
 import type { ResolvedDeck, ResolvedEntry } from "@/lib/deck-rules";
 import { SECCIONES_DE_LA_BARAJA, type Formato, type Tipo } from "@/lib/types";
-import { CARD_RATIO, CONTORNO_CARTA_GRUPO } from "@/lib/ui";
+import { CARD_RATIO, CONTORNO_CARTA_GRUPO, SECCION, CONTADOR } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 /** Las pilas se reparten en el mismo orden en que se lee la lista. */
@@ -126,9 +126,14 @@ function BotonPortada({
 
 function Encabezado({ titulo, total }: { titulo: string; total: number }) {
   return (
-    <h3 className="text-muted border-line mb-3 flex items-baseline justify-between border-b pb-1.5 text-[11px] tracking-[0.18em] uppercase">
+    <h3
+      className={cn(
+        SECCION,
+        "border-line mb-3 flex items-center justify-between gap-2 border-b pb-1.5",
+      )}
+    >
       {titulo}
-      <span className="tabular-nums">{total}</span>
+      <span className={cn(CONTADOR, "tracking-normal")}>{total}</span>
     </h3>
   );
 }

@@ -6,7 +6,7 @@ import { ChevronDown, CircleHelp, Sparkles, X } from "lucide-react";
 
 import { Skeleton } from "./Skeleton";
 import type { FaqSection, Segmento } from "@/lib/faq";
-import { BOTON_ICONO_LIBRE, TITULO_PANEL } from "@/lib/ui";
+import { BOTON_ICONO_LIBRE, TITULO_PANEL, ROTULO } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 /**
@@ -123,9 +123,7 @@ export function HelpButton() {
             )}
             {ayuda?.FAQ.map((seccion) => (
               <section key={seccion.titulo} className="mb-6">
-                <h3 className="text-muted mb-1 text-[12px] font-medium tracking-[0.22em] uppercase">
-                  {seccion.titulo}
-                </h3>
+                <h3 className={cn(ROTULO, "mb-1")}>{seccion.titulo}</h3>
                 <div className="divide-line divide-y">
                   {seccion.items.map((item) => (
                     <details key={item.pregunta} name="faq" className="desplegable group">

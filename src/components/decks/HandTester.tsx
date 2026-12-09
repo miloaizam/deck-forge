@@ -7,7 +7,13 @@ import { Hand, RotateCcw, Shuffle } from "lucide-react";
 import { marcarCargada } from "../CardTile";
 import type { ResolvedDeck, RuleCard } from "@/lib/deck-rules";
 import { mazoParaRobar, robarMano, MANO_INICIAL, MANO_MINIMA } from "@/lib/hand-test";
-import { BOTON_PRIMARIO, BOTON_SECUNDARIO, CARD_RATIO, CONTORNO_CARTA } from "@/lib/ui";
+import {
+  BOTON_PRIMARIO,
+  BOTON_SECUNDARIO,
+  CARD_RATIO,
+  CONTORNO_CARTA,
+  SECCION,
+} from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 interface HandTesterProps {
@@ -49,10 +55,7 @@ export function HandTester({ res, oroInicial, onVer, className }: HandTesterProp
   return (
     <section aria-labelledby="probar-mano" className={className}>
       <div className="flex flex-col items-center gap-1 text-center">
-        <h2
-          id="probar-mano"
-          className="text-ink flex items-center gap-2 text-sm font-bold tracking-[0.1em] uppercase"
-        >
+        <h2 id="probar-mano" className={cn(SECCION, "flex items-center gap-2")}>
           <Hand size={16} aria-hidden="true" className="text-accent" />
           Probar una mano
         </h2>

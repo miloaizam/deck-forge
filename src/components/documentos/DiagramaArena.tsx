@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { ROTULO } from "@/lib/ui";
 
 /**
  * La Arena de juego (seccion 3 del DAR), con la disposicion del original:
@@ -51,7 +52,10 @@ export function DiagramaArena() {
           ))}
           <li
             aria-hidden="true"
-            className="text-accent col-start-1 row-start-1 flex items-center px-1 text-[11px] font-semibold tracking-[0.18em] uppercase sm:text-[12px]"
+            className={cn(
+              ROTULO,
+              "text-accent col-start-1 row-start-1 flex items-center px-1 font-semibold",
+            )}
           >
             Arena de juego
           </li>

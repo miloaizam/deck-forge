@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Check, ChevronDown, Search, X } from "lucide-react";
 
-import { BOTON_ICONO_LIBRE_COMPACTO, TEXT_FIELD } from "@/lib/ui";
+import { BOTON_ICONO_LIBRE_COMPACTO, TEXT_FIELD, ROTULO } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 interface SelectProps {
@@ -218,13 +218,7 @@ export function Select({
       ref={rootRef}
       className={cn("relative flex min-w-0 flex-col justify-end gap-1.5", className)}
     >
-      <span
-        id={`${id}-label`}
-        className={cn(
-          "text-muted text-[11px] tracking-[0.18em] uppercase",
-          etiquetaOculta && "sr-only",
-        )}
-      >
+      <span id={`${id}-label`} className={cn(ROTULO, etiquetaOculta && "sr-only")}>
         {label}
       </span>
 

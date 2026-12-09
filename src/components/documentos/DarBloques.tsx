@@ -9,6 +9,7 @@ import { DiagramaArbol } from "./DiagramaArbol";
 import { DiagramaArena } from "./DiagramaArena";
 import { EnlaceAncla } from "./DocumentSection";
 import { Marcado } from "./Marcado";
+import { ROTULO } from "@/lib/ui";
 
 type Nivel = 3 | 4 | 5 | 6;
 
@@ -139,9 +140,7 @@ function Bloque({ b, nivel, ctx }: { b: BloqueDar; nivel: Nivel; ctx: Contexto }
     case "caso":
       return (
         <div className="bg-panel border-line rounded-card !my-5 border p-4 sm:p-5">
-          <p className="text-accent mb-3 text-[12px] font-semibold tracking-[0.14em] uppercase">
-            {b.titulo}
-          </p>
+          <p className={cn(ROTULO, "text-accent mb-3 font-semibold")}>{b.titulo}</p>
           {b.carta && (
             <div className="mb-4 flex gap-4">
               <CartaEjemplo

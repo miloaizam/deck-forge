@@ -29,6 +29,19 @@ export const TITULO_PAGINA = "text-3xl font-bold tracking-[-0.02em]";
 export const TITULO_PANEL = "text-ink text-xl font-semibold tracking-[-0.01em]";
 
 /**
+ * La cabecera de un tramo dentro de un panel: «Aliados 17», «Curva de coste»,
+ * «Probar una mano». Se lee de un vistazo porque corta la lista.
+ */
+export const SECCION = "text-ink text-sm font-bold tracking-[0.1em] uppercase";
+
+/**
+ * La etiqueta chica sobre un dato o un control: «Coste» en el detalle de una
+ * carta, la de un filtro, «Índice», «Donde dice». Callada, en `muted`; donde
+ * va en violeta se le suma `text-accent`.
+ */
+export const ROTULO = "text-muted text-[11px] tracking-[0.18em] uppercase";
+
+/**
  * Campo de texto de una linea: el buscador del catalogo y el nombre de la baraja.
  *
  * Van juntos porque en /constructor se ven uno al lado del otro: el nombre del

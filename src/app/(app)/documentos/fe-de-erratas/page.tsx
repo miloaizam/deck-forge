@@ -14,6 +14,7 @@ import {
 } from "@/lib/documentos";
 import { FE_DE_ERRATAS, pesoDelPdf } from "@/lib/documentos-data";
 import { wordDiff } from "@/lib/word-diff";
+import { ROTULO } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Fe de Erratas",
@@ -29,8 +30,6 @@ const ancla = (s: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
-
-const ROTULO = "text-muted text-[11px] font-semibold tracking-[0.18em] uppercase";
 
 /**
  * La Fe de Erratas en HTML, dibujada con los mismos datos que su PDF

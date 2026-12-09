@@ -4,6 +4,7 @@ import { ChevronDown, ListTree } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
+import { ROTULO } from "@/lib/ui";
 
 export interface EntradaIndice {
   id: string;
@@ -120,9 +121,7 @@ export function DocumentIndex({ entradas }: { entradas: EntradaIndice[] }) {
         aria-label="Índice"
         className="sticky top-24 -ml-1 hidden max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain p-1 pb-4 lg:block"
       >
-        <p className="text-muted mb-3 px-2 text-[11px] font-semibold tracking-[0.18em] uppercase">
-          Índice
-        </p>
+        <p className={cn(ROTULO, "mb-3 px-2")}>Índice</p>
         {lista(true)}
       </nav>
     </>

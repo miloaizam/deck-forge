@@ -19,7 +19,7 @@ import {
 } from "@/lib/deck-rules";
 import { SECCIONES_DE_LA_BARAJA, type Deck, type Tipo } from "@/lib/types";
 import { ETIQUETA_ORO } from "@/lib/oros";
-import { BOTON_SECUNDARIO, CARD_RATIO, CONTADOR, HOVER_PELIGRO } from "@/lib/ui";
+import { BOTON_SECUNDARIO, CARD_RATIO, CONTADOR, HOVER_PELIGRO, SECCION } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 interface DeckPanelProps {
@@ -203,7 +203,7 @@ function Seccion({
           un vistazo. El total va en pastilla LLENA y no en una suave: al tamano
           de un contador, un fondo tenue con letra del mismo tono se pierde
           contra el panel, que es lo que pasaba antes. */}
-      <h3 className="text-ink mb-2 flex items-center justify-between gap-2 text-sm font-bold tracking-[0.1em] uppercase">
+      <h3 className={cn(SECCION, "mb-2 flex items-center justify-between gap-2")}>
         {titulo}
         <span className={cn(CONTADOR, "tracking-normal")}>{total}</span>
       </h3>

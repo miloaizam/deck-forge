@@ -1,3 +1,5 @@
+import { ROTULO } from "@/lib/ui";
+import { cn } from "@/lib/utils";
 /**
  * El arbol de resolucion de habilidades (7.2 del DAR), redibujado del
  * original: cada habilidad con el numero en que se dispara, y en el circulo el
@@ -77,7 +79,7 @@ export function DiagramaArbol() {
               x={x}
               y={20}
               textAnchor="middle"
-              className="fill-accent text-[12px] font-semibold tracking-[0.12em]"
+              className={cn(ROTULO, "fill-accent font-semibold")}
             >
               NIVEL {i + 1}
             </text>
