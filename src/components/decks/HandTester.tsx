@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import { Hand, RotateCcw, Shuffle } from "lucide-react";
+import { Hand, RotateCcw } from "lucide-react";
 
 import { marcarCargada } from "../CardTile";
 import type { ResolvedDeck, RuleCard } from "@/lib/deck-rules";
@@ -73,11 +73,9 @@ export function HandTester({ res, oroInicial, onVer, className }: HandTesterProp
           disabled={mazo.length === 0}
           className={BOTON_PRIMARIO}
         >
-          {mano ? (
-            <RotateCcw size={14} aria-hidden="true" />
-          ) : (
-            <Shuffle size={14} aria-hidden="true" />
-          )}
+          {/* Una mano entera, la primera o una nueva. RotateCcw es el
+              Mulligan, aqui al lado y en la mesa; Shuffle queda para barajar. */}
+          <Hand size={14} aria-hidden="true" />
           {mano ? "Nueva mano" : "Robar mano"}
         </button>
         <button
@@ -86,7 +84,7 @@ export function HandTester({ res, oroInicial, onVer, className }: HandTesterProp
           disabled={!puedeMulligan}
           className={BOTON_SECUNDARIO}
         >
-          <Shuffle size={14} aria-hidden="true" />
+          <RotateCcw size={14} aria-hidden="true" />
           Mulligan{puedeMulligan ? ` (${tamano - 1})` : ""}
         </button>
       </div>

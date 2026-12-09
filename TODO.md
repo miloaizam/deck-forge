@@ -104,8 +104,6 @@ sesión iniciada, que el preview sin Supabase no muestra:
   «Mandar a» en un submenú; «Pasar turno» como único primario; un solo
   «Salir por ahora»; flechas arriba y abajo en «Subir/Bajar»; guardar la
   nota al cerrar las marcas; «Castillo del rival».
-- **Decidido:** Barajar sigue con `Shuffle`; Mulligan y «Nueva mano» del
-  `HandTester` comparten `RotateCcw`; «Robar mano» pasa a `Hand`.
 - **Terminado cuando:** con e2e de la mesa y prueba a mano con teclado.
 
 ### Sesión 8 · Uso en el resto

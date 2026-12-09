@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useState } from "react";
-import { ArrowLeftRight, RotateCcw } from "lucide-react";
+import { ArrowLeftRight, ListRestart } from "lucide-react";
 
 import { TableroMesa } from "./TableroMesa";
 import { deckTitle } from "@/lib/deck";
@@ -52,7 +52,8 @@ export function MesaPractica({ deck, cartas, onCambiarBaraja }: MesaPracticaProp
             onClick={() => setMesa(newTable([{ id: YO, deck }]))}
             className={BOTON_SECUNDARIO}
           >
-            <RotateCcw size={14} aria-hidden="true" />
+            {/* RotateCcw es el Mulligan del tablero, a la vista al lado. */}
+            <ListRestart size={14} aria-hidden="true" />
             Empezar de nuevo
           </button>
           <button type="button" onClick={onCambiarBaraja} className={BOTON_SECUNDARIO}>

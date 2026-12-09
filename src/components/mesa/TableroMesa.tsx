@@ -7,7 +7,16 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
-import { Coins, Eraser, Eye, Hand, Layers, Shuffle, TriangleAlert } from "lucide-react";
+import {
+  Coins,
+  Eraser,
+  Eye,
+  Hand,
+  Layers,
+  RotateCcw,
+  Shuffle,
+  TriangleAlert,
+} from "lucide-react";
 
 import { CardModal } from "../CardModal";
 import { CaraOdorso } from "./CaraOdorso";
@@ -808,7 +817,7 @@ export function TableroMesa({
             disabled={yo.zonas.mano.length === 0}
             className={BOTON_SECUNDARIO_COMPACTO}
           >
-            <Shuffle size={14} aria-hidden="true" />
+            <RotateCcw size={14} aria-hidden="true" />
             Mulligan
           </button>
           <button
