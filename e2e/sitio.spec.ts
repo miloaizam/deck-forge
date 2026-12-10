@@ -81,6 +81,17 @@ test("la ayuda busca entre sus preguntas", async ({ page }) => {
   await expect(ayuda.getByText("Ninguna pregunta habla de «zzzz»")).toBeVisible();
 });
 
+test("el indice de Novedades salta a un mes que aun no se cargaba", async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) < 1024, "el indice va solo en escritorio");
+  await page.goto("/novedades/");
+  const mes = page.getByRole("navigation", { name: "Por mes" }).getByRole("link").last();
+  const destino = (await mes.getAttribute("href")) ?? "";
+  await expect(page.locator(destino)).toHaveCount(0);
+  await mes.click();
+  await expect(page).toHaveURL(new RegExp(`${destino}$`));
+  await expect(page.locator(destino)).toBeInViewport();
+});
+
 test.describe("constructor", () => {
   test("pregunta si recuperar la baraja sin guardar", async ({ page }) => {
     await page.goto("/constructor/");
