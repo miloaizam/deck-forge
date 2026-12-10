@@ -2,6 +2,7 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
+import { toast } from "./toast";
 import { BOTON_PRIMARIO, BOTON_SECUNDARIO } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -58,7 +59,10 @@ function PageJump({
       onChange(n);
       return;
     }
-    input.value = String(page); // fuera de rango: se descarta en silencio
+    if (input.value !== "" && n !== page) {
+      toast(`La página ${input.value} no existe: hay ${total}.`, "warning");
+    }
+    input.value = String(page);
   };
 
   return (
@@ -125,20 +129,28 @@ export function Pagination({
               <span key={`gap-${i}`} className="text-muted px-1" aria-hidden="true">
                 …
               </span>
+            ) : p === page ? (
+              // La actual no se pulsa: ya se esta en ella.
+              <span
+                key={p}
+                aria-current="page"
+                className={cn(
+                  BOTON_PRIMARIO,
+                  "border-brand-600 hover:bg-brand-600 border",
+                  BUTTON,
+                  "tabular-nums",
+                )}
+              >
+                <span className="sr-only">Página </span>
+                {p}
+              </span>
             ) : (
               <button
                 key={p}
                 type="button"
                 onClick={() => onChange(p)}
                 aria-label={`Página ${p}`}
-                aria-current={p === page ? "page" : undefined}
-                className={cn(
-                  p === page
-                    ? cn(BOTON_PRIMARIO, "border-brand-600 border")
-                    : BOTON_SECUNDARIO,
-                  BUTTON,
-                  "tabular-nums",
-                )}
+                className={cn(BOTON_SECUNDARIO, BUTTON, "tabular-nums")}
               >
                 {p}
               </button>

@@ -52,6 +52,23 @@ async function abrirPanel(page: Page) {
   return page.getByRole("dialog");
 }
 
+test("la pagina actual no se pulsa y una que no existe avisa", async ({ page }) => {
+  await page.goto("/catalogo/");
+  const paginas = page.getByRole("navigation", { name: "Paginación" });
+  await expect(paginas.locator('[aria-current="page"]')).toHaveText("Página 1");
+  await expect(paginas.getByRole("button", { name: "Página 1" })).toHaveCount(0);
+  await paginas.getByRole("button", { name: "Página 2" }).click();
+  await expect(paginas.locator('[aria-current="page"]')).toHaveText("Página 2");
+
+  const campo = page.getByRole("textbox", { name: /^Ir a una página/ });
+  await campo.fill("9999");
+  await campo.press("Enter");
+  await expect(
+    page.getByText(/^La página 9999 no existe: hay \d+\.$/).last(),
+  ).toBeVisible();
+  await expect(campo).toHaveValue("2");
+});
+
 test.describe("constructor", () => {
   test("pregunta si recuperar la baraja sin guardar", async ({ page }) => {
     await page.goto("/constructor/");

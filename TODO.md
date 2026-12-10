@@ -97,8 +97,7 @@ sesión iniciada, que el preview sin Supabase no muestra:
 
 ### Sesión 8 · Uso en el resto
 
-- **Por dónde empezar:** página actual no pulsable en `Pagination` y aviso
-  fuera de rango; «+» de la colección bloqueado con su motivo; buscador en la
+- **Por dónde empezar:** «+» de la colección bloqueado con su motivo; buscador en la
   ayuda; Novedades con índice a la derecha; portada con salida a Comunidad,
   Reglas y Mesa; un solo panel de «Iniciar sesión»; la flecha del detalle de
   una baraja por «·».
