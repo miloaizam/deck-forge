@@ -7,7 +7,7 @@ import { PortadaCuenta } from "@/components/nube/PortadaCuenta";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { getCards } from "@/lib/cards";
 import { DESTACADAS_FIJAS, type CartaCinta } from "@/lib/destacadas";
-import { PRIMARY_BUTTON } from "@/lib/ui";
+import { ENLACE, PRIMARY_BUTTON } from "@/lib/ui";
 
 /** El grupo fijo de la cinta, resuelto en el build: va en el HTML. */
 async function cartasFijas(): Promise<CartaCinta[]> {
@@ -85,6 +85,20 @@ export default async function Home() {
         {/* Debajo, la cuenta: el constructor, Mis barajas y la coleccion la
             piden, y aqui se crea con Google. */}
         <PortadaCuenta />
+
+        {/* Lo que se ve sin cuenta, ademas del catalogo: la portada no tiene
+            navbar y sin esto no habia como llegar. */}
+        <p className="text-muted mt-6 text-[14px]">
+          También puedes ver las barajas de la{" "}
+          <Link href="/comunidad" className={ENLACE}>
+            Comunidad
+          </Link>{" "}
+          y leer las{" "}
+          <Link href="/documentos" className={ENLACE}>
+            Reglas
+          </Link>
+          .
+        </p>
       </div>
 
       {/* En el HTML va al final, tras los botones: con el teclado se llega

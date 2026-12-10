@@ -97,13 +97,10 @@ sesión iniciada, que el preview sin Supabase no muestra:
 
 ### Sesión 8 · Uso en el resto
 
-- **Por dónde empezar:** portada con salida a Comunidad,
-  Reglas y Mesa; un solo panel de «Iniciar sesión»; la flecha del detalle de
-  una baraja por «·».
+- **Por dónde empezar:** un solo panel de «Iniciar sesión»; la flecha del
+  detalle de una baraja por «·».
 - **Decidido:** el panel de iniciar sesión es uno solo, `RequiereCuenta`, y
   `/cuenta` lo usa con «Inicia sesión para guardar tus barajas en la nube».
-  La portada suma enlaces secundarios a Comunidad y a Reglas (Documentos),
-  sin Mesa ni Mis barajas.
 - **Terminado cuando:** `faq.ts` y `novedades.ts` al día y e2e en verde.
 
 ## Técnico
