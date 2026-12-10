@@ -95,11 +95,6 @@ sesión iniciada, que el preview sin Supabase no muestra:
 - **Terminado cuando:** los cinco se ven bien en el sitio publicado, o con
   `pnpm run e2e:nube` y `e2e/sala.spec.ts`.
 
-### Sesión 8 · Uso en el resto
-
-- **Por dónde empezar:** la flecha del detalle de una baraja por «·».
-- **Terminado cuando:** `faq.ts` y `novedades.ts` al día y e2e en verde.
-
 ## Técnico
 
 ### La prueba del rival que no vuelve falla siempre

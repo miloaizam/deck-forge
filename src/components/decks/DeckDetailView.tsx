@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
 import {
-  ArrowRight,
   Copy,
   Hammer,
   ImageDown,
@@ -297,7 +296,9 @@ function DeckDetail({ deFormato }: DeckDetailViewProps) {
                   )}
                 </p>
                 {stats.totalPrincipal > 0 && (
-                  <ArrowRight size={14} aria-hidden="true" className="text-muted" />
+                  <span aria-hidden="true" className="text-muted">
+                    ·
+                  </span>
                 )}
                 {stats.totalPrincipal > 0 && (
                   <ul className="flex flex-wrap gap-x-3 gap-y-1">
