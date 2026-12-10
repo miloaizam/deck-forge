@@ -33,9 +33,15 @@ export function VentanaMesa({ titulo, onCerrar, children, className }: VentanaMe
 
   useEffect(() => {
     const d = ref.current;
+    const previo =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     if (d && !d.open) d.showModal();
     return () => {
       if (d?.open) d.close();
+      // Al desmontarse, el dialogo ya salio del DOM y el navegador no devuelve
+      // el foco: vuelve a quien lo abrio, como en MenuMesa.
+      const perdido = !document.activeElement || document.activeElement === document.body;
+      if (perdido && previo?.isConnected) previo.focus();
     };
   }, []);
 
