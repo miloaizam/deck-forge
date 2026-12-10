@@ -69,6 +69,18 @@ test("la pagina actual no se pulsa y una que no existe avisa", async ({ page }) 
   await expect(campo).toHaveValue("2");
 });
 
+test("la ayuda busca entre sus preguntas", async ({ page }) => {
+  await page.goto("/catalogo/");
+  await page.getByRole("button", { name: "Ayuda y preguntas frecuentes" }).click();
+  const ayuda = page.getByRole("dialog", { name: "Ayuda" });
+  const campo = ayuda.getByRole("searchbox", { name: "Buscar en la ayuda" });
+  await campo.fill("side");
+  await expect(ayuda.getByText("¿Cómo armo el side deck?")).toBeVisible();
+  await expect(ayuda.getByText("¿Qué es DeckForge?")).toHaveCount(0);
+  await campo.fill("zzzz");
+  await expect(ayuda.getByText("Ninguna pregunta habla de «zzzz»")).toBeVisible();
+});
+
 test.describe("constructor", () => {
   test("pregunta si recuperar la baraja sin guardar", async ({ page }) => {
     await page.goto("/constructor/");

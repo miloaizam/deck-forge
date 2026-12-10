@@ -2,11 +2,19 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { ChevronDown, CircleHelp, Sparkles, X } from "lucide-react";
+import { ChevronDown, CircleHelp, Search, SearchX, Sparkles, X } from "lucide-react";
 
 import { Skeleton } from "./Skeleton";
+import { Vacio } from "./Vacio";
 import type { FaqSection, Segmento } from "@/lib/faq";
-import { BOTON_ICONO_LIBRE, TITULO_PANEL, ROTULO, MODAL, CHEVRON } from "@/lib/ui";
+import {
+  BOTON_ICONO_LIBRE,
+  TITULO_PANEL,
+  ROTULO,
+  MODAL,
+  CHEVRON,
+  TEXT_FIELD,
+} from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 /**
@@ -31,6 +39,7 @@ import { cn } from "@/lib/utils";
 interface Ayuda {
   FAQ: FaqSection[];
   segmentos: (texto: string) => Segmento[];
+  buscarEnAyuda: (consulta: string, faq: FaqSection[]) => FaqSection[];
 }
 
 /** Uno solo para toda la sesion: abrir la ayuda dos veces no la vuelve a pedir. */
@@ -59,6 +68,10 @@ export function HelpButton() {
   const ref = useRef<HTMLDialogElement>(null);
   const cerrar = () => ref.current?.close();
   const [ayuda, setAyuda] = useState<Ayuda | null>(null);
+  const [consulta, setConsulta] = useState("");
+  const secciones = ayuda?.buscarEnAyuda(consulta, ayuda.FAQ);
+  const encontradas = secciones?.reduce((n, s) => n + s.items.length, 0) ?? 0;
+  const buscando = consulta.trim() !== "";
   const precargar = () => {
     if (!ayuda) void cargarAyuda().then(setAyuda, () => (pedido = null));
   };
@@ -116,6 +129,27 @@ export function HelpButton() {
             </button>
           </div>
 
+          <div role="search" className="border-line relative border-b px-5 py-3">
+            <Search
+              size={16}
+              aria-hidden="true"
+              className="text-muted pointer-events-none absolute top-1/2 left-8.5 -translate-y-1/2"
+            />
+            <input
+              type="search"
+              value={consulta}
+              onChange={(e) => setConsulta(e.target.value)}
+              placeholder="Buscar en la ayuda…"
+              aria-label="Buscar en la ayuda"
+              className={cn(TEXT_FIELD, "pl-10")}
+            />
+            <p role="status" className="sr-only">
+              {buscando && ayuda
+                ? `${encontradas} ${encontradas === 1 ? "pregunta" : "preguntas"}`
+                : ""}
+            </p>
+          </div>
+
           <div className="scrollbar-slim flex-1 overflow-y-auto px-5 py-4">
             {!ayuda && (
               <div aria-hidden="true" className="flex flex-col gap-4">
@@ -124,41 +158,54 @@ export function HelpButton() {
                 ))}
               </div>
             )}
-            {ayuda?.FAQ.map((seccion) => (
-              <section key={seccion.titulo} className="mb-6">
-                <h3 className={cn(ROTULO, "mb-1")}>{seccion.titulo}</h3>
-                <div className="divide-line divide-y">
-                  {seccion.items.map((item) => (
-                    <details key={item.pregunta} name="faq" className="desplegable group">
-                      <summary className="focus-visible:outline-brand-500 hover:text-accent flex cursor-pointer list-none items-center justify-between gap-3 rounded py-3 text-[15px] font-medium transition-colors [&::-webkit-details-marker]:hidden">
-                        {item.pregunta}
-                        <ChevronDown
-                          size={16}
-                          aria-hidden="true"
-                          className={cn(CHEVRON, "group-open:rotate-180")}
-                        />
-                      </summary>
-                      <div className="text-muted flex flex-col gap-2 pb-4 text-[14px] leading-relaxed">
-                        {item.respuesta.map((parrafo) => (
-                          <p key={parrafo}>
-                            <Marcado texto={parrafo} segmentos={ayuda.segmentos} />
-                          </p>
-                        ))}
-                        {item.lista && (
-                          <ul className="flex list-disc flex-col gap-1 pl-5">
-                            {item.lista.map((linea) => (
-                              <li key={linea}>
-                                <Marcado texto={linea} segmentos={ayuda.segmentos} />
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
-                    </details>
-                  ))}
-                </div>
-              </section>
-            ))}
+            {buscando && secciones?.length === 0 && (
+              <Vacio
+                icono={SearchX}
+                titulo={`Ninguna pregunta habla de «${consulta.trim()}»`}
+                texto="Prueba con otra palabra, como «side», «colección» o «enlace»."
+                className="mb-6"
+              />
+            )}
+            {ayuda &&
+              secciones?.map((seccion) => (
+                <section key={seccion.titulo} className="mb-6">
+                  <h3 className={cn(ROTULO, "mb-1")}>{seccion.titulo}</h3>
+                  <div className="divide-line divide-y">
+                    {seccion.items.map((item) => (
+                      <details
+                        key={item.pregunta}
+                        name="faq"
+                        className="desplegable group"
+                      >
+                        <summary className="focus-visible:outline-brand-500 hover:text-accent flex cursor-pointer list-none items-center justify-between gap-3 rounded py-3 text-[15px] font-medium transition-colors [&::-webkit-details-marker]:hidden">
+                          {item.pregunta}
+                          <ChevronDown
+                            size={16}
+                            aria-hidden="true"
+                            className={cn(CHEVRON, "group-open:rotate-180")}
+                          />
+                        </summary>
+                        <div className="text-muted flex flex-col gap-2 pb-4 text-[14px] leading-relaxed">
+                          {item.respuesta.map((parrafo) => (
+                            <p key={parrafo}>
+                              <Marcado texto={parrafo} segmentos={ayuda.segmentos} />
+                            </p>
+                          ))}
+                          {item.lista && (
+                            <ul className="flex list-disc flex-col gap-1 pl-5">
+                              {item.lista.map((linea) => (
+                                <li key={linea}>
+                                  <Marcado texto={linea} segmentos={ayuda.segmentos} />
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      </details>
+                    ))}
+                  </div>
+                </section>
+              ))}
 
             <Link
               href="/novedades"

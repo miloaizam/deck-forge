@@ -97,8 +97,7 @@ sesión iniciada, que el preview sin Supabase no muestra:
 
 ### Sesión 8 · Uso en el resto
 
-- **Por dónde empezar:** buscador en la
-  ayuda; Novedades con índice a la derecha; portada con salida a Comunidad,
+- **Por dónde empezar:** Novedades con índice a la derecha; portada con salida a Comunidad,
   Reglas y Mesa; un solo panel de «Iniciar sesión»; la flecha del detalle de
   una baraja por «·».
 - **Decidido:** el panel de iniciar sesión es uno solo, `RequiereCuenta`, y

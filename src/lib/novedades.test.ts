@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { FAQ, segmentos } from "./faq";
+import { buscarEnAyuda, FAQ, segmentos } from "./faq";
 import { NOVEDADES, TIPOS_NOVEDAD } from "./novedades";
 
 /**
@@ -72,4 +72,15 @@ test("la ayuda no deja asteriscos sueltos ni resaltados vacios", () => {
     { texto: "Mis barajas", destacado: true },
     { texto: " ya", destacado: false },
   ]);
+});
+
+test("la busqueda de la ayuda pide todas las palabras, sin tildes ni mayusculas", () => {
+  const preguntas = (q: string) =>
+    buscarEnAyuda(q, FAQ).flatMap((s) => s.items.map((i) => i.pregunta));
+  assert.equal(buscarEnAyuda("  ", FAQ), FAQ);
+  // «Vaciar la baraja» va en negrita dentro de una respuesta.
+  assert.ok(preguntas("VACÍAR la baraja").length > 0);
+  assert.deepEqual(preguntas("vaciar zzzz"), []);
+  // Sin preguntas, la seccion no sale.
+  assert.ok(buscarEnAyuda("side", FAQ).every((s) => s.items.length > 0));
 });

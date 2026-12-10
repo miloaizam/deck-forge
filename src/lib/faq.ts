@@ -47,6 +47,32 @@ export function segmentos(texto: string): Segmento[] {
     .filter((s) => s.texto !== "");
 }
 
+/** Minusculas, sin tildes y sin los `**`: "vacíar" encuentra «Vaciar». */
+const plano = (texto: string) =>
+  texto
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .replaceAll("*", "")
+    .toLowerCase();
+
+/**
+ * Las preguntas que tienen todas las palabras de la busqueda, en la pregunta
+ * o en la respuesta. Las secciones que quedan sin preguntas no salen.
+ */
+export function buscarEnAyuda(consulta: string, faq: FaqSection[]): FaqSection[] {
+  const palabras = plano(consulta).split(/\s+/).filter(Boolean);
+  if (palabras.length === 0) return faq;
+  return faq
+    .map((s) => ({
+      ...s,
+      items: s.items.filter((i) => {
+        const texto = plano([i.pregunta, ...i.respuesta, ...(i.lista ?? [])].join(" "));
+        return palabras.every((p) => texto.includes(p));
+      }),
+    }))
+    .filter((s) => s.items.length > 0);
+}
+
 /** La mesa de juego (GAME.md): solo con la mesa encendida. */
 const MESA: FaqSection = {
   titulo: "La mesa de juego",
