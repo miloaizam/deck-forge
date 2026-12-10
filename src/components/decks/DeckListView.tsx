@@ -116,7 +116,7 @@ function ListaDeBarajas({ deFormato, decks }: ListaProps) {
   const borrar = (deck: Deck) => {
     deleteDeck(deck.id);
     setPorBorrar(null);
-    toast(`Baraja "${deckTitle(deck)}" eliminada.`, "delete");
+    toast(`Baraja "${deckTitle(deck)}" borrada.`, "delete");
   };
 
   const duplicar = (deck: Deck) => {

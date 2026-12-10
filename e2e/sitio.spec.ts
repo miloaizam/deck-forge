@@ -94,7 +94,7 @@ async function verLista(page: Page, lista: "Tengo" | "Faltan" | "Agregar") {
   await page.getByRole("option", { name: new RegExp(`^${lista}`) }).click();
 }
 
-test("en «Me faltan» se anotan mas de tres copias", async ({ page }) => {
+test("en «Faltan» se anotan mas de tres copias", async ({ page }) => {
   await page.goto("/coleccion/?ver=agregar");
   const corazon = page.getByRole("button", { name: / me falta$/ }).first();
   const nombre = (await corazon.getAttribute("aria-label"))!.replace(/ me falta$/, "");
@@ -108,7 +108,7 @@ test("en «Me faltan» se anotan mas de tres copias", async ({ page }) => {
   await expect(sumar).toBeEnabled();
 });
 
-test("una carta puede estar en «Tengo» y en «Me faltan» a la vez", async ({ page }) => {
+test("una carta puede estar en «Tengo» y en «Faltan» a la vez", async ({ page }) => {
   await page.goto("/coleccion/?ver=agregar");
   // La primera fila del catalogo; los botones se buscan dentro de ella, porque
   // un nombre puede estar contenido en otro («Caín», «Marca de Caín»).

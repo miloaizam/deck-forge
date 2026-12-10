@@ -254,7 +254,7 @@ export const FAQ: FaqSection[] = [
         pregunta: "¿Cómo quito una carta?",
         respuesta: [
           "Con el botón **−** del pie de la carta en el catálogo del constructor, o con el **−** de su fila en el panel de la baraja. También desde el detalle de la carta, con **«Quitar una copia»**.",
-          "Para empezar de nuevo, **«Vaciar»** quita todas las cartas de una vez. Antes te pide confirmar, para que no la pierdas por un toque accidental.",
+          "Para empezar de nuevo, **«Vaciar la baraja»** quita todas las cartas de una vez. Antes te pide confirmar, para que no la pierdas por un toque accidental.",
         ],
       },
       {

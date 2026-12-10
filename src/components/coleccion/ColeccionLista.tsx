@@ -167,7 +167,7 @@ export function ColeccionLista({
 
 /**
  * Lo que la otra lista dice de la carta, para que se vea que esta en las dos:
- * en «Tengo», las que faltan; en «Me faltan», las que tiene.
+ * en «Tengo», las que faltan; en «Faltan», las que tiene.
  */
 function Cruce({
   card,
@@ -241,7 +241,7 @@ function Contador({
 /**
  * Lo que se puede hacer con una fila:
  * - en «Tengo», cambiar las copias (sumar descuenta de las que faltan);
- * - en «Me faltan», cambiar las copias que faltan o pasar una a «Tengo» con
+ * - en «Faltan», cambiar las copias que faltan o pasar una a «Tengo» con
  *   «Conseguí una»;
  * - en «Agregar cartas», «Tengo» (o el contador si ya se tiene) y el corazon
  *   de las que faltan, que vale tambien para una que ya se tiene.

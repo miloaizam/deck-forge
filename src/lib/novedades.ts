@@ -97,6 +97,15 @@ const MESA_PIEZAS: Novedad = {
 };
 
 export const NOVEDADES: Novedad[] = [
+  {
+    fecha: "2026-12-10",
+    version: "7.9.0",
+    tipo: "Mejora",
+    titulo: "Más fácil de usar en todo el sitio",
+    texto: [
+      "Cada acción se llama igual en el botón, en la confirmación y en el aviso: una baraja se borra y la colección se vacía. La lista de las cartas que te faltan se llama «Faltan» también en la imagen y en el texto que copias.",
+    ],
+  },
   ...(MESA_ACTIVA ? [MESA_USO] : []),
   {
     fecha: "2026-12-09",

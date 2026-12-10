@@ -474,7 +474,7 @@ function DeckDetail({ deFormato }: DeckDetailViewProps) {
           deleteDeck(deck.id);
           // El aviso vive en el layout y sobrevive al cambio de pagina: se lee
           // al llegar a Mis barajas.
-          toast(`Baraja "${deckTitle(deck)}" eliminada.`, "delete");
+          toast(`Baraja "${deckTitle(deck)}" borrada.`, "delete");
           router.push("/barajas");
         }}
         onCancel={() => setPorBorrar(false)}

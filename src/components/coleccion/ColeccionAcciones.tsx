@@ -147,9 +147,9 @@ export function ColeccionAcciones({
 
       <ConfirmDialog
         open={vaciar}
-        titulo="Vaciar la colección"
+        titulo="¿Vaciar la colección?"
         mensaje="Se quitan todas las cartas marcadas, las que tienes y las que te faltan. No se puede deshacer."
-        confirmar="Vaciar"
+        confirmar="Vaciar la colección"
         onCancel={() => setVaciar(false)}
         onConfirm={() => {
           setVaciar(false);
