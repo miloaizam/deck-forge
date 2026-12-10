@@ -104,7 +104,7 @@ export const NOVEDADES: Novedad[] = [
     titulo: "Más fácil de usar en todo el sitio",
     texto: [
       "Cada acción se llama igual en el botón, en la confirmación y en el aviso: una baraja se borra y la colección se vacía. La lista de las cartas que te faltan se llama «Faltan» también en la imagen y en el texto que copias.",
-      "En la paginación, la página en la que estás ya no se pulsa, y si escribes una página que no existe, un aviso te dice cuántas hay.",
+      "En la paginación, la página en la que estás ya no se pulsa, y si escribes una página que no existe, un aviso te dice cuántas hay. En la colección, el «+» de una carta con 99 copias, el tope, dice por qué ya no suma.",
     ],
   },
   ...(MESA_ACTIVA ? [MESA_USO] : []),

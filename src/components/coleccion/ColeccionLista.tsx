@@ -2,10 +2,12 @@ import { useState } from "react";
 import { Check, Heart, Minus, Plus } from "lucide-react";
 
 import { marcarCargada } from "../CardTile";
+import { toast } from "../toast";
 import { MAX_COPIAS_COLECCION, porTipo, type Coleccion } from "@/lib/coleccion";
 import { editionTitle, origenTitle } from "@/lib/editions";
 import type { Card } from "@/lib/types";
 import {
+  BLOQUEADO,
   BOTON_ICONO_LIBRE_COMPACTO,
   BOTON_SECUNDARIO,
   BOTON_SECUNDARIO_COMPACTO,
@@ -209,6 +211,7 @@ function Contador({
   que: string;
   onCambiar: (n: number) => void;
 }) {
+  const lleno = n >= max;
   return (
     <div className="flex shrink-0 items-center">
       <button
@@ -227,10 +230,17 @@ function Contador({
       </span>
       <button
         type="button"
-        onClick={() => onCambiar(n + 1)}
-        disabled={n >= max}
+        // aria-disabled y no disabled, como el «+» del constructor: al
+        // pulsarlo dice por que no suma.
+        onClick={() =>
+          lleno
+            ? toast(`Hasta ${max} copias de ${card.nombre}.`, "warning")
+            : onCambiar(n + 1)
+        }
+        aria-disabled={lleno || undefined}
+        title={lleno ? `Hasta ${max} copias` : undefined}
         aria-label={`Sumar una ${que} de ${card.nombre}`}
-        className={PASO}
+        className={cn(PASO, lleno && BLOQUEADO)}
       >
         <Plus size={14} aria-hidden="true" />
       </button>

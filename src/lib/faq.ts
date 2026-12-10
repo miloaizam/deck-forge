@@ -350,7 +350,7 @@ export const FAQ: FaqSection[] = [
         ],
         lista: [
           "**«Tengo»** la pasa a tus cartas. Ahí, el **+** y el **−** cambian las copias.",
-          "El **corazón** la anota en las que te faltan, aunque ya tengas alguna copia. En «Faltan», el **+** y el **−** dicen cuántas copias te faltan: las que quieras.",
+          "El **corazón** la anota en las que te faltan, aunque ya tengas alguna copia. En «Faltan», el **+** y el **−** dicen cuántas copias te faltan, hasta 99 por carta, como en «Tengo».",
         ],
       },
       {
