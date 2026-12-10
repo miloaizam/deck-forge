@@ -80,7 +80,7 @@ const MESA_USO: Novedad = {
   titulo: "La Mesa, más fácil de usar",
   texto: [
     "Al arrastrar una carta, la zona donde caería se marca. Un aviso dice lo que salió en la moneda y cuándo el rival te pasa el turno. Con el teclado, las flechas pasan de una carta a otra del tablero.",
-    "Los destinos de una carta van en su propio menú, «Mandar a…», las marcas dicen su nombre al apuntarlas y la nota se guarda al cerrar. «Pasar turno» es el botón principal, Mulligan y Barajar tienen iconos distintos y, al ordenar las cartas reveladas, los botones dicen antes y después.",
+    "Los destinos de una carta van en su propio menú, «Mandar a…», las marcas dicen su nombre al apuntarlas y la nota se guarda al cerrar. «Pasar turno» es el botón principal, Mulligan y Barajar tienen iconos distintos y, al ordenar las cartas reveladas, los botones dicen antes y después. El nombre de cada zona va centrado y las cartas tienen el mismo aire por los cuatro lados.",
   ],
 };
 

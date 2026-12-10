@@ -7,12 +7,19 @@
  * (`TableroSkeleton`) tome la misma proporcion sin arrastrar el tablero.
  */
 export const ANCHO = 1600;
-export const ALTO = 790;
+/**
+ * El alto de cada zona: 1 de borde, 8 de aire, 16 del rotulo, 8 de aire, la
+ * carta de 143, 8 de aire y 1 de borde. El mismo aire de 8 que a los lados.
+ */
+export const ALTO_ZONA = 185;
+/** Tres filas de zonas y la mano, con 10 entre ellas y 16 de margen. */
+export const ALTO = 16 + 4 * ALTO_ZONA + 3 * 10 + 16;
 /**
  * Con rival, su mitad va arriba: su mano en una franja de dorsos y sus tres
  * filas en espejo, con su Linea de Ataque frente a la propia (GAME.md §5).
+ * La franja lleva el rotulo y dorsos de 51 con el mismo aire.
  */
-export const MANO_RIVAL = 80;
-export const ALTO_RIVAL = 16 + MANO_RIVAL + 10 + 554;
+export const MANO_RIVAL = 1 + 8 + 16 + 8 + 51 + 8 + 1;
+export const ALTO_RIVAL = 16 + MANO_RIVAL + 10 + 3 * ALTO_ZONA + 2 * 10;
 export const SEPARACION = 6;
 export const ALTO_DUO = ALTO_RIVAL + SEPARACION + ALTO;

@@ -62,6 +62,7 @@ import {
   ALTO,
   ALTO_DUO,
   ALTO_RIVAL,
+  ALTO_ZONA,
   ANCHO,
   MANO_RIVAL,
   SEPARACION,
@@ -69,8 +70,14 @@ import {
 
 const CARTA_W = 100;
 const CARTA_H = 143;
-/** Alto del rotulo de cada zona, sobre las cartas. */
-const ALTO_ROTULO = 26;
+/** El aire entre el borde de una zona y lo que tiene adentro, por los cuatro lados. */
+const AIRE = 8;
+/** Donde empiezan las cartas, bajo el rotulo: aire, rotulo de 16 y aire. */
+const ALTO_ROTULO = AIRE + 16 + AIRE;
+/** El `top` de la fila `n` de zonas (la mano es la 3). */
+const fila = (n: number) => 16 + n * (ALTO_ZONA + 10);
+/** Donde terminan las tres filas, sobre la mano. */
+const FIN_FILAS = fila(3) - 10;
 
 interface Caja {
   x: number;
@@ -89,16 +96,16 @@ interface Caja {
  * de Ataque va arriba porque en el 1v1 queda frente a la del rival.
  */
 const CAJAS: Record<Zona, Caja> = {
-  soporte: { x: 16, y: 16, w: 230, h: 178, forma: "pila" },
-  cementerio: { x: 16, y: 204, w: 230, h: 178, forma: "pila" },
-  destierro: { x: 16, y: 392, w: 230, h: 178, forma: "pila" },
-  oroPagado: { x: 256, y: 16, w: 230, h: 178, forma: "fila" },
-  castillo: { x: 256, y: 204, w: 230, h: 178, forma: "pila" },
-  reserva: { x: 256, y: 392, w: 230, h: 178, forma: "fila" },
-  ataque: { x: 496, y: 16, w: 1088, h: 178, forma: "fila" },
-  defensa: { x: 496, y: 204, w: 1088, h: 178, forma: "fila" },
-  apoyo: { x: 496, y: 392, w: 1088, h: 178, forma: "fila" },
-  mano: { x: 16, y: 580, w: 1568, h: 194, forma: "fila" },
+  soporte: { x: 16, y: fila(0), w: 230, h: ALTO_ZONA, forma: "pila" },
+  cementerio: { x: 16, y: fila(1), w: 230, h: ALTO_ZONA, forma: "pila" },
+  destierro: { x: 16, y: fila(2), w: 230, h: ALTO_ZONA, forma: "pila" },
+  oroPagado: { x: 256, y: fila(0), w: 230, h: ALTO_ZONA, forma: "fila" },
+  castillo: { x: 256, y: fila(1), w: 230, h: ALTO_ZONA, forma: "pila" },
+  reserva: { x: 256, y: fila(2), w: 230, h: ALTO_ZONA, forma: "fila" },
+  ataque: { x: 496, y: fila(0), w: 1088, h: ALTO_ZONA, forma: "fila" },
+  defensa: { x: 496, y: fila(1), w: 1088, h: ALTO_ZONA, forma: "fila" },
+  apoyo: { x: 496, y: fila(2), w: 1088, h: ALTO_ZONA, forma: "fila" },
+  mano: { x: 16, y: fila(3), w: 1568, h: ALTO_ZONA, forma: "fila" },
 };
 
 /** Donde va una zona del rival: la propia en espejo, para que se miren. */
@@ -108,7 +115,7 @@ function cajaRival(zona: Zona): Caja {
   return {
     ...c,
     x: ANCHO - c.x - c.w,
-    y: 16 + MANO_RIVAL + 10 + (570 - c.y - c.h),
+    y: 16 + MANO_RIVAL + 10 + (FIN_FILAS - c.y - c.h),
   };
 }
 
@@ -134,11 +141,14 @@ interface Revisando {
   jugador: string;
 }
 
-/** Donde va la carta numero `i` de `n` en una fila de ancho `w`. */
+/**
+ * Donde va la carta numero `i` de `n` en una fila de ancho `w`. Se mide por
+ * dentro del borde de 1, como el `left` de lo que va adentro.
+ */
 function izquierdaEnFila(i: number, n: number, w: number): number {
-  const libre = w - 16 - CARTA_W;
+  const libre = w - 2 - 2 * AIRE - CARTA_W;
   const paso = n > 1 ? Math.min(CARTA_W + 8, libre / (n - 1)) : 0;
-  return 8 + i * paso;
+  return AIRE + i * paso;
 }
 
 interface MenuAbierto {
@@ -782,7 +792,7 @@ export function TableroMesa({
     const lista = j.zonas[zona];
     const propia = j.id === YO;
     const rotulo = propia ? NOMBRE_ZONA[zona] : `${NOMBRE_ZONA[zona]} de ${quien(j.id)}`;
-    const centro = (caja.w - CARTA_W) / 2;
+    const centro = (caja.w - 2 - CARTA_W) / 2;
     return (
       <section
         key={`${j.id}-${zona}`}
@@ -803,7 +813,7 @@ export function TableroMesa({
           // A 12 px y no a 11: la mesa se dibuja escalada, y a 11 no se lee.
           className={cn(
             ROTULO,
-            "bg-panel/90 pointer-events-none absolute top-1 left-1.5 z-10 rounded px-1 text-[12px] font-semibold",
+            "bg-panel/90 pointer-events-none absolute top-2 left-1/2 z-10 -translate-x-1/2 rounded px-1 text-[12px] leading-4 font-semibold whitespace-nowrap",
           )}
         >
           {rotulo}
@@ -819,7 +829,8 @@ export function TableroMesa({
                 className="border-line rounded-mini absolute overflow-hidden border"
                 style={{
                   left:
-                    8 + i * Math.min(40, (caja.w - 60) / Math.max(1, lista.length - 1)),
+                    AIRE +
+                    i * Math.min(40, (caja.w - 60) / Math.max(1, lista.length - 1)),
                   top: ALTO_ROTULO,
                   width: 36,
                   height: 51,
@@ -833,7 +844,7 @@ export function TableroMesa({
               fichaEnMesa(
                 uid,
                 izquierdaEnFila(i, lista.length, caja.w),
-                ALTO_ROTULO + (caja.h - ALTO_ROTULO - CARTA_H) / 2,
+                ALTO_ROTULO,
                 girada,
               ),
             )}
@@ -846,7 +857,7 @@ export function TableroMesa({
   function pila(zona: Zona, izquierda: number, j: Jugador, girada: boolean) {
     const lista = j.zonas[zona];
     const propia = j.id === YO;
-    const arriba = ALTO_ROTULO + (CAJAS[zona].h - ALTO_ROTULO - CARTA_H) / 2;
+    const arriba = ALTO_ROTULO;
     const hueco = { left: izquierda, top: arriba, width: CARTA_W, height: CARTA_H };
     if (lista.length === 0) {
       return (
