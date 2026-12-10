@@ -95,14 +95,6 @@ sesión iniciada, que el preview sin Supabase no muestra:
 - **Terminado cuando:** los cinco se ven bien en el sitio publicado, o con
   `pnpm run e2e:nube` y `e2e/sala.spec.ts`.
 
-### Sesión 7 · Uso de la mesa
-
-- **Por dónde empezar:** resaltar con el anillo de marca la zona bajo el
-  cursor al arrastrar (sin aviso al soltar fuera); `toast` con el resultado
-  de cada moneda y «Tu turno.» solo cuando el rival lo pasa; tabindex móvil
-  con flechas en el tablero.
-- **Terminado cuando:** con e2e de la mesa y prueba a mano con teclado.
-
 ### Sesión 8 · Uso en el resto
 
 - **Por dónde empezar:** un verbo por acción («Borrar»/«eliminada»,

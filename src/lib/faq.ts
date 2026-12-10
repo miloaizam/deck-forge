@@ -68,8 +68,8 @@ const MESA: FaqSection = {
     {
       pregunta: "¿Cómo muevo las cartas?",
       respuesta: [
-        "**Arrástralas** de una zona a otra, o toca una carta para abrir su **menú** (mandarla a otra zona, voltearla, ponerle contadores…). Cada zona tiene el suyo: el del **Castillo** roba, bota, mira, muestra, busca y baraja. Todo se puede hacer también con el **teclado**, desde los menús.",
-        "Arriba están el **turno**, **Pasar turno**, **Mulligan**, **Agrupar** y **Lanzar moneda**. Las fases no se marcan: se conversan entre los dos. A un costado va el **registro** con todo lo que pasó, cada jugador con su color: **amarillo** quien creó la sala y **celeste** quien entró.",
+        "**Arrástralas** de una zona a otra, o toca una carta para abrir su **menú** (mandarla a otra zona, voltearla, ponerle contadores…). Cada zona tiene el suyo: el del **Castillo** roba, bota, mira, muestra, busca y baraja. Al arrastrar, la zona donde caería la carta se marca. Todo se puede hacer también con el **teclado**: **Tab** entra al tablero, las **flechas** pasan de una carta a otra y **Enter** abre su menú.",
+        "Arriba están el **turno**, **Pasar turno**, **Mulligan**, **Agrupar** y **Lanzar moneda**, y un aviso dice lo que salió y cuándo el rival te pasa el turno. Las fases no se marcan: se conversan entre los dos. A un costado va el **registro** con todo lo que pasó, cada jugador con su color: **amarillo** quien creó la sala y **celeste** quien entró.",
       ],
     },
     {

@@ -72,6 +72,18 @@ const MESA_SALAS_VACIAS: Novedad = {
   ],
 };
 
+/** La mesa mas comoda de usar (sesion 7 de coherencia visual). */
+const MESA_USO: Novedad = {
+  fecha: "2026-12-10",
+  version: "7.8.0",
+  tipo: "Mejora",
+  titulo: "La Mesa, más fácil de usar",
+  texto: [
+    "Al arrastrar una carta, la zona donde caería se marca. Un aviso dice lo que salió en la moneda y cuándo el rival te pasa el turno. Con el teclado, las flechas pasan de una carta a otra del tablero.",
+    "Los destinos de una carta van en su propio menú, «Mandar a…», las marcas dicen su nombre al apuntarlas y la nota se guarda al cerrar. «Pasar turno» es el botón principal, Mulligan y Barajar tienen iconos distintos y, al ordenar las cartas reveladas, los botones dicen antes y después.",
+  ],
+};
+
 /** La mesa con las piezas del resto del sitio (sesion 4 de coherencia visual). */
 const MESA_PIEZAS: Novedad = {
   fecha: "2026-12-09",
@@ -85,6 +97,7 @@ const MESA_PIEZAS: Novedad = {
 };
 
 export const NOVEDADES: Novedad[] = [
+  ...(MESA_ACTIVA ? [MESA_USO] : []),
   {
     fecha: "2026-12-09",
     version: "7.7.0",

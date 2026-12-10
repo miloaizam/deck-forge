@@ -821,6 +821,24 @@ test("al recargar en medio de un juego, la mesa vuelve igual y se sigue jugando"
     "aria-label",
     "Línea de Defensa, 2 cartas",
   );
+
+  // La moneda se avisa a los dos, con quien comienza.
+  await a.getByRole("button", { name: "Lanzar moneda" }).click();
+  await expect(
+    b
+      .locator("body > [role=status]")
+      .getByText(/^Moneda: (cara|sello)\. Comienza(s tú| Anfitrión)\.$/),
+  ).toBeAttached();
+
+  // Pasando dos veces, B le deja el turno a A una de ellas: A recibe el
+  // aviso, y B, que lo paso, no.
+  const pasar = b
+    .getByRole("navigation", { name: "Turno" })
+    .getByRole("button", { name: "Pasar turno" });
+  await pasar.click();
+  await pasar.click();
+  await expect(a.locator("body > [role=status]").getByText("Tu turno.")).toBeAttached();
+  await expect(b.locator("body > [role=status]").getByText("Tu turno.")).toHaveCount(0);
 });
 
 test("si el rival no vuelve en dos minutos, la serie es de quien siguio conectado", async ({

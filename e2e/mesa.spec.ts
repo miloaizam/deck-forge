@@ -61,13 +61,24 @@ async function cuenta(page: Page, nombre: string): Promise<number> {
   return Number(etiqueta?.match(/, (\d+) carta/)?.[1]);
 }
 
-/** Arrastra con el raton, en pasos, como una persona. */
+/**
+ * Arrastra con el raton, en pasos, como una persona. Antes de soltar, la zona
+ * de destino lleva el anillo de la marca, y solo ella.
+ */
 async function arrastrar(page: Page, desde: Locator, hasta: Locator) {
   const a = (await desde.boundingBox())!;
   const b = (await hasta.boundingBox())!;
   await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
   await page.mouse.down();
   await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 12 });
+  const conAnillo = await page
+    .locator("section[data-zona]")
+    .evaluateAll((zonas) =>
+      zonas
+        .filter((z) => getComputedStyle(z).outlineStyle !== "none")
+        .map((z) => z.getAttribute("aria-label")),
+    );
+  expect(conAnillo).toEqual([await hasta.getAttribute("aria-label")]);
   await page.mouse.up();
 }
 
@@ -262,6 +273,10 @@ test("mirar, buscar, barajar desde el Cementerio, marcas, turno y registro", asy
   await expect(marcador.getByRole("button", { name: "Siguiente fase" })).toHaveCount(0);
   await marcador.getByRole("button", { name: "Pasar turno" }).click();
   await expect(marcador).toContainText("Turno 2");
+  // Solo, el turno no se avisa: «Tu turno.» es para cuando lo pasa el rival.
+  await expect(page.locator("body > [role=status]").getByText("Tu turno.")).toHaveCount(
+    0,
+  );
 
   // El registro tiene alto fijo: con mas lineas no crece, scrollea por dentro.
   const alto = (await registro.boundingBox())?.height ?? 0;
@@ -275,6 +290,13 @@ test("mirar, buscar, barajar desde el Cementerio, marcas, turno y registro", asy
   // La moneda, y una linea por accion, numeradas sin huecos.
   await page.getByRole("button", { name: "Lanzar moneda" }).click();
   await expect(lineas.first()).toContainText(/Moneda: (cara|sello)\./);
+  // Y un aviso dice lo que salio; solo, sin quien comienza.
+  await expect(
+    page
+      .locator("body > [role=status]")
+      .getByText(/^Moneda: (cara|sello)\.$/)
+      .first(),
+  ).toBeAttached();
   const numeros = (await lineas.allTextContents()).map((t) =>
     Number(t.match(/^(\d+)\./)?.[1]),
   );
@@ -300,6 +322,49 @@ async function tabHasta(page: Page, busca: RegExp, max = 400) {
   throw new Error(`con Tab no se llego a ${busca}`);
 }
 
+/**
+ * Lleva el foco por el tablero con las flechas hasta `objetivo`, eligiendo en
+ * cada paso la flecha que mas lo acerca, como haria quien mira la mesa.
+ */
+async function flechasHasta(page: Page, objetivo: Locator, max = 40) {
+  for (let i = 0; i < max; i++) {
+    if (await objetivo.evaluate((el) => el === document.activeElement)) return;
+    const b = (await objetivo.boundingBox())!;
+    const a = await page.evaluate(() => {
+      const r = document.activeElement!.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    });
+    const dx = b.x + b.width / 2 - a.x;
+    const dy = b.y + b.height / 2 - a.y;
+    await page.keyboard.press(
+      Math.abs(dx) > Math.abs(dy)
+        ? dx > 0
+          ? "ArrowRight"
+          : "ArrowLeft"
+        : dy > 0
+          ? "ArrowDown"
+          : "ArrowUp",
+    );
+  }
+  throw new Error("con las flechas no se llego a la carta");
+}
+
+/** Con Tab hasta la unica parada del tablero. */
+async function tabAlTablero(page: Page, max = 400) {
+  for (let i = 0; i < max; i++) {
+    await page.keyboard.press("Tab");
+    if (await enTablero(page)) return;
+  }
+  throw new Error("con Tab no se llego al tablero");
+}
+
+/** El elemento enfocado esta dentro del tablero. */
+function enTablero(page: Page): Promise<boolean> {
+  return page.evaluate(
+    () => !!document.activeElement?.closest('[role="group"][aria-label^="Mesa"]'),
+  );
+}
+
 /** Baja con la flecha por el menu abierto hasta la opcion `nombre`. */
 async function bajarHasta(page: Page, nombre: string) {
   for (let i = 0; i < 30; i++) {
@@ -320,10 +385,14 @@ test("la mesa de practica se juega con el teclado, sin arrastrar", async ({
   await page.getByRole("button", { name: /Para la mesa/ }).click();
   await expect(zona(page, "Mano")).toHaveAttribute("aria-label", "Mano, 8 cartas");
 
-  // Una carta de la mano, a la Linea de Defensa: Tab, Enter y flechas.
-  await tabHasta(page, /\| Mano, 8 cartas$/);
+  // Una carta de la mano, a la Linea de Defensa: Tab al tablero, flechas
+  // hasta la carta, Enter y flechas por el menu.
+  await tabAlTablero(page);
+  await flechasHasta(page, zona(page, "Mano").getByRole("button").first());
   await page.keyboard.press("Enter");
   await expect(page.getByRole("menu")).toBeVisible();
+  await bajarHasta(page, "Mandar a…");
+  await page.keyboard.press("Enter");
   await bajarHasta(page, "Línea de Defensa");
   await page.keyboard.press("Enter");
   await expect(zona(page, "Línea de Defensa")).toHaveAttribute(
@@ -332,23 +401,39 @@ test("la mesa de practica se juega con el teclado, sin arrastrar", async ({
   );
   await expect(page.getByRole("menu")).toBeHidden();
 
-  // Robar desde el menu del Castillo.
-  await tabHasta(page, /^Castillo, 41 cartas/);
+  // El tablero es una sola parada del Tab: el siguiente Tab sale de el.
+  await tabAlTablero(page);
+  await page.keyboard.press("Tab");
+  expect(await enTablero(page)).toBe(false);
+  await page.keyboard.press("Shift+Tab");
+  expect(await enTablero(page)).toBe(true);
+
+  // Robar desde el menu del Castillo, llegando con las flechas.
+  await flechasHasta(page, page.getByRole("button", { name: /^Castillo, 41 cartas/ }));
   await page.keyboard.press("Enter");
   await bajarHasta(page, "Robar una");
   await page.keyboard.press("Enter");
   await expect(zona(page, "Mano")).toHaveAttribute("aria-label", "Mano, 8 cartas");
 
   // La de la Linea de Defensa, al Cementerio; y el Cementerio se abre.
-  await tabHasta(page, /\| Línea de Defensa, 1 carta$/);
+  await flechasHasta(page, zona(page, "Línea de Defensa").getByRole("button"));
+  await page.keyboard.press("Enter");
+  await bajarHasta(page, "Mandar a…");
   await page.keyboard.press("Enter");
   await bajarHasta(page, "Cementerio");
   await page.keyboard.press("Enter");
-  await tabHasta(page, /^Ver Cementerio, 1 carta/);
+  await flechasHasta(
+    page,
+    page.getByRole("button", { name: /^Ver Cementerio, 1 carta/ }),
+  );
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: "Cementerio (1)" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("heading", { name: "Cementerio (1)" })).toBeHidden();
+  // Y el foco vuelve a quien abrio la ventana, no al principio de la pagina.
+  await expect(
+    page.getByRole("button", { name: /^Ver Cementerio, 1 carta/ }),
+  ).toBeFocused();
 
   // Y el turno pasa desde el marcador, con el teclado.
   const marcador = page.getByRole("navigation", { name: "Turno" });

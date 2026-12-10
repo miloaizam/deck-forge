@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 
 import { CardModal } from "../CardModal";
+import { toast } from "../toast";
 import { CaraOdorso } from "./CaraOdorso";
 import { DialogoMarcas } from "./DialogoMarcas";
 import { DialogoNumero } from "./DialogoNumero";
@@ -168,6 +169,26 @@ interface Arrastre {
   /** Donde va la carta fantasma, en coordenadas logicas. `null` hasta moverse. */
   x: number | null;
   y: number | null;
+  /** La zona bajo el cursor, `jugador:zona`, para resaltarla. */
+  sobre: string | null;
+}
+
+/** Hacia donde mueve el foco cada flecha en el tablero. */
+const FLECHAS: Record<string, { x: number; y: number }> = {
+  ArrowLeft: { x: -1, y: 0 },
+  ArrowRight: { x: 1, y: 0 },
+  ArrowUp: { x: 0, y: -1 },
+  ArrowDown: { x: 0, y: 1 },
+};
+
+/** Donde cae el puntero: la zona (con su jugador) de lo que hay debajo. */
+function zonaBajo(clientX: number, clientY: number) {
+  for (const el of document.elementsFromPoint(clientX, clientY)) {
+    if (el instanceof HTMLElement && el.dataset.zona && el.dataset.jugador) {
+      return { zona: el.dataset.zona, jugador: el.dataset.jugador };
+    }
+  }
+  return null;
 }
 
 interface TableroMesaProps {
@@ -219,6 +240,10 @@ export function TableroMesa({
   const lienzo = useRef<HTMLDivElement>(null);
   /** El click que sigue a soltar un arrastre no tiene que abrir el menu. */
   const recienSoltada = useRef(false);
+  /** La carta o pila del tablero que recibe el Tab; las demas, con flechas. */
+  const tabulable = useRef<HTMLElement | null>(null);
+  /** La ultima linea del registro ya avisada; `null` antes del primer render. */
+  const avisadaHasta = useRef<number | null>(null);
 
   const yo: Jugador = jugadorDe(mesa, YO) ?? mesa.jugadores[0];
   const rival: Jugador | null = mesa.jugadores.find((j) => j.id !== YO) ?? null;
@@ -241,6 +266,92 @@ export function TableroMesa({
       rival ? quien : undefined,
       YO,
     );
+
+  // La moneda y el turno que te pasa el rival se avisan: el registro, a un
+  // costado, no se ve si uno mira la mesa. Lo que ya estaba al entrar, no.
+  useEffect(() => {
+    const ultima = mesa.registro.at(-1)?.n ?? 0;
+    const desde = avisadaHasta.current;
+    avisadaHasta.current = ultima;
+    // Al empezar de nuevo, el registro vuelve a contar desde 1.
+    if (desde === null || ultima <= desde) return;
+    for (const e of mesa.registro) {
+      if (e.n <= desde) continue;
+      if (e.tipo === "sortear") {
+        const comienza =
+          !rival || !e.objetivo
+            ? ""
+            : e.objetivo === YO
+              ? " Comienzas tú."
+              : ` Comienza ${nombreJugador?.(e.objetivo) ?? "el rival"}.`;
+        toast(`Moneda: ${e.detalle}.${comienza}`, "info");
+      } else if (e.tipo === "pasarTurno" && e.objetivo === YO && e.por !== YO) {
+        toast("Tu turno.", "info");
+      }
+    }
+  }, [mesa.registro, YO, rival, nombreJugador]);
+
+  // Roving tabindex: el tablero es una sola parada del Tab, la ultima carta
+  // enfocada (o la primera); sin `tabIndex` en el JSX, React no lo pisa.
+  useEffect(() => {
+    const el = lienzo.current;
+    if (!el) return;
+    const botones = [...el.querySelectorAll<HTMLElement>("button")];
+    const antes = tabulable.current;
+    // Una carta que cambia de zona se vuelve a montar: el foco la sigue a su
+    // nuevo sitio, si se habia perdido y no hay un menu abierto.
+    const movida =
+      antes && !antes.isConnected && antes.dataset.uid
+        ? el.querySelector<HTMLElement>(
+            `button[data-uid="${CSS.escape(antes.dataset.uid)}"]`,
+          )
+        : null;
+    if (movida) {
+      tabulable.current = movida;
+      if (!menu && document.activeElement === document.body) {
+        movida.focus({ preventScroll: true });
+      }
+    }
+    const activo =
+      tabulable.current && el.contains(tabulable.current)
+        ? tabulable.current
+        : botones[0];
+    for (const b of botones) b.tabIndex = b === activo ? 0 : -1;
+  });
+
+  /** Las flechas llevan a la carta mas cercana en esa direccion, como se ve. */
+  function moverFoco(e: React.KeyboardEvent<HTMLDivElement>) {
+    const dir = FLECHAS[e.key];
+    const desde = e.target;
+    if (!dir || !(desde instanceof HTMLButtonElement) || !lienzo.current) return;
+    const a = desde.getBoundingClientRect();
+    let mejor: HTMLElement | null = null;
+    let menor = Infinity;
+    for (const b of lienzo.current.querySelectorAll<HTMLElement>("button")) {
+      const r = b.getBoundingClientRect();
+      const dx = r.left + r.width / 2 - (a.left + a.width / 2);
+      const dy = r.top + r.height / 2 - (a.top + a.height / 2);
+      const avance = dx * dir.x + dy * dir.y;
+      if (avance <= 1) continue;
+      // Lo desalineado pesa el doble: asi la flecha sigue la fila o la columna.
+      const distancia = avance + 2 * Math.abs(dir.x ? dy : dx);
+      if (distancia < menor) {
+        menor = distancia;
+        mejor = b;
+      }
+    }
+    if (!mejor) return;
+    e.preventDefault();
+    mejor.focus();
+  }
+
+  function alEnfocar(e: React.FocusEvent<HTMLDivElement>) {
+    if (!(e.target instanceof HTMLButtonElement)) return;
+    tabulable.current = e.target;
+    for (const b of e.currentTarget.querySelectorAll<HTMLElement>("button")) {
+      b.tabIndex = b === e.target ? 0 : -1;
+    }
+  }
 
   // La escala sale del ancho del marco y del alto que queda en la ventana.
   useEffect(() => {
@@ -460,6 +571,7 @@ export function TableroMesa({
       inicioY: e.clientY,
       x: null,
       y: null,
+      sobre: null,
     });
   }
 
@@ -470,7 +582,8 @@ export function TableroMesa({
       Math.hypot(e.clientX - arrastre.inicioX, e.clientY - arrastre.inicioY) > 5;
     if (!lejos) return;
     const { x, y } = aLogico(e.clientX, e.clientY);
-    setArrastre({ ...arrastre, x, y });
+    const bajo = zonaBajo(e.clientX, e.clientY);
+    setArrastre({ ...arrastre, x, y, sobre: bajo && `${bajo.jugador}:${bajo.zona}` });
   }
 
   function terminarArrastre(e: ReactPointerEvent<HTMLElement>) {
@@ -526,9 +639,9 @@ export function TableroMesa({
       }
     }
 
-    const dato = datos.find((d) => d.zona && d.jugador);
+    const dato = zonaBajo(clientX, clientY);
     const zona = ZONAS.find((z) => z === dato?.zona);
-    const j = dato?.jugador ? jugadorDe(mesa, dato.jugador) : undefined;
+    const j = dato ? jugadorDe(mesa, dato.jugador) : undefined;
     if (!zona || !j) return;
     hacer({
       tipo: "mover",
@@ -680,6 +793,9 @@ export function TableroMesa({
           "border-line rounded-card absolute border",
           enJuego(zona) ? "bg-panel/60" : "bg-surface/60",
           arrastre?.x != null && "border-dashed",
+          // Donde caeria la carta: el anillo de la marca, el mismo del foco.
+          arrastre?.sobre === `${j.id}:${zona}` &&
+            "outline-brand-500 outline-2 outline-offset-2",
         )}
         style={{ left: caja.x, top: caja.y, width: caja.w, height: caja.h }}
       >
@@ -950,6 +1066,10 @@ export function TableroMesa({
         <div ref={marco} className="min-w-0" style={{ height: altoTotal * escala }}>
           <div
             ref={lienzo}
+            role="group"
+            aria-label="Mesa: las flechas pasan de una carta a otra"
+            onKeyDown={moverFoco}
+            onFocus={alEnfocar}
             className="bg-surface border-line rounded-panel relative origin-top-left border"
             style={{ width: ANCHO, height: altoTotal, transform: `scale(${escala})` }}
           >
