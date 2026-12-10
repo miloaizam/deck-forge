@@ -729,6 +729,7 @@ test.describe("con la nube encendida", () => {
       ["/barajas/", "ver tus barajas"],
       ["/coleccion/", "llevar tu colección"],
       [`/baraja/?m=${deck.id}`, "ver tus barajas"],
+      ["/cuenta/", "guardar tus barajas en la nube"],
     ]) {
       await page.goto(ruta);
       await expect(

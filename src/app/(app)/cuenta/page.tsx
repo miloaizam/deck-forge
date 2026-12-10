@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-import { CuentaView } from "@/components/nube/CuentaView";
+import { CuentaEsqueleto, CuentaView } from "@/components/nube/CuentaView";
+import { RequiereCuenta } from "@/components/nube/RequiereCuenta";
 import { TITULO_PAGINA } from "@/lib/ui";
 
 export const metadata: Metadata = {
@@ -19,7 +20,14 @@ export default function CuentaPage() {
       <p className="text-muted mt-3 leading-relaxed">
         Tu alias, tu foto, y tus barajas y tu colección en cualquier dispositivo.
       </p>
-      <CuentaView />
+      <div className="mt-8">
+        <RequiereCuenta
+          para="guardar tus barajas en la nube"
+          esqueleto={<CuentaEsqueleto />}
+        >
+          <CuentaView />
+        </RequiereCuenta>
+      </div>
     </main>
   );
 }

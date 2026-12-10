@@ -97,10 +97,7 @@ sesión iniciada, que el preview sin Supabase no muestra:
 
 ### Sesión 8 · Uso en el resto
 
-- **Por dónde empezar:** un solo panel de «Iniciar sesión»; la flecha del
-  detalle de una baraja por «·».
-- **Decidido:** el panel de iniciar sesión es uno solo, `RequiereCuenta`, y
-  `/cuenta` lo usa con «Inicia sesión para guardar tus barajas en la nube».
+- **Por dónde empezar:** la flecha del detalle de una baraja por «·».
 - **Terminado cuando:** `faq.ts` y `novedades.ts` al día y e2e en verde.
 
 ## Técnico

@@ -115,6 +115,12 @@ function PideCuenta({ para, error }: { para: string; error: string | null }) {
         </Link>
         .
       </p>
+      <p className="text-muted text-[13px] leading-relaxed">
+        Tu correo solo sirve para identificarte y nunca se muestra.{" "}
+        <Link href="/privacidad" className={ENLACE}>
+          Ver políticas de privacidad
+        </Link>
+      </p>
     </section>
   );
 }

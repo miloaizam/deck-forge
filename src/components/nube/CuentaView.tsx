@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
-  CircleAlert,
   CloudAlert,
   CloudCheck,
   CloudSync,
@@ -19,18 +18,11 @@ import { toast } from "../toast";
 import { mensajeDeError } from "./api";
 import { AliasForm } from "./AliasForm";
 import { Avatar } from "./Avatar";
-import { BotonGoogle, CrearCuenta } from "./BotonGoogle";
+
 import { FotoControles } from "./FotoControles";
 import { borrarCuenta, salir, sincronizar, tomarVuelta, useNube } from "./nube";
 import { rutaAvatar } from "@/lib/avatar";
-import {
-  BOTON_SECUNDARIO,
-  ENLACE,
-  HOVER_PELIGRO,
-  TITULO_PANEL,
-  PANEL,
-  AVISO_ERROR,
-} from "@/lib/ui";
+import { BOTON_SECUNDARIO, ENLACE, HOVER_PELIGRO, TITULO_PANEL, PANEL } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 const CAJA = `${PANEL} flex flex-col gap-4`;
@@ -49,6 +41,18 @@ function cuandoSincronizo(fecha: number): string {
   const atras = dias(new Date()) - dias(new Date(fecha));
   const dia = atras === 0 ? "hoy" : atras === 1 ? "ayer" : `el ${DIA.format(fecha)}`;
   return `${dia} a las ${HORA.format(fecha)}`;
+}
+
+/** La silueta de la cuenta mientras se sabe si hay sesion. */
+export function CuentaEsqueleto() {
+  return (
+    <div aria-busy="true" className={cn(CAJA, "max-w-2xl")}>
+      <span className="sr-only">Cargando la cuenta…</span>
+      <Skeleton className="h-5 w-1/3" />
+      <Skeleton className="h-4 w-2/3" />
+      <Skeleton className="rounded-chip h-11 w-48" />
+    </div>
+  );
 }
 
 /**
@@ -72,53 +76,15 @@ export function CuentaView() {
 
   if (nube.fase === "apagada") {
     return (
-      <p className="text-muted mt-8 leading-relaxed">
+      <p className="text-muted leading-relaxed">
         Las cuentas todavía no están disponibles.
       </p>
     );
   }
 
-  if (nube.fase === "cargando") {
-    return (
-      <div aria-busy="true" className={cn(CAJA, "mt-8 max-w-2xl")}>
-        <span className="sr-only">Cargando la cuenta…</span>
-        <Skeleton className="h-5 w-1/3" />
-        <Skeleton className="h-4 w-2/3" />
-        <Skeleton className="rounded-chip h-11 w-48" />
-      </div>
-    );
-  }
-
-  if (nube.fase === "sin-sesion") {
-    return (
-      <section className={cn(CAJA, "mt-8 max-w-2xl")}>
-        <h2 className={TITULO_PANEL}>Inicia sesión</h2>
-        <p className="text-muted leading-relaxed">Con tu cuenta puedes:</p>
-        <ul className="text-muted -mt-2 list-disc space-y-1 pl-5 leading-relaxed">
-          <li>Armar y guardar barajas.</li>
-          <li>Llevar tu colección.</li>
-          <li>Ver todo desde cualquier equipo.</li>
-          <li>Publicar barajas en la Comunidad y dar like.</li>
-        </ul>
-        {nube.error && (
-          <p role="alert" className={AVISO_ERROR}>
-            <CircleAlert size={14} aria-hidden="true" className="mt-0.5 shrink-0" />
-            {nube.error}
-          </p>
-        )}
-        <div className="flex flex-col items-start gap-2">
-          <BotonGoogle />
-          <CrearCuenta />
-        </div>
-        <p className="text-muted text-[13px] leading-relaxed">
-          Tu correo solo sirve para identificarte y nunca se muestra.{" "}
-          <Link href="/privacidad" className={ENLACE}>
-            Ver políticas de privacidad
-          </Link>
-        </p>
-      </section>
-    );
-  }
+  if (nube.fase === "cargando") return <CuentaEsqueleto />;
+  // Sin sesion, RequiereCuenta ya muestra el panel de iniciar sesion.
+  if (nube.fase !== "con-sesion") return null;
 
   const { usuario, alias, avatar, sincronizando, ultima, error } = nube;
 
@@ -128,7 +94,7 @@ export function CuentaView() {
   // 40 % derecho. En la tableta, el perfil arriba a lo ancho y lo demas de a
   // dos; en el telefono, todo en una columna.
   return (
-    <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       <section aria-label="Tus datos" className={cn(CAJA, "md:col-span-2 lg:col-span-1")}>
         <div className="flex min-w-0 items-center gap-4">
           <Avatar ruta={rutaAvatar(usuario.id, avatar)} lado={56} />
