@@ -1,10 +1,10 @@
 import { Minus, Plus, Sparkles } from "lucide-react";
 
-import { CardMarks } from "./CardMarks";
+import { CardMarks, marcoDe } from "./CardMarks";
 import { estaBaneada } from "@/lib/erratas";
 import { claseDeOro, PASTILLA_ORO, subtituloDeCarta } from "@/lib/oros";
 import type { Card, Formato } from "@/lib/types";
-import { BLOQUEADO, CARD_RATIO, CONTORNO_CARTA } from "@/lib/ui";
+import { BLOQUEADO, CARD_RATIO, CONTORNO_CARTA, PASTILLA } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 /**
@@ -29,7 +29,7 @@ interface CardTileProps {
   addBlocked?: string;
   /** Explica el bloqueo al pulsar un boton bloqueado (un aviso, en el constructor). */
   onBlocked?: (mensaje: string) => void;
-  /** De que Banlist salen las etiquetas. */
+  /** De que Banlist salen el marco y sus palabras. */
   formato?: Formato;
 }
 
@@ -52,6 +52,7 @@ export function CardTile({
       className={cn(
         "group border-line bg-panel relative flex h-full flex-col overflow-hidden border",
         CONTORNO_CARTA,
+        marcoDe(card, formato),
       )}
     >
       <button
@@ -93,9 +94,14 @@ export function CardTile({
           {/* Los Oros iniciales de edicion y de raza se lucen: son la carta
               que se elige por gusto. La pastilla es adorno; el texto de abajo
               ya dice la clase para el lector de pantalla. */}
-          <CardMarks card={card} formato={formato} />
           {pastilla && (
-            <span aria-hidden="true" className="marca marca-oro absolute bottom-2 left-2">
+            <span
+              aria-hidden="true"
+              className={cn(
+                PASTILLA,
+                "bg-surface/85 text-accent absolute bottom-2 left-2 backdrop-blur",
+              )}
+            >
               <Sparkles size={12} />
               {pastilla}
             </span>
@@ -105,15 +111,16 @@ export function CardTile({
           <span className="text-ink group-hover:text-accent line-clamp-2 text-[13px] leading-tight font-medium transition-colors">
             {card.nombre}
           </span>
-          <span className="text-muted mt-0.5 block truncate text-[11px]">
-            {subtituloDeCarta(card)}
+          <span className="text-muted mt-0.5 flex text-[11px]">
+            <span className="truncate">{subtituloDeCarta(card)}</span>
+            <CardMarks card={card} formato={formato} />
           </span>
         </span>
       </button>
 
       {/* Los controles del constructor van al pie, bajo el nombre, y no
-          encima del arte: en las esquinas tapaban el coste, la Fuerza y el
-          etiqueta de errata, que es justo lo que se mira para elegir. */}
+          encima del arte: en las esquinas tapaban el coste y la
+          Fuerza, que es justo lo que se mira para elegir. */}
       {onAdd && (
         <div
           className={cn(

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Coins, Star } from "lucide-react";
 
-import { CardMarks } from "../CardMarks";
+import { marcasDe, marcoDe } from "../CardMarks";
 import { marcarCargada } from "../CardTile";
 import type { ResolvedDeck, ResolvedEntry } from "@/lib/deck-rules";
 import { SECCIONES_DE_LA_BARAJA, type Formato, type Tipo } from "@/lib/types";
@@ -169,14 +169,18 @@ function Pila({
 }) {
   const copias = fila.n === 1 ? "1 copia" : `${fila.n} copias`;
   const dibujadas = Math.min(fila.n, MAX_A_LA_VISTA);
+  // La pila no lleva pie: lo que dice el marco va en su nombre y al apuntarla.
+  const marcas = marcasDe(fila.card, formato)
+    .map((m) => ` · ${m}`)
+    .join("");
 
   return (
     <li className="aparece group relative">
       <button
         type="button"
         onClick={() => onVer(fila.card.id)}
-        aria-label={`Ver ${fila.card.nombre} · ${copias}${oroInicial ? " · oro inicial" : ""}`}
-        title={fila.card.nombre}
+        aria-label={`Ver ${fila.card.nombre} · ${copias}${oroInicial ? " · oro inicial" : ""}${marcas}`}
+        title={`${fila.card.nombre}${marcas}`}
         className="focus-visible:outline-brand-500 block w-full"
       >
         {/* El alto sale del ancho de la celda: la carta mide ALTO veces su ancho
@@ -191,23 +195,32 @@ function Pila({
             // La primera es la del fondo y la ultima la de adelante: el orden del
             // DOM ya las apila bien, sin z-index. Van con alt vacio a proposito,
             // que el nombre lo pone el boton una sola vez.
-            <Image
+            <span
               key={i}
-              src={fila.card.thumb}
-              alt=""
-              width={200}
-              height={286}
-              loading="lazy"
-              onLoad={marcarCargada}
+              // El marco va aqui y no en la imagen: el gris de una baneada
+              // tambien lo apagaria.
               className={cn(
-                "imagen-carga border-line rounded-card shadow-panel absolute inset-x-0 top-0 w-full border",
-                estaBaneada(fila.card, formato) && "carta-baneada",
+                "border-line rounded-card shadow-panel absolute inset-x-0 top-0 block overflow-hidden border",
+                marcoDe(fila.card, formato),
               )}
               style={{
                 aspectRatio: CARD_RATIO,
                 transform: `translateY(${i * ASOMO * 100}%)`,
               }}
-            />
+            >
+              <Image
+                src={fila.card.thumb}
+                alt=""
+                width={200}
+                height={286}
+                loading="lazy"
+                onLoad={marcarCargada}
+                className={cn(
+                  "imagen-carga size-full",
+                  estaBaneada(fila.card, formato) && "carta-baneada",
+                )}
+              />
+            </span>
           ))}
           {fila.n > dibujadas && (
             // Sobre la carta de adelante, abajo: arriba van el oro inicial y la
@@ -222,17 +235,6 @@ function Pila({
               ×{fila.n}
             </span>
           )}
-          {/* Una caja del porte de la copia de adelante, que es la que se ve
-              entera: las etiquetas van bajo su coste, como en la grilla. */}
-          <div
-            className="pointer-events-none absolute inset-x-0 top-0"
-            style={{
-              aspectRatio: CARD_RATIO,
-              transform: `translateY(${(dibujadas - 1) * ASOMO * 100}%)`,
-            }}
-          >
-            <CardMarks card={fila.card} formato={formato} chico />
-          </div>
         </div>
       </button>
 
@@ -240,7 +242,7 @@ function Pila({
         <span
           aria-hidden="true"
           title="Oro inicial"
-          className="marca marca-oro absolute top-1 right-1 size-7 justify-center p-0"
+          className="bg-surface/85 text-accent rounded-chip absolute top-1 right-1 flex size-7 items-center justify-center backdrop-blur"
         >
           <Coins size={14} />
         </span>
@@ -312,7 +314,7 @@ export function DeckSections({
   onVer,
 }: {
   res: ResolvedDeck;
-  /** El de la baraja: las etiquetas son las de su Banlist. */
+  /** El de la baraja: el marco sale de su Banlist. */
   formato: Formato;
   oroInicial: string | null;
   /** Que carta hace de portada en /barajas. */

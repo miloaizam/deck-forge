@@ -61,7 +61,7 @@ export function CatalogView({ inicial, total, facets, edicion }: CatalogViewProp
   const [selected, setSelected] = useState<Card | null>(null);
 
   // El formato elegido decide que cartas hay: las que entran en el, con su
-  // texto erratado y sus etiquetas. Estandar es el catalogo de siempre.
+  // texto erratado y sus marcos. Estandar es el catalogo de siempre.
   const formato: Formato = esFormato(filters.formato) ? filters.formato : "estandar";
   const catalogo = useCatalogo(formato);
   const cards = useMemo(() => {

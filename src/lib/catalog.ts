@@ -34,7 +34,7 @@ export interface CatalogFilters {
   /**
    * El formato con que se mira el catalogo: `""` es Estandar. No filtra en
    * `applyFilters`: decide que lista de cartas recibe la vista (las del
-   * formato, con sus erratas y sus etiquetas).
+   * formato, con sus erratas y sus marcos).
    */
   formato: string;
 }

@@ -53,6 +53,11 @@
   --color-errata: #fcd34d;
   --color-errata-soft: rgb(252 211 77 / 0.14);
 
+  /* El marco de una carta con errata o baneada (`CardMarks.tsx`). Iguales en
+     los dos temas: rodean el arte, que es el mismo. */
+  --color-marco-errata: #d9a520;
+  --color-marco-baneada: #dc2626;
+
   /* Quien hizo que en el registro de la mesa (27-11-2026): el jugador 1
      (quien creo la sala) en amarillo y el 2 en celeste. Solo filete, punto
      y numero: el texto de la linea sigue en `ink`. */
@@ -724,32 +729,7 @@ html[data-barajas="0"] .solo-con-barajas {
     }
   }
 
-  /* Lo que se escribe sobre el arte de una carta: "Errata", "Baneada"
-     (`CardMarks.tsx`) y el oro inicial. Los colores van fijos en los dos
-     temas, porque el arte es el mismo: letra clara sobre un fondo oscuro que
-     deja ver apenas lo de atras. */
-  .marca {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    padding: 1px 0.375rem;
-    border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
-    border-radius: 6px;
-    background: rgb(13 11 20 / 0.86);
-    font-size: 11px;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-  .marca-errata {
-    color: #fcd34d;
-  }
-  .marca-baneada {
-    color: #fca5a5;
-  }
-  .marca-oro {
-    color: #c4b5fd;
-  }
-  /* La carta baneada se apaga: se reconoce de lejos, sin leer la etiqueta. */
+  /* La carta baneada se apaga: se reconoce de lejos, sin leer nada. */
   .carta-baneada {
     filter: grayscale(1) brightness(0.72);
   }

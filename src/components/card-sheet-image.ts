@@ -50,8 +50,8 @@ const COLOR = {
   marca: "#7c3aed",
   /** El aviso de las baneadas, bajo el titulo. */
   baneada: "#b91c1c",
-  /** La etiqueta de una carta baneada: `.marca-baneada` de globals.css. */
-  marcaBaneada: "#fca5a5",
+  /** El marco de una carta baneada: `--color-marco-baneada` de globals.css. */
+  marcoBaneada: "#dc2626",
 } as const;
 
 export interface CartaEnPlancha {
@@ -60,7 +60,7 @@ export interface CartaEnPlancha {
   etiqueta: string;
   /** La pastilla en violeta en vez de oscura: el oro inicial. */
   destacada?: boolean;
-  /** En gris y con su etiqueta: la carta esta baneada. */
+  /** En gris y con marco rojo: la carta esta baneada. */
   baneada?: boolean;
   /**
    * Lineas bajo la carta: la primera en negrita (el nombre) y las demas en
@@ -372,26 +372,12 @@ async function dibujarPagina(
         ctx.fillRect(x, cy, CARTA_W, CARTA_H);
       }
       ctx.restore();
-      ctx.strokeStyle = COLOR.linea;
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = carta.baneada ? COLOR.marcoBaneada : COLOR.linea;
+      ctx.lineWidth = carta.baneada ? 4 : 1;
       ctx.beginPath();
       ctx.roundRect(x + 0.5, cy + 0.5, CARTA_W - 1, CARTA_H - 1, radio);
       ctx.stroke();
-      if (carta.baneada) {
-        // La misma etiqueta de la grilla (`CardMarks`), bajo el coste.
-        ctx.font = f(700, 14);
-        const ancho = ctx.measureText("Baneada").width + 16;
-        const ex = x + CARTA_W * 0.96 - ancho;
-        const ey = cy + CARTA_H * 0.19;
-        ctx.beginPath();
-        ctx.roundRect(ex, ey, ancho, 24, 6);
-        ctx.fillStyle = "rgba(13, 11, 20, 0.86)";
-        ctx.fill();
-        ctx.strokeStyle = "rgba(252, 165, 165, 0.45)";
-        ctx.stroke();
-        ctx.fillStyle = COLOR.marcaBaneada;
-        ctx.fillText("Baneada", ex + 8, ey + 5);
-      }
+      ctx.lineWidth = 1;
 
       // La pastilla abajo a la derecha: las copias.
       ctx.font = f(700, 16);

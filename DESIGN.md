@@ -81,11 +81,11 @@ algo destructivo. Siempre con su icono: el color no es el único indicador.
 | `jugador-2` / `-soft` | `#38BDF8` | `#0369A1` / `#E0F2FE` | la mesa, jugador 2: filetes, nombre y registro |
 
 El dorado de errata no reutiliza `warning`: son de la misma familia, pero
-`warning` significa «no se pudo». Lo que se escribe **sobre el arte** («Errata»,
-«Baneada», el oro inicial) es una `.marca`: fondo oscuro, borde fino y letra
-clara de su color, igual en los dos temas. Va bajo el coste y no tapa coste,
-Fuerza ni texto. La carta baneada va además en gris (`.carta-baneada`), salvo
-en su detalle.
+`warning` significa «no se pudo». **Sobre el arte no se escribe** ni «Errata» ni
+«Baneada»: la carta lleva un marco de 2 px (`marcoDe`), dorado `#D9A520` o rojo
+`#DC2626`, igual en los dos temas, y la palabra va en su pie o entre las
+pastillas del detalle (`CardMarks`). Con las dos cosas manda el rojo. La baneada
+va además en gris (`.carta-baneada`), salvo en su detalle.
 
 ### Forma
 - **Radios**: `rounded-mini` 6 · `chip` 11 · `card` 14 · `panel` 18 · `tile` 22 ·
@@ -284,14 +284,14 @@ mientras baja.
 
 | Vista | Tamaño | Al apuntar | Encima |
 |---|---|---|---|
-| Grilla (`CardTile`) | hasta 200 px | `CONTORNO_CARTA` | etiquetas, «Oro inicial», pie `− n +` en el constructor |
-| Mesa de `/baraja` | 10 por fila, copias apiladas | `CONTORNO_CARTA_GRUPO` (la pila entera) | etiquetas chicas en la copia de adelante, moneda, estrella de portada |
+| Grilla (`CardTile`) | hasta 200 px | `CONTORNO_CARTA` | marco, «Oro inicial», pie `− n +` en el constructor |
+| Mesa de `/baraja` | 10 por fila, copias apiladas | `CONTORNO_CARTA_GRUPO` (la pila entera) | marco, moneda, estrella de portada |
 | Mano de prueba | hasta 88 px | `CONTORNO_CARTA` | nada |
 | Mesa (`/mesa`) | 100 px lógicos, `rounded-mini` | `CONTORNO_CARTA` (cartas, montones y ventanas de mirar o buscar) | marcas y Fuerza |
-| Detalle (`CardModal`) | 420 px | — | etiquetas y selector de impresiones |
+| Detalle (`CardModal`) | 420 px | — | marco y selector de impresiones |
 | Filas (colección, panel) | 28–36 px, `rounded-mini` | la fila | — |
 
-Las etiquetas (`CardMarks`) van donde la carta se elige o se lee. En las filas, no: ahí el
+El marco (`marcoDe`) va donde la carta se elige o se lee. En las filas, no: ahí el
 estado de la baraja ya avisa.
 
 ---

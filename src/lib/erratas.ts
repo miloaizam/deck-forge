@@ -30,7 +30,7 @@ import { wordDiff } from "./word-diff";
  * `cards.json` guarda el texto IMPRESO de cada carta (el que se verifico
  * contra el arte); `getCards()` y `useCatalogo()` le aplican las erratas con
  * `conErratas()`, asi que el catalogo, el buscador y las reglas ven el texto
- * vigente. La grilla y el modal ponen una etiqueta en la imagen de la carta
+ * vigente. La grilla y el modal ponen un marco a la carta
  * erratada o baneada. Una carta que la Banlist declara Unica topa en una
  * copia, y una baneada deja la baraja fuera del formato.
  *
@@ -453,8 +453,8 @@ function resaltar(
 
 /**
  * La carta con la Fe de Erratas y la Banlist del formato aplicadas: el texto
- * vigente, que es el que muestra el catalogo y el que se juega. La etiqueta de la
- * imagen (`CardMarks`) avisa que el texto no es el impreso, y `resaltes`
+ * vigente, que es el que muestra el catalogo y el que se juega. El marco de
+ * la carta (`CardMarks`) avisa que el texto no es el impreso, y `resaltes`
  * dice que trozos cambio (`AbilityText` los pinta en dorado).
  *
  * Cambia la habilidad (con `TEXTOS_ERRATADOS` y las Unicas y Errantes de los

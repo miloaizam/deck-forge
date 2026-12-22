@@ -172,9 +172,9 @@ export const NOVEDADES: Novedad[] = [
     fecha: "2026-12-22",
     version: "7.16.0",
     tipo: "Mejora",
-    titulo: "«Errata» y «Baneada» ya no tapan el coste",
+    titulo: "«Errata» y «Baneada» ya no tapan la carta",
     texto: [
-      "Los lazos amarillo y rojo de la esquina pasan a ser una etiqueta pequeña bajo el coste. Las cartas baneadas se ven además en gris, para reconocerlas de lejos; en su detalle conservan el color.",
+      "Los lazos de la esquina se van y el arte queda libre: la carta con errata lleva un marco dorado y la baneada uno rojo, y lo dice su pie. Las baneadas se ven además en gris; en su detalle conservan el color.",
       "La imagen de una baraja que se descarga las marca igual.",
     ],
   },

@@ -458,24 +458,22 @@ test.describe("formatos", () => {
     ).toHaveCount(0);
   });
 
-  test("las etiquetas de la grilla son las de la Banlist del formato", async ({
-    page,
-  }) => {
-    // Scarbo: Unica en Estandar (etiqueta Errata), baneada en VCR.
+  test("las marcas de la grilla son las de la Banlist del formato", async ({ page }) => {
+    // Scarbo: Unica en Estandar (marca Errata), baneada en VCR.
     const scarbo = page
       .getByRole("listitem")
       .filter({ has: page.getByRole("button", { name: /^Ver detalle de Scarbo/ }) })
       .first();
     await page.goto("/catalogo/?q=Scarbo");
-    await expect(scarbo.locator(".marca-errata")).toBeVisible();
-    await expect(scarbo.locator(".marca-baneada")).toHaveCount(0);
+    await expect(scarbo.getByText("Errata", { exact: true })).toBeVisible();
+    await expect(scarbo.getByText("Baneada", { exact: true })).toHaveCount(0);
     await page.goto("/catalogo/?q=Scarbo&formato=vcr");
-    await expect(scarbo.locator(".marca-baneada")).toBeVisible();
+    await expect(scarbo.getByText("Baneada", { exact: true })).toBeVisible();
     // Y la carta se apaga a gris; en su detalle, no.
     await expect(scarbo.locator("img.carta-baneada")).toBeVisible();
     await scarbo.getByRole("button", { name: /^Ver detalle/ }).click();
     const detalle = page.getByRole("dialog");
-    await expect(detalle.locator(".marca-baneada")).toBeVisible();
+    await expect(detalle.getByText("Baneada", { exact: true })).toBeVisible();
     await expect(detalle.locator(".carta-baneada")).toHaveCount(0);
   });
 
@@ -493,7 +491,7 @@ test.describe("formatos", () => {
     }
   });
 
-  test("la mesa del detalle lleva las etiquetas de errata y baneada", async ({
+  test("la mesa del detalle marca las cartas con errata y las baneadas", async ({
     page,
   }) => {
     // Shingas tiene errata y Traer el Horror esta baneada en Estandar.
@@ -502,11 +500,12 @@ test.describe("formatos", () => {
       page
         .getByRole("listitem")
         .filter({ has: page.getByRole("button", { name: nombre }) });
-    await expect(pila("Ver Shingas · 2 copias").getByText("Errata")).toBeVisible();
+    // Sin pie, la pila lo dice en su nombre; el marco es solo color.
+    await expect(pila("Ver Shingas · 2 copias · Errata")).toBeVisible();
+    await expect(pila("Ver Traer el Horror · 2 copias · Baneada")).toBeVisible();
     await expect(
-      pila("Ver Traer el Horror · 2 copias").getByText("Baneada"),
+      page.getByRole("button", { name: "Ver Lararium · 3 copias", exact: true }),
     ).toBeVisible();
-    await expect(pila("Ver Lararium · 3 copias").locator(".marca")).toHaveCount(0);
     // Los avisos iguales van en una sola linea que nombra las cartas.
     await expect(
       page.getByText(/^Únicas con más de 1 copia: Shingas \(3\), /),

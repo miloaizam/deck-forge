@@ -6,7 +6,7 @@ import { Minus, Plus, Replace, X } from "lucide-react";
 
 import { AbilityText } from "./AbilityText";
 import { CartaInclinable } from "./CartaInclinable";
-import { CardMarks } from "./CardMarks";
+import { CardMarks, marcoDe } from "./CardMarks";
 import { marcarCargada } from "./CardTile";
 import { editionTitle, origenTitle } from "@/lib/editions";
 import {
@@ -61,7 +61,7 @@ interface CardModalProps {
    * cambia como se nombra en los textos.
    */
   destino?: "baraja" | "coleccion";
-  /** De que Banlist salen las etiquetas. */
+  /** De que Banlist salen el marco y sus palabras. */
   formato?: Formato;
 }
 
@@ -190,11 +190,8 @@ export function CardModal({
               scroll no se encadene a la pagina de atras. */}
           <div className="scrollbar-slim max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain">
             <div className="grid gap-6 p-5 sm:grid-cols-[minmax(0,17rem)_1fr] sm:gap-8 sm:p-8">
-              {/* Contenedor del ancho de la imagen: las etiquetas (`CardMarks`)
-                  se apoyan en su esquina. */}
               <div className="mx-auto w-full max-w-[13rem] self-start sm:max-w-none">
-                {/* Se inclina con el cursor o el dedo; las etiquetas van adentro
-                    para inclinarse con ella. */}
+                {/* Se inclina con el cursor o el dedo. */}
                 <CartaInclinable reinicio={mostrada.id}>
                   <div className="rounded-card relative w-full overflow-hidden">
                     <Image
@@ -204,10 +201,12 @@ export function CardModal({
                       height={600}
                       priority
                       onLoad={marcarCargada}
-                      className="imagen-carga border-line rounded-card w-full border"
+                      className={cn(
+                        "imagen-carga border-line rounded-card w-full border",
+                        marcoDe(mostrada, formato),
+                      )}
                       style={{ aspectRatio: CARD_RATIO }}
                     />
-                    <CardMarks card={mostrada} formato={formato} grande />
                   </div>
                 </CartaInclinable>
                 {onChangeCard && impresiones && impresiones.length > 1 && (
@@ -274,6 +273,7 @@ export function CardModal({
                       {mostrada.escuela}
                     </span>
                   )}
+                  <CardMarks card={mostrada} formato={formato} pastilla />
                 </div>
 
                 <dl className="border-line mt-6 grid grid-cols-3 gap-4 border-t pt-5">
