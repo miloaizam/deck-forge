@@ -4,8 +4,10 @@ import { createDeck, setQuantity } from "../src/lib/deck";
 import type { Deck } from "../src/lib/types";
 import {
   barajaLegal,
+  baseNueva,
   empezarPartida,
   enPartida,
+  jugador,
   jugarADefensa,
   terminarJuego,
   zona,
@@ -14,6 +16,7 @@ import {
   entrarSimulado,
   publicarDe,
   simularSupabase,
+  USUARIO_A,
   USUARIO_B,
 } from "../e2e/supabase-simulado";
 import { foto } from "./medir";
@@ -193,6 +196,85 @@ for (const tema of TEMAS)
     });
   }
 
+/** Lo que salta o interrumpe: avisos de cada tono, confirmaciones y mensajes en linea. */
+for (const tema of TEMAS)
+  for (const ancho of Object.keys(ANCHOS) as Ancho[])
+    test(`mensajes ${tema} ${ancho}`, async ({ browser }) => {
+      const { page, ir, tomar } = await abrir(browser, tema, ancho, {
+        barajas: [LEGAL, CON_AVISOS],
+        coleccion: COLECCION,
+      });
+      await page.goto("/barajas/");
+      await boton(page, /^Duplicar /).click();
+      await boton(page, /^Copiar enlace de /).click();
+      await boton(page, "Borrar Baraja a medio armar").click();
+      await page
+        .getByRole("dialog")
+        .getByRole("button", { name: /^Borrar/ })
+        .click();
+      await page.waitForTimeout(400);
+      await tomar("avisos-verde-violeta-rojo", true);
+
+      await page.goto(`/constructor/?m=${LEGAL.id}`);
+      await page.waitForLoadState("networkidle");
+      if (ancho === "telefono") await boton(page, /Abrir el panel de la baraja/).click();
+      // Bloqueado con aria-disabled: responde igual, pero `click` lo esperaria.
+      await boton(page, /^La baraja ya lleva 3 copias/).dispatchEvent("click");
+      await page.waitForTimeout(300);
+      await tomar("aviso-ambar", true);
+      await boton(page, "Vaciar la baraja").click();
+      await tomar("confirmar-vaciar");
+      await page
+        .getByRole("dialog", { name: "¿Vaciar la baraja?" })
+        .getByRole("button", { name: "Cancelar" })
+        .click();
+
+      // Una copia menos: la baraja queda incompleta y hay algo que guardar.
+      await page
+        .getByRole("button", { name: /^Quitar una copia de / })
+        .and(page.locator(":enabled"))
+        .filter({ visible: true })
+        .last()
+        .click();
+      await boton(page, "Guardar baraja").click();
+      await tomar("confirmar-guardar");
+      await page.getByRole("button", { name: "Seguir editando" }).click();
+      await page.goto("/constructor/");
+      await page.waitForLoadState("networkidle");
+      await tomar("mensaje-borrador");
+
+      await page.goto("/coleccion/");
+      await boton(page, "Vaciar la colección").click();
+      await tomar("confirmar-vaciar-coleccion");
+      await page.getByRole("dialog").getByRole("button", { name: "Cancelar" }).click();
+      await boton(page, "Copiar enlace de la colección").click();
+      const enlace = await page.evaluate(() => navigator.clipboard.readText());
+      await page.goto("about:blank");
+      await ir(enlace.replace(/^https?:\/\/[^/]+/, ""), "mensaje-coleccion-compartida");
+
+      await page.goto("/cuenta/");
+      await page.getByRole("textbox").first().fill("a!");
+      await boton(page, "Guardar").click();
+      await tomar("mensaje-error-alias");
+      await boton(page, "Borrar mi cuenta").click();
+      await tomar("confirmar-borrar-cuenta");
+    });
+
+for (const tema of TEMAS)
+  test(`mensajes de la mesa ${tema}`, async ({ browser }) => {
+    const a = await jugador(browser, USUARIO_A, baseNueva(), undefined, tema);
+    const en = (vista: string) => ({ vista, tema, ancho: "escritorio" });
+    await a.goto("/mesa/");
+    await a.getByRole("textbox", { name: "Código de la sala" }).fill("ZZZZZZ");
+    await a.getByRole("button", { name: "Unirse" }).click();
+    await expect(a.getByRole("alert").first()).toBeVisible();
+    await foto(a, en("mensaje-error-sala"));
+    await a.getByRole("button", { name: "Crear sala" }).click();
+    await a.waitForURL(/\/mesa\/\?s=/);
+    await a.getByRole("button", { name: "Cerrar la sala" }).click();
+    await foto(a, en("confirmar-cerrar-sala"));
+  });
+
 for (const tema of TEMAS) {
   test(`mesa en practica ${tema}`, async ({ browser }) => {
     const { page, tomar } = await abrir(browser, tema, "escritorio", {
@@ -202,6 +284,11 @@ for (const tema of TEMAS) {
     await boton(page, new RegExp(LEGAL.nombre)).click();
     await expect(zona(page, "Mano")).toBeVisible();
     await tomar("mesa-solitario", true);
+    // Con nueve cartas en la mano sale la alerta del maximo.
+    await page.getByRole("button", { name: "Robar una" }).click();
+    await page.getByRole("button", { name: "Lanzar moneda" }).click();
+    await page.waitForTimeout(900);
+    await tomar("mensaje-alerta-mano", true);
     const carta = zona(page, "Mano").getByRole("button").first();
     await carta.hover();
     await page.waitForTimeout(900);
@@ -228,6 +315,10 @@ for (const tema of TEMAS) {
     await foto(a, en("mesa-partida"));
     await a.getByRole("button", { name: "Partida" }).click();
     await foto(a, en("mesa-menu-partida"));
+    await a.getByRole("menuitem", { name: "Abandonar la serie" }).click();
+    await foto(a, en("confirmar-abandonar"));
+    await a.getByRole("dialog").getByRole("button", { name: "Cancelar" }).click();
+    await a.getByRole("button", { name: "Partida" }).click();
     await a.getByRole("button", { name: "Partida" }).click();
     await enPartida(a, "Terminar juego");
     await foto(a, en("mesa-terminar"));
@@ -235,6 +326,9 @@ for (const tema of TEMAS) {
     const pregunta = b.getByRole("alert").filter({ hasText: "¿Estás de acuerdo?" });
     await expect(pregunta).toBeVisible({ timeout: 10_000 });
     await foto(b, en("mesa-resultado"));
+    await pregunta.getByRole("button", { name: "No estoy de acuerdo" }).click();
+    await foto(b, en("confirmar-anular"));
+    await b.getByRole("dialog").getByRole("button", { name: "Cancelar" }).click();
     await pregunta.getByRole("button", { name: "Sí, de acuerdo" }).click();
     await expect(b.getByRole("button", { name: "Listo para el juego 2" })).toBeVisible();
     await foto(b, en("entre-juegos"));

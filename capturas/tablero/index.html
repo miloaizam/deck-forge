@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Auditoría visual DeckForge</title>
+    <meta
+      name="claude:search"
+      content="Tablero de coherencia visual de DeckForge: diferencias entre vistas con recortes lado a lado, cada variante de botones, campos, títulos y tarjetas, capturas de todas las vistas en dos temas y dos tamaños, y dónde se usa cada componente."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#f5f3fb, #0d0b14);
+        --panel: light-dark(#ffffff, #1b1730);
+        --line: light-dark(#d9d2ec, #362c55);
+        --ink: light-dark(#1b1730, #ede9f7);
+        --muted: light-dark(#5f5880, #a49dbe);
+        --accent: light-dark(#6d28d9, #a78bfa);
+        --accent-soft: light-dark(#ede9fe, #241b45);
+        --danger: light-dark(#b91c1c, #f87171);
+        --warn: light-dark(#8a5300, #fcd34d);
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.55 "Space Grotesk",
+          system-ui,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
+      }
+      main,
+      .top > div {
+        max-width: 1500px;
+        margin: 0 auto;
+        padding-inline: 20px;
+      }
+      main {
+        padding-block: 32px 72px;
+      }
+      h1 {
+        font-size: clamp(28px, 4vw, 40px);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: 26px;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+        margin: 0 0 6px;
+      }
+      h3 {
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.35;
+        margin: 0;
+      }
+      p {
+        margin: 0;
+        max-width: 72ch;
+      }
+      .mut {
+        color: var(--muted);
+      }
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      .top > div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        align-items: center;
+        padding-block: 8px;
+      }
+      nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 2px;
+        margin-right: auto;
+        max-width: 100%;
+      }
+      nav a {
+        flex: none;
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 12px;
+        color: var(--muted);
+        text-decoration: none;
+        border-radius: 10px;
+      }
+      nav a[aria-current] {
+        color: var(--ink);
+        background: var(--accent-soft);
+        font-weight: 600;
+      }
+      .sw {
+        display: flex;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        overflow: hidden;
+      }
+      .sw button {
+        font: inherit;
+        font-size: 14px;
+        min-height: 44px;
+        padding: 0 14px;
+        border: 0;
+        background: none;
+        color: var(--muted);
+        cursor: pointer;
+      }
+      .sw button[aria-pressed="true"] {
+        background: var(--accent);
+        color: var(--bg);
+        font-weight: 600;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .dif {
+        padding-block: 30px;
+        border-top: 1px solid var(--line);
+      }
+      .dif:first-of-type {
+        border-top: 0;
+      }
+      .dif header {
+        display: grid;
+        gap: 4px;
+        margin-bottom: 16px;
+      }
+      .tag {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--accent);
+      }
+      .tag.falla {
+        color: var(--danger);
+      }
+      .tag.duda {
+        color: var(--warn);
+      }
+      #grupos {
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 18px;
+      }
+      #grupos button {
+        font: inherit;
+        min-height: 44px;
+        padding: 0 14px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: var(--panel);
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .grupo {
+        margin-top: 52px;
+        scroll-margin-top: 76px;
+      }
+      .grupo + .dif {
+        border-top: 0;
+        padding-top: 14px;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+        gap: 0 24px;
+        margin: 0;
+        max-width: 900px;
+      }
+      dt,
+      dd {
+        margin: 0;
+        padding: 8px 0;
+        border-top: 1px solid var(--line);
+      }
+      dt {
+        color: var(--muted);
+      }
+      .fila {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px 20px;
+        align-items: flex-start;
+      }
+      figure {
+        margin: 0;
+        max-width: 100%;
+      }
+      figcaption {
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .pz {
+        max-width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background-repeat: no-repeat;
+      }
+      .fam {
+        margin-top: 44px;
+      }
+      .var {
+        display: grid;
+        grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+        gap: 12px 28px;
+        padding-block: 18px;
+        border-top: 1px solid var(--line);
+        align-items: start;
+      }
+      .var p {
+        font-size: 15px;
+      }
+      .var .n {
+        font-weight: 600;
+      }
+      .chip {
+        display: inline-block;
+        font-size: 13px;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        margin: 4px 4px 0 0;
+        overflow-wrap: anywhere;
+      }
+      .chip.m {
+        background: none;
+        box-shadow: inset 0 0 0 1px var(--warn);
+        color: var(--warn);
+      }
+      .gal {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+        gap: 22px 18px;
+        margin: 14px 0 40px;
+      }
+      .gal.tel {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      }
+      .gal button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: zoom-in;
+      }
+      .gal span {
+        display: block;
+        font-size: 15px;
+        margin-bottom: 6px;
+      }
+      .gal i {
+        display: block;
+        height: 230px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+      }
+      .gal.tel i {
+        height: 300px;
+      }
+      .gal img,
+      .dos img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .dos {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin: 16px 0 48px;
+      }
+      select,
+      input {
+        font: inherit;
+        width: 100%;
+        min-height: 44px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: var(--panel);
+        color: var(--ink);
+        margin-bottom: 10px;
+      }
+      .dos div {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: auto;
+        max-height: 78vh;
+      }
+      dialog {
+        width: min(1480px, 96vw);
+        max-height: 94vh;
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      dialog::backdrop {
+        background: rgb(0 0 0/0.75);
+      }
+      dialog header {
+        position: sticky;
+        top: 0;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 8px 8px 18px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      dialog button {
+        font: inherit;
+        min-height: 44px;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: var(--panel);
+        color: var(--ink);
+        cursor: pointer;
+      }
+      dialog img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+      }
+      th {
+        text-align: left;
+        font-weight: 600;
+        padding: 8px 12px 8px 0;
+      }
+      td {
+        padding: 10px 12px 10px 0;
+        border-top: 1px solid var(--line);
+        vertical-align: top;
+        overflow-wrap: anywhere;
+      }
+      td small {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      ul {
+        margin: 10px 0 0;
+        padding-left: 22px;
+      }
+      li {
+        padding: 5px 0;
+        max-width: 78ch;
+      }
+      code {
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.88em;
+        background: var(--accent-soft);
+        padding: 1px 5px;
+        border-radius: 5px;
+        overflow-wrap: anywhere;
+      }
+      section > h2 + p {
+        margin-bottom: 14px;
+      }
+      .sep {
+        margin-top: 44px;
+      }
+      @media (max-width: 700px) {
+        dl {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        dt {
+          padding-bottom: 0;
+        }
+        dd {
+          border-top: 0;
+          padding-top: 0;
+        }
+        .var {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .dos {
+          gap: 8px;
+        }
+        .top {
+          position: static;
+        }
+        th:nth-child(3),
+        td:nth-child(3) {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <div>
+        <nav aria-label="Secciones">
+          <a href="#diferencias">Diferencias</a><a href="#piezas">Por componente</a
+          ><a href="#vistas">Por vista</a><a href="#uso">Dónde se usa</a
+          ><a href="#pendiente">Pendiente</a>
+        </nav>
+        <div class="sw" role="group" aria-label="Tema de las capturas">
+          <button data-k="tema" data-v="dark">Oscuro</button
+          ><button data-k="tema" data-v="light">Claro</button>
+        </div>
+        <div class="sw" role="group" aria-label="Tamaño de las capturas">
+          <button data-k="ancho" data-v="escritorio">Escritorio</button
+          ><button data-k="ancho" data-v="telefono">Teléfono</button>
+        </div>
+      </div>
+    </div>
+    <main>
+      <section id="s-diferencias">
+        <h1 id="cuantas">Diferencias por resolver</h1>
+        <p class="mut" style="margin-top: 12px">
+          Capturas del 22 de diciembre de 2026, con barajas y personas inventadas. Cada
+          recorte se ve en el tema que elijas arriba. Nada de esto está corregido todavía:
+          quedó repartido en cinco sesiones.
+        </p>
+        <nav id="grupos" aria-label="Grupos de diferencias"></nav>
+        <div id="difs"></div>
+        <div class="dif">
+          <header>
+            <h3>Distinto a propósito</h3>
+            <p class="mut">No lo cambiaría. Si algo no te convence, dímelo.</p>
+          </header>
+          <ul>
+            <li>
+              <b>Portada y página no encontrada:</b> títulos más grandes y botones altos,
+              porque son una entrada y no una página de trabajo.
+            </li>
+            <li>
+              <b>Mesa en partida:</b> cabecera baja y botones de 36 px, para dejarle el
+              espacio al tablero.
+            </li>
+            <li>
+              <b>Tarjetas de lista y paneles:</b> 14 y 18 px de redondeo. La superficie
+              más grande lleva más.
+            </li>
+            <li>
+              <b>Documentos:</b> las dos tarjetas de abajo son más anchas, porque son
+              cinco y quedaba un hueco.
+            </li>
+            <li>
+              <b>Descargar un PDF:</b> es el botón principal dentro del documento y
+              secundario en el índice, donde lo principal es abrirlo.
+            </li>
+            <li>
+              <b>Código de la sala:</b> letra más grande y espaciada, para dictarlo.
+            </li>
+            <li>
+              <b>Marco dorado o rojo:</b> no va en las filas chicas ni en el tablero de la
+              mesa.
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section id="s-piezas" hidden>
+        <h2>Cada variante que existe hoy</h2>
+        <p class="mut">
+          Medido en todas las vistas de escritorio. Si dos variantes parecen la misma
+          pieza y miden distinto, es una diferencia. «A mano» significa que en algún lugar
+          no usa el estilo compartido.
+        </p>
+        <div id="vars"></div>
+      </section>
+      <section id="s-vistas" hidden>
+        <h2>Compara dos vistas</h2>
+        <p class="mut">Usa los botones de arriba para cambiar el tema y el tamaño.</p>
+        <div class="dos">
+          <label
+            >Izquierda<select id="izq"></select>
+            <div id="i-izq"></div></label
+          ><label
+            >Derecha<select id="der"></select>
+            <div id="i-der"></div
+          ></label>
+        </div>
+        <h2>Todas las vistas</h2>
+        <p class="mut">
+          Toca una para verla completa. Las páginas muy largas están cortadas a 2.000 px.
+          La mesa en partida solo existe en escritorio.
+        </p>
+        <div id="gal"></div>
+      </section>
+      <section id="s-uso" hidden>
+        <h2>Dónde se usa cada componente</h2>
+        <p class="mut">
+          Todos los componentes y las páginas a las que llegan, según el código.
+        </p>
+        <label
+          >Buscar un componente o una página<input
+            id="busca"
+            type="search"
+            autocomplete="off"
+        /></label>
+        <table>
+          <thead>
+            <tr>
+              <th>Componente</th>
+              <th>Páginas</th>
+              <th>Lo usan directamente</th>
+            </tr>
+          </thead>
+          <tbody id="tuso"></tbody>
+        </table>
+      </section>
+      <section id="s-pendiente" hidden>
+        <h2>Lo que ya estaba pendiente</h2>
+        <p class="mut">No depende de esta revisión.</p>
+        <ul>
+          <li>
+            <b>El aviso de que el rival se desconectó no aparece en la prueba.</b> Falta
+            saber si falla la mesa o la prueba. Está en <code>e2e/sala.spec.ts</code>.
+          </li>
+          <li>
+            <b>Una serie real entre dos personas.</b> La mesa se probó con partidas
+            simuladas. Conviene jugar una completa con dos cuentas y desconectar a uno a
+            mitad de partida.
+          </li>
+          <li>
+            <b>La velocidad de la portada en el teléfono.</b> Las cartas de la cinta son
+            más grandes. Falta medirla con Lighthouse.
+          </li>
+        </ul>
+        <h3 class="sep">Por comprobar con tu cuenta</h3>
+        <ul>
+          <li>
+            En el constructor, la silueta del panel se ve mientras carga el catálogo.
+          </li>
+          <li>En el constructor, las dos confirmaciones muestran cada una su título.</li>
+          <li>En Cuenta, el icono de «Guardando…» no gira.</li>
+          <li>En Mis barajas, la fecha sale entera en una baraja pública.</li>
+          <li>Al recargar una sala estando listo, tu baraja sigue elegida.</li>
+        </ul>
+      </section>
+    </main>
+    <dialog id="dlg" aria-labelledby="dlg-t">
+      <header>
+        <h3 id="dlg-t"></h3>
+        <button id="cerrar">Cerrar</button>
+      </header>
+      <img id="dlg-i" alt="" />
+    </dialog>
+    <script>
+      {
+        const NOM = {
+          "aviso-ambar": "Aviso ámbar",
+          "avisos-verde-violeta-rojo": "Tres avisos juntos",
+          "confirmar-vaciar": "Vaciar la baraja",
+          "confirmar-vaciar-coleccion": "Vaciar la colección",
+          "confirmar-guardar": "Guardar los cambios",
+          "confirmar-borrar-cuenta": "Borrar la cuenta",
+          "confirmar-cerrar-sala": "Cerrar la sala",
+          "confirmar-abandonar": "Abandonar la serie",
+          "confirmar-anular": "Anular el juego",
+          "mensaje-borrador": "Recuperar un borrador",
+          "mensaje-coleccion-compartida": "Colección compartida",
+          "mensaje-error-alias": "Error en el alias",
+          "mensaje-error-sala": "Error al unirse a una sala",
+          "mensaje-alerta-mano": "Mano llena y moneda",
+          portada: "Portada",
+          catalogo: "Catálogo",
+          "catalogo-edicion": "Catálogo de una edición",
+          "catalogo-filtros": "Catálogo con filtros",
+          "catalogo-sin-resultados": "Catálogo sin resultados",
+          "carta-detalle": "Detalle de una carta",
+          barajas: "Mis barajas",
+          "barajas-vacia": "Mis barajas, vacía",
+          "baraja-propia": "Baraja propia",
+          "baraja-comunidad": "Baraja de la Comunidad",
+          "baraja-con-avisos": "Baraja con avisos",
+          "baraja-mano": "Baraja con mano robada",
+          "constructor-vacio": "Constructor vacío",
+          "constructor-con-baraja": "Constructor con baraja",
+          "constructor-cargando": "Constructor cargando",
+          "constructor-error": "Constructor sin catálogo",
+          "constructor-hoja": "Constructor, panel abierto",
+          "coleccion-tengo": "Colección: Tengo",
+          "coleccion-faltan": "Colección: Faltan",
+          "coleccion-agregar": "Colección: Agregar",
+          "coleccion-vacia": "Colección vacía",
+          "coleccion-cargando": "Colección cargando",
+          "coleccion-error": "Colección sin catálogo",
+          comunidad: "Comunidad",
+          "comunidad-cargando": "Comunidad cargando",
+          cuenta: "Cuenta",
+          "sin-cuenta-cuenta": "Cuenta sin iniciar sesión",
+          "sin-cuenta-barajas": "Mis barajas sin iniciar sesión",
+          documentos: "Documentos",
+          "documentos-dar": "Reglas (DAR)",
+          "documentos-erratas": "Fe de Erratas",
+          "documentos-banlist": "Banlist Estándar",
+          "documentos-banlist-vcr": "Banlist VCR",
+          "documentos-banlist-infanteria": "Banlist Infantería",
+          novedades: "Novedades",
+          privacidad: "Privacidad",
+          "no-encontrada": "Página no encontrada",
+          ayuda: "Ayuda",
+          aviso: "Aviso flotante",
+          "confirmar-borrar": "Confirmar un borrado",
+          reportar: "Reportar una baraja",
+          "menu-telefono": "Menú del teléfono",
+          "mesa-entrada": "Mesa, entrada",
+          "mesa-practica": "Práctica, elegir baraja",
+          "mesa-solitario": "Práctica en juego",
+          "mesa-vista-previa": "Mesa, carta en grande",
+          "mesa-menu-carta": "Mesa, menú de una carta",
+          "mesa-marcas": "Mesa, marcas",
+          "mesa-buscar": "Mesa, buscar en el Castillo",
+          "sala-esperando": "Sala esperando rival",
+          "mesa-partida": "Partida con rival",
+          "mesa-menu-partida": "Partida, menú",
+          "mesa-terminar": "Partida, terminar el juego",
+          "mesa-resultado": "Partida, resultado declarado",
+          "entre-juegos": "Entre juegos",
+          "serie-terminada": "Serie terminada",
+        };
+        const GR = [
+          ["Catálogo y portada", /^(portada|catalogo|carta)/],
+          ["Barajas", /^(baraja)/],
+          ["Constructor", /^constructor/],
+          ["Colección", /^coleccion/],
+          ["Comunidad y cuenta", /^(comunidad|cuenta|sin-cuenta|reportar)/],
+          ["Documentos, novedades y otras", /^(documentos|novedades|privacidad|no-enc)/],
+          ["Ventanas, avisos y menús", /^(ayuda|aviso|confirmar|mensaje|menu-)/],
+          ["Mesa", /^(mesa|sala|entre|serie)/],
+        ];
+        const $ = (q) => document.querySelector(q),
+          $$ = (q) => [...document.querySelectorAll(q)];
+        const esc = (s) =>
+          String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+        const st = { tema: "dark", ancho: "escritorio" };
+        let D;
+        const nom = (v) => NOM[v] || v;
+        const pz = (i, t) => {
+          const [x, y, w, h] = D.pos[i];
+          return `<div class="pz" role="img" aria-label="${esc(t)}" data-p style="width:${w / 1.5}px;aspect-ratio:${w}/${h};background-size:${(D.W / w) * 100}% auto;background-position:${D.W === w ? 0 : (x / (D.W - w)) * 100}% ${(y / (D.H - h)) * 100}%"></div>`;
+        };
+        const medida = (v) => D.vistas[v][st.ancho];
+        // Las capturas vienen en un paquete por tema y tamano, que se pide al elegirlo.
+        const paq = {};
+        const paquete = () => {
+          const k = st.tema + "-" + st.ancho;
+          return (paq[k] ??= fetch(`v-${k}.json`)
+            .then((r) => {
+              if (!r.ok) throw 0;
+              return r.json();
+            })
+            .then((o) =>
+              Object.fromEntries(
+                Object.entries(o).map(([v, b]) => [
+                  v,
+                  URL.createObjectURL(
+                    new Blob([Uint8Array.from(atob(b), (c) => c.charCodeAt(0))], {
+                      type: "image/webp",
+                    }),
+                  ),
+                ]),
+              ),
+            )
+            .catch((e) => {
+              delete paq[k];
+              throw e;
+            }));
+        };
+        let U = {};
+        const url = (v) => U[v] || "";
+        const foto = (v, l) => {
+          const m = medida(v);
+          return m
+            ? `<img src="${url(v)}" width="${m[0]}" height="${m[1]}" alt="${esc(nom(v))}"${l ? ' loading="lazy"' : ""}>`
+            : `<p class="mut" style="padding:16px">Esta vista no existe en ${st.ancho === "telefono" ? "teléfono" : "escritorio"}.</p>`;
+        };
+        async function capturas() {
+          $$("[data-k]").forEach((b) =>
+            b.setAttribute("aria-pressed", st[b.dataset.k] === b.dataset.v),
+          );
+          $$("[data-p]").forEach(
+            (e) => (e.style.backgroundImage = `url(piezas-${st.tema}.webp)`),
+          );
+          if ($("#s-vistas").hidden) return;
+          const k = st.tema + st.ancho;
+          if (!$("#gal").innerHTML)
+            $("#gal").innerHTML = '<p class="mut">Cargando las capturas…</p>';
+          try {
+            U = await paquete();
+          } catch {
+            $("#gal").innerHTML =
+              "<p>No se pudieron cargar las capturas. Recarga la página.</p>";
+            return;
+          }
+          if (k !== st.tema + st.ancho) return;
+          for (const l of ["izq", "der"]) $("#i-" + l).innerHTML = foto($("#" + l).value);
+          $("#gal").innerHTML = GR.map(([t, r]) => {
+            const vs = Object.keys(D.vistas).filter((v) => r.test(v) && medida(v));
+            return vs.length
+              ? `<h3>${t}</h3><div class="gal${st.ancho === "telefono" ? " tel" : ""}">${vs.map((v) => `<button data-ver="${v}"><span>${esc(nom(v))}</span><i>${foto(v, 1)}</i></button>`).join("")}</div>`
+              : "";
+          }).join("");
+        }
+        function uso() {
+          const q = $("#busca").value.trim().toLowerCase();
+          $("#tuso").innerHTML =
+            D.uso
+              .filter((c) => !q || (c.n + " " + c.r.join(" ")).toLowerCase().includes(q))
+              .map(
+                (c) =>
+                  `<tr><td><b>${esc(c.n)}</b><small>${esc(c.f)}</small></td><td>${c.r.map((r) => `<span class="chip">${esc(r)}</span>`).join("")}</td><td>${c.d.map((r) => `<small>${esc(r)}</small>`).join("")}</td></tr>`,
+              )
+              .join("") ||
+            '<tr><td colspan="3">Nada coincide con esa búsqueda.</td></tr>';
+        }
+        function ir() {
+          const h = location.hash.slice(1),
+            s = ["diferencias", "piezas", "vistas", "uso", "pendiente"].includes(h)
+              ? h
+              : "diferencias";
+          $$("main>section").forEach((e) => (e.hidden = e.id !== "s-" + s));
+          $$("nav a").forEach((a) =>
+            a.hash === "#" + s
+              ? a.setAttribute("aria-current", "page")
+              : a.removeAttribute("aria-current"),
+          );
+          scrollTo(0, 0);
+          if (D) capturas();
+        }
+        addEventListener("hashchange", ir);
+        ir();
+        fetch("datos.json")
+          .then((r) => r.json())
+          .then((d) => {
+            D = d;
+            $("#cuantas").textContent =
+              `${d.dif.length} diferencias por resolver antes de que DeckForge sea coherente`;
+            const grupos = [...new Set(d.dif.map((x) => x.grupo))];
+            $("#grupos").innerHTML = grupos
+              .map(
+                (g, i) =>
+                  `<button data-g="${i}">${esc(g)} (${d.dif.filter((x) => x.grupo === g).length})</button>`,
+              )
+              .join("");
+            $("#grupos").onclick = (e) => {
+              const b = e.target.closest("[data-g]");
+              if (b) $("#g-" + b.dataset.g).scrollIntoView();
+            };
+            $("#difs").innerHTML = grupos
+              .map(
+                (g, i) =>
+                  `<h2 class="grupo" id="g-${i}">${esc(g)}</h2>` +
+                  d.dif
+                    .filter((x) => x.grupo === g)
+                    .map(
+                      (x) =>
+                        `<article class="dif"><header><span class="tag ${x.tipo === "Falla" ? "falla" : x.tipo === "Decides tú" ? "duda" : ""}">${esc(x.tipo)} · Sesión ${x.sesion}</span><h3>${esc(x.titulo)}</h3>${x.pasa ? `<p class="mut">${esc(x.pasa)}</p>` : ""}<p><b>Propuesta:</b> ${esc(x.propuesta)}</p></header>${x.recortes.length ? `<div class="fila">${x.recortes.map(([r, n]) => `<figure><figcaption>${esc(r)}</figcaption>${pz(n, x.titulo + ": " + r)}</figure>`).join("")}</div>` : ""}${x.ejemplos ? `<dl>${x.ejemplos.map(([q, t]) => `<dt>${esc(q)}</dt><dd>${esc(t)}</dd>`).join("")}</dl>` : ""}</article>`,
+                    )
+                    .join(""),
+              )
+              .join("");
+            $("#vars").innerHTML = D.var
+              .map(
+                (f) =>
+                  `<div class="fam"><h3>${f.t}: ${f.l.length} variantes</h3>${f.l.map((v) => `<div class="var"><div>${pz(v.r, f.t + ", " + v.f)}</div><div><p>${esc(v.f)}</p><p class="mut">${v.n} ${v.n === 1 ? "vez" : "veces"} en ${v.v.length} ${v.v.length === 1 ? "vista" : "vistas"}: ${v.v.slice(0, 6).map(nom).map(esc).join(", ")}${v.v.length > 6 ? ` y ${v.v.length - 6} más` : ""}</p>${v.p.map((p) => `<span class="chip">${p}</span>`).join("")}${v.m ? '<span class="chip m">a mano</span>' : ""}</div></div>`).join("")}</div>`,
+              )
+              .join("");
+            const op = Object.keys(D.vistas)
+              .map((v) => `<option value="${v}">${esc(nom(v))}</option>`)
+              .join("");
+            $("#izq").innerHTML = $("#der").innerHTML = op;
+            $("#izq").value = "barajas";
+            $("#der").value = "comunidad";
+            capturas();
+            uso();
+            $$("[data-k]").forEach(
+              (b) =>
+                (b.onclick = () => {
+                  st[b.dataset.k] = b.dataset.v;
+                  capturas();
+                }),
+            );
+            for (const l of ["izq", "der"])
+              $("#" + l).onchange = () =>
+                ($("#i-" + l).innerHTML = foto($("#" + l).value));
+            $("#busca").oninput = uso;
+            $("#gal").onclick = (e) => {
+              const b = e.target.closest("[data-ver]");
+              if (!b) return;
+              const m = medida(b.dataset.ver),
+                i = $("#dlg-i");
+              $("#dlg-t").textContent = nom(b.dataset.ver);
+              i.width = m[0];
+              i.height = m[1];
+              i.src = url(b.dataset.ver);
+              i.alt = nom(b.dataset.ver);
+              $("#dlg").showModal();
+              $("#dlg").scrollTop = 0;
+            };
+            $("#cerrar").onclick = () => $("#dlg").close();
+            $("#dlg").onclick = (e) => {
+              if (e.target === $("#dlg")) $("#dlg").close();
+            };
+          })
+          .catch(() => {
+            $("#difs").innerHTML =
+              "<p>No se pudieron cargar las capturas. Recarga la página.</p>";
+          });
+      }
+    </script>
+  </body>
+</html>

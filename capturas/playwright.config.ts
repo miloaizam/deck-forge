@@ -14,6 +14,8 @@ export default defineConfig({
   timeout: 120_000,
   use: {
     baseURL: process.env.CAPTURAS_URL ?? "http://localhost:4173",
+    // Si un paso no encuentra su boton, falla pronto y dice cual.
+    actionTimeout: 10_000,
     deviceScaleFactor: 1.5,
     reducedMotion: "reduce",
   },

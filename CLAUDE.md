@@ -71,6 +71,7 @@ pnpm run a11y        # axe-core, todas las páginas y los dos temas (tras build)
 pnpm run e2e:nube    # build con Supabase simulado + e2e/nube.spec.ts
 pnpm run e2e:mesa-apagada  # build con la mesa apagada + sus pruebas
 pnpm run capturas    # todas las vistas, dos temas y dos tamaños, en capturas/salida (tras build)
+pnpm run tablero     # con esas capturas, el tablero de diferencias en capturas/salida/tablero
 pnpm run data:fetch <edicion>     # api.myl.cl -> data-src/ + images-src/
 pnpm run data:card <edicion> <n>  # una carta suelta -> data-src/extras.json
 pnpm run data:images              # images-src/ -> public/cards/*.webp
@@ -111,6 +112,7 @@ supabase/           esquema.sql, mesa.sql (se pegan en Supabase), proyecto.json 
 scripts/            Python de datos e imágenes, csp-hashes.mjs, audit_build.py
 e2e/                Playwright: sitio, accesibilidad, nube (simulada), mesa
 capturas/           fotos y medidas de cada vista, para comparar piezas (no son pruebas)
+                    tablero/: diferencias por resolver y el generador que las compara
 docs/               cuentas.md, brand.html (guía de marca), og-image.html
 images-src/         originales pesados (git-ignorado)
 ```
