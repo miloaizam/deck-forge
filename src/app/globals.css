@@ -716,71 +716,34 @@ html[data-barajas="0"] .solo-con-barajas {
     }
   }
 
-  /* Los lazos de la esquina superior derecha de una carta: "Errata" y
-     "Baneada" (`CardRibbons.tsx`). Una banda en diagonal que recorta el
-     contenedor; con dos, la segunda va un paso mas adentro. Los colores van
-     fijos y oscuros en los dos temas, porque llevan texto blanco encima del
-     arte y el rojo del token `danger` del tema oscuro es demasiado claro. */
-  .lazos {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 5.25rem;
-    height: 5.25rem;
-    overflow: hidden;
-    pointer-events: none;
-    border-top-right-radius: inherit;
-  }
-  .lazo {
-    position: absolute;
-    top: calc(1.05rem + var(--paso, 0) * 1.3rem);
-    right: calc(-2.35rem - var(--paso, 0) * 1.3rem);
-    width: 8.5rem;
-    rotate: 45deg;
-    padding-block: 2px;
-    text-align: center;
-    /* 11 px, el minimo del sitio para texto; con menos tracking que antes
-       (0.1em a 10 px), para que «Baneada» siga cabiendo en la esquina. */
+  /* Lo que se escribe sobre el arte de una carta: "Errata", "Baneada"
+     (`CardMarks.tsx`) y el oro inicial. Los colores van fijos en los dos
+     temas, porque el arte es el mismo: letra clara sobre un fondo oscuro que
+     deja ver apenas lo de atras. */
+  .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 1px 0.375rem;
+    border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+    border-radius: 6px;
+    background: rgb(13 11 20 / 0.86);
     font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #fff;
-    box-shadow: 0 1px 4px rgb(0 0 0 / 0.45);
+    font-weight: 600;
+    white-space: nowrap;
   }
-  /* Amarillo, como el dorado de lo que cambio una errata en el texto, con
-     letra oscura: el blanco sobre amarillo no llega al contraste. */
-  .lazo-errata {
-    background: #facc15;
-    color: #1c1400;
-    box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+  .marca-errata {
+    color: #fcd34d;
   }
-  .lazo-baneada {
-    background: #b91c1c;
+  .marca-baneada {
+    color: #fca5a5;
   }
-  .lazos-grande {
-    width: 7rem;
-    height: 7rem;
+  .marca-oro {
+    color: #c4b5fd;
   }
-  .lazos-grande .lazo {
-    top: calc(1.45rem + var(--paso, 0) * 1.6rem);
-    right: calc(-2.6rem - var(--paso, 0) * 1.6rem);
-    width: 10.5rem;
-    font-size: 12px;
-    padding-block: 3px;
-  }
-  /* Las pilas de la mesa del detalle de una baraja: cartas de ~75 px en el
-     telefono y ~130 en escritorio. Mismo texto de 11 px, banda mas corta. */
-  .lazos-chico {
-    width: 4rem;
-    height: 4rem;
-  }
-  .lazos-chico .lazo {
-    top: calc(0.7rem + var(--paso, 0) * 1.15rem);
-    right: calc(-2.05rem - var(--paso, 0) * 1.15rem);
-    width: 7rem;
-    padding-block: 1px;
-    letter-spacing: 0.02em;
+  /* La carta baneada se apaga: se reconoce de lejos, sin leer la etiqueta. */
+  .carta-baneada {
+    filter: grayscale(1) brightness(0.72);
   }
 
   /* Las preguntas de la ayuda: la respuesta se abre y se cierra en vez de

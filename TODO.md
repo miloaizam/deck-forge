@@ -101,15 +101,6 @@ Sigue a la auditoría del 09-12-2026, con la mesa primero. Va por sesiones: cada
 una se publica y se borra de aquí al terminarla, y solo se frena si hay algo que
 decidir. Las decisiones ya tomadas están en `GAME.md`.
 
-### Sesión 6 · Las marcas de las cartas
-
-- **Por dónde empezar:** `CardRibbons` y `.lazo`: el lazo tapa el coste. Pasa a
-  una etiqueta chica bajo el coste, oscura con texto dorado («Errata») o rojo
-  claro («Baneada»).
-- **Decidido:** la carta baneada va además en gris, salvo en el detalle.
-- **Terminado cuando:** ninguna marca tapa coste, Fuerza ni texto, en la grilla,
-  el detalle y las pilas de una baraja.
-
 ### Sesión 7 · Detalles del resto
 
 - **Por dónde empezar:** agrupar los avisos iguales de `DeckIssues`; la navbar

@@ -81,8 +81,11 @@ algo destructivo. Siempre con su icono: el color no es el único indicador.
 | `jugador-2` / `-soft` | `#38BDF8` | `#0369A1` / `#E0F2FE` | la mesa, jugador 2: filetes, nombre y registro |
 
 El dorado de errata no reutiliza `warning`: son de la misma familia, pero
-`warning` significa «no se pudo». El lazo «Errata» va en `#FACC15` con letra
-oscura y «Baneada» en rojo con letra blanca, iguales en los dos temas.
+`warning` significa «no se pudo». Lo que se escribe **sobre el arte** («Errata»,
+«Baneada», el oro inicial) es una `.marca`: fondo oscuro, borde fino y letra
+clara de su color, igual en los dos temas. Va bajo el coste y no tapa coste,
+Fuerza ni texto. La carta baneada va además en gris (`.carta-baneada`), salvo
+en su detalle.
 
 ### Forma
 - **Radios**: `rounded-mini` 6 · `chip` 11 · `card` 14 · `panel` 18 · `tile` 22 ·
@@ -280,14 +283,14 @@ mientras baja.
 
 | Vista | Tamaño | Al apuntar | Encima |
 |---|---|---|---|
-| Grilla (`CardTile`) | hasta 200 px | `CONTORNO_CARTA` | lazos, «Oro inicial», pie `− n +` en el constructor |
-| Mesa de `/baraja` | 10 por fila, copias apiladas | `CONTORNO_CARTA_GRUPO` (la pila entera) | lazos chicos, moneda, estrella de portada |
+| Grilla (`CardTile`) | hasta 200 px | `CONTORNO_CARTA` | etiquetas, «Oro inicial», pie `− n +` en el constructor |
+| Mesa de `/baraja` | 10 por fila, copias apiladas | `CONTORNO_CARTA_GRUPO` (la pila entera) | etiquetas chicas en la copia de adelante, moneda, estrella de portada |
 | Mano de prueba | hasta 88 px | `CONTORNO_CARTA` | nada |
 | Mesa (`/mesa`) | 100 px lógicos, `rounded-mini` | `CONTORNO_CARTA` (cartas, montones y ventanas de mirar o buscar) | marcas y Fuerza |
-| Detalle (`CardModal`) | 420 px | — | lazos y selector de impresiones |
+| Detalle (`CardModal`) | 420 px | — | etiquetas y selector de impresiones |
 | Filas (colección, panel) | 28–36 px, `rounded-mini` | la fila | — |
 
-Los lazos van donde la carta se elige o se lee. En las filas, no: ahí el
+Las etiquetas (`CardMarks`) van donde la carta se elige o se lee. En las filas, no: ahí el
 estado de la baraja ya avisa.
 
 ---

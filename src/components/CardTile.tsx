@@ -1,9 +1,10 @@
 import { Minus, Plus, Sparkles } from "lucide-react";
 
-import { CardRibbons } from "./CardRibbons";
+import { CardMarks } from "./CardMarks";
+import { estaBaneada } from "@/lib/erratas";
 import { claseDeOro, PASTILLA_ORO, subtituloDeCarta } from "@/lib/oros";
 import type { Card, Formato } from "@/lib/types";
-import { BLOQUEADO, CARD_RATIO, CONTORNO_CARTA, PASTILLA } from "@/lib/ui";
+import { BLOQUEADO, CARD_RATIO, CONTORNO_CARTA } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 /**
@@ -28,7 +29,7 @@ interface CardTileProps {
   addBlocked?: string;
   /** Explica el bloqueo al pulsar un boton bloqueado (un aviso, en el constructor). */
   onBlocked?: (mensaje: string) => void;
-  /** De que Banlist salen los lazos. */
+  /** De que Banlist salen las etiquetas. */
   formato?: Formato;
 }
 
@@ -83,21 +84,18 @@ export function CardTile({
             ref={(el) => {
               if (el?.complete && el.naturalWidth) el.dataset.cargada = "";
             }}
-            className="imagen-carga w-full"
+            className={cn(
+              "imagen-carga w-full",
+              estaBaneada(card, formato ?? "estandar") && "carta-baneada",
+            )}
             style={{ aspectRatio: CARD_RATIO }}
           />
           {/* Los Oros iniciales de edicion y de raza se lucen: son la carta
               que se elige por gusto. La pastilla es adorno; el texto de abajo
               ya dice la clase para el lector de pantalla. */}
-          <CardRibbons card={card} formato={formato} />
+          <CardMarks card={card} formato={formato} />
           {pastilla && (
-            <span
-              aria-hidden="true"
-              className={cn(
-                PASTILLA,
-                "bg-surface/85 text-accent absolute bottom-2 left-2 backdrop-blur",
-              )}
-            >
+            <span aria-hidden="true" className="marca marca-oro absolute bottom-2 left-2">
               <Sparkles size={12} />
               {pastilla}
             </span>
@@ -115,7 +113,7 @@ export function CardTile({
 
       {/* Los controles del constructor van al pie, bajo el nombre, y no
           encima del arte: en las esquinas tapaban el coste, la Fuerza y el
-          lazo de errata, que es justo lo que se mira para elegir. */}
+          etiqueta de errata, que es justo lo que se mira para elegir. */}
       {onAdd && (
         <div
           className={cn(

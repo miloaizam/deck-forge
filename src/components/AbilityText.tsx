@@ -90,7 +90,7 @@ const declaraciones = (frase: string) =>
  *
  * Lo que puso una errata va en dorado, y el color nunca es la unica pista:
  * fondo de marcador, `<ins>` y su titulo. Sin leyenda al pie (decision del
- * proyecto, 17-11-2026): el lazo «Errata» de la imagen ya avisa.
+ * proyecto, 17-11-2026): la etiqueta «Errata» de la imagen ya avisa.
  *
  * Todo se construye como nodos de React a partir del texto: nunca HTML crudo,
  * porque el texto viene de una fuente externa (ver la seccion de seguridad de

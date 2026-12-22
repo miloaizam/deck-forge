@@ -185,7 +185,7 @@ export function BuilderView({
    * borrador saldria con cartas de menos.
    */
   const [deck, setDeck] = useState<Deck>(() => createDeck());
-  // Las cartas con las erratas del formato de la baraja: su texto, sus lazos
+  // Las cartas con las erratas del formato de la baraja: su texto, sus etiquetas
   // y sus Unicas son los de esa Banlist.
   const catalogo = useCatalogo(deck.formato);
   const completo = catalogo.cards !== null;

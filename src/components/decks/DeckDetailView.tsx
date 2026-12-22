@@ -143,7 +143,7 @@ function DeckDetail({ deFormato }: DeckDetailViewProps) {
     return { deck: null, error: "Este enlace no contiene ninguna baraja." };
   }, [m, compartida, decks, publica]);
 
-  // La baraja se mira con la Banlist de su formato: sus lazos, sus Unicas y
+  // La baraja se mira con la Banlist de su formato: sus etiquetas, sus Unicas y
   // lo que no cumple son los de ese formato.
   const formato: Formato = deck?.formato ?? "estandar";
   const cards = useMemo(() => deFormato(formato), [deFormato, formato]);

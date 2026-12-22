@@ -395,7 +395,7 @@ test("la errata de nombre marca el nombre", () => {
   assert.equal(nombreErratado(conErratas(porNombre("Kirin"))), false);
 });
 
-test("toda carta con lazo Errata tiene algo en dorado", () => {
+test("toda carta con etiqueta Errata tiene algo en dorado", () => {
   for (const f of FORMATOS) {
     for (const c of CATALOGO) {
       if (!tieneErrata(c, f)) continue;
@@ -406,7 +406,7 @@ test("toda carta con lazo Errata tiene algo en dorado", () => {
           nombreErratado(v) ||
           frecuenciaErratada(v) ||
           notasDeErrata(c, f).length > 0,
-        `${c.id} (${f}): lazo Errata sin nada marcado`,
+        `${c.id} (${f}): etiqueta Errata sin nada marcado`,
       );
     }
   }

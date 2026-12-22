@@ -157,6 +157,16 @@ const MESA_PIEZAS: Novedad = {
 };
 
 export const NOVEDADES: Novedad[] = [
+  {
+    fecha: "2026-12-22",
+    version: "7.16.0",
+    tipo: "Mejora",
+    titulo: "«Errata» y «Baneada» ya no tapan el coste",
+    texto: [
+      "Los lazos amarillo y rojo de la esquina pasan a ser una etiqueta pequeña bajo el coste. Las cartas baneadas se ven además en gris, para reconocerlas de lejos; en su detalle conservan el color.",
+      "La imagen de una baraja que se descarga las marca igual.",
+    ],
+  },
   ...(MESA_ACTIVA ? [MESA_SALAS, MESA_MOVIMIENTO, MESA_LEER, MESA_TABLERO] : []),
   {
     fecha: "2026-12-22",

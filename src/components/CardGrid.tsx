@@ -21,7 +21,7 @@ interface CardGridProps {
    * cede casi medio metro de pantalla al panel de la baraja y cierra en seis.
    */
   variante?: "catalogo" | "constructor";
-  /** De que Banlist salen los lazos de cada carta. */
+  /** De que Banlist salen las etiquetas de cada carta. */
   formato?: Formato;
 }
 

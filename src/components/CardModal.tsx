@@ -6,7 +6,7 @@ import { Minus, Plus, Replace, X } from "lucide-react";
 
 import { AbilityText } from "./AbilityText";
 import { CartaInclinable } from "./CartaInclinable";
-import { CardRibbons } from "./CardRibbons";
+import { CardMarks } from "./CardMarks";
 import { marcarCargada } from "./CardTile";
 import { editionTitle, origenTitle } from "@/lib/editions";
 import {
@@ -61,7 +61,7 @@ interface CardModalProps {
    * cambia como se nombra en los textos.
    */
   destino?: "baraja" | "coleccion";
-  /** De que Banlist salen los lazos. */
+  /** De que Banlist salen las etiquetas. */
   formato?: Formato;
 }
 
@@ -190,10 +190,10 @@ export function CardModal({
               scroll no se encadene a la pagina de atras. */}
           <div className="scrollbar-slim max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain">
             <div className="grid gap-6 p-5 sm:grid-cols-[minmax(0,17rem)_1fr] sm:gap-8 sm:p-8">
-              {/* Contenedor del ancho de la imagen: los lazos (`CardRibbons`)
+              {/* Contenedor del ancho de la imagen: las etiquetas (`CardMarks`)
                   se apoyan en su esquina. */}
               <div className="mx-auto w-full max-w-[13rem] self-start sm:max-w-none">
-                {/* Se inclina con el cursor o el dedo; los lazos van adentro
+                {/* Se inclina con el cursor o el dedo; las etiquetas van adentro
                     para inclinarse con ella. */}
                 <CartaInclinable reinicio={mostrada.id}>
                   <div className="rounded-card relative w-full overflow-hidden">
@@ -207,7 +207,7 @@ export function CardModal({
                       className="imagen-carga border-line rounded-card w-full border"
                       style={{ aspectRatio: CARD_RATIO }}
                     />
-                    <CardRibbons card={mostrada} formato={formato} grande />
+                    <CardMarks card={mostrada} formato={formato} grande />
                   </div>
                 </CartaInclinable>
                 {onChangeCard && impresiones && impresiones.length > 1 && (

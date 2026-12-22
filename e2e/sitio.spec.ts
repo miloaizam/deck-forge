@@ -458,17 +458,25 @@ test.describe("formatos", () => {
     ).toHaveCount(0);
   });
 
-  test("los lazos de la grilla son los de la Banlist del formato", async ({ page }) => {
-    // Scarbo: Unica en Estandar (lazo Errata), baneada en VCR.
+  test("las etiquetas de la grilla son las de la Banlist del formato", async ({
+    page,
+  }) => {
+    // Scarbo: Unica en Estandar (etiqueta Errata), baneada en VCR.
     const scarbo = page
       .getByRole("listitem")
       .filter({ has: page.getByRole("button", { name: /^Ver detalle de Scarbo/ }) })
       .first();
     await page.goto("/catalogo/?q=Scarbo");
-    await expect(scarbo.locator(".lazo-errata")).toBeVisible();
-    await expect(scarbo.locator(".lazo-baneada")).toHaveCount(0);
+    await expect(scarbo.locator(".marca-errata")).toBeVisible();
+    await expect(scarbo.locator(".marca-baneada")).toHaveCount(0);
     await page.goto("/catalogo/?q=Scarbo&formato=vcr");
-    await expect(scarbo.locator(".lazo-baneada")).toBeVisible();
+    await expect(scarbo.locator(".marca-baneada")).toBeVisible();
+    // Y la carta se apaga a gris; en su detalle, no.
+    await expect(scarbo.locator("img.carta-baneada")).toBeVisible();
+    await scarbo.getByRole("button", { name: /^Ver detalle/ }).click();
+    const detalle = page.getByRole("dialog");
+    await expect(detalle.locator(".marca-baneada")).toBeVisible();
+    await expect(detalle.locator(".carta-baneada")).toHaveCount(0);
   });
 
   test("el detalle dice el formato y cuantas cartas hay de cada tipo", async ({
@@ -485,7 +493,9 @@ test.describe("formatos", () => {
     }
   });
 
-  test("la mesa del detalle lleva los lazos de errata y baneada", async ({ page }) => {
+  test("la mesa del detalle lleva las etiquetas de errata y baneada", async ({
+    page,
+  }) => {
     // Shingas tiene errata y Traer el Horror esta baneada en Estandar.
     await page.goto("/baraja/#d=AgVMYXpvcxDA_k2gB_FFSJ-BKGrIaQH83YKQfwJA");
     const pila = (nombre: string) =>
@@ -496,7 +506,7 @@ test.describe("formatos", () => {
     await expect(
       pila("Ver Traer el Horror · 2 copias").getByText("Baneada"),
     ).toBeVisible();
-    await expect(pila("Ver Lararium · 3 copias").locator(".lazo")).toHaveCount(0);
+    await expect(pila("Ver Lararium · 3 copias").locator(".marca")).toHaveCount(0);
   });
 
   test("cada Banlist se abre desde Documentos", async ({ page }) => {

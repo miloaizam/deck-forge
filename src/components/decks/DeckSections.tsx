@@ -1,11 +1,12 @@
 import Image from "next/image";
 import { Coins, Star } from "lucide-react";
 
-import { CardRibbons } from "../CardRibbons";
+import { CardMarks } from "../CardMarks";
 import { marcarCargada } from "../CardTile";
 import type { ResolvedDeck, ResolvedEntry } from "@/lib/deck-rules";
 import { SECCIONES_DE_LA_BARAJA, type Formato, type Tipo } from "@/lib/types";
 import { CARD_RATIO, CONTORNO_CARTA_GRUPO, SECCION, CONTADOR, COPIAS } from "@/lib/ui";
+import { estaBaneada } from "@/lib/erratas";
 import { cn } from "@/lib/utils";
 
 /** Las pilas se reparten en el mismo orden en que se lee la lista. */
@@ -198,7 +199,10 @@ function Pila({
               height={286}
               loading="lazy"
               onLoad={marcarCargada}
-              className="imagen-carga border-line rounded-card shadow-panel absolute inset-x-0 top-0 w-full border"
+              className={cn(
+                "imagen-carga border-line rounded-card shadow-panel absolute inset-x-0 top-0 w-full border",
+                estaBaneada(fila.card, formato) && "carta-baneada",
+              )}
               style={{
                 aspectRatio: CARD_RATIO,
                 transform: `translateY(${i * ASOMO * 100}%)`,
@@ -218,10 +222,17 @@ function Pila({
               ×{fila.n}
             </span>
           )}
-          {/* Despues de las copias, para quedar encima de todas: en la esquina
-              de la pila, que es la de la copia del fondo. Los mismos lazos de
-              la grilla, en chico (las cartas de la mesa son mas angostas). */}
-          <CardRibbons card={fila.card} formato={formato} chico />
+          {/* Una caja del porte de la copia de adelante, que es la que se ve
+              entera: las etiquetas van bajo su coste, como en la grilla. */}
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0"
+            style={{
+              aspectRatio: CARD_RATIO,
+              transform: `translateY(${(dibujadas - 1) * ASOMO * 100}%)`,
+            }}
+          >
+            <CardMarks card={fila.card} formato={formato} chico />
+          </div>
         </div>
       </button>
 
@@ -229,7 +240,7 @@ function Pila({
         <span
           aria-hidden="true"
           title="Oro inicial"
-          className="bg-surface/85 text-accent rounded-chip absolute top-1 right-1 flex size-7 items-center justify-center backdrop-blur"
+          className="marca marca-oro absolute top-1 right-1 size-7 justify-center p-0"
         >
           <Coins size={14} />
         </span>
@@ -301,7 +312,7 @@ export function DeckSections({
   onVer,
 }: {
   res: ResolvedDeck;
-  /** El de la baraja: los lazos son los de su Banlist. */
+  /** El de la baraja: las etiquetas son las de su Banlist. */
   formato: Formato;
   oroInicial: string | null;
   /** Que carta hace de portada en /barajas. */
