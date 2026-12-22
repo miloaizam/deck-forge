@@ -80,6 +80,25 @@ del sitio publicado). Va por sesiones, en orden: cada una deja el sitio
 revisable. Las decisiones del dueño van anotadas en cada sesión
 (CLAUDE.md §5).
 
+### Diferencias entre vistas (revisión del 22-12-2026)
+
+Salieron de `pnpm run capturas`; los recortes comparados están en el tablero
+de la auditoría. Se corrigen por grupos cuando se aprueben:
+
+- **Falla:** si el catálogo no carga, `BuilderView` ignora `catalogo.error` y
+  el panel queda cargando para siempre, sin «Reintentar».
+- **Medidas:** altura del `h1` (Banlist, baraja, sala y práctica), títulos de
+  tarjeta (16, 17 y 20 px), campos (36, 44 y 48 px), pastillas (22, 24 y
+  28 px), cartas 2 px más adentro que el buscador.
+- **Piezas dobles:** sumar y quitar copias (`QuantityStepper` y
+  `ColeccionLista`), la tarjeta de baraja de `ComunidadView` y unas 30 cajas
+  con borde escritas a mano.
+- **Disposición:** contador de sección, botones de Cuenta, X o Cancelar en
+  las ventanas, botones de Colección en el teléfono, título de la práctica en
+  el teléfono, esqueleto de la Colección, fondo difuminado de `/baraja`.
+- **Terminado cuando:** una segunda pasada de capturas no muestra ninguna, y
+  una prueba avisa si aparece otra caja a mano.
+
 ### Sesión 1 · Probar con cuenta lo que ya se arregló
 
 Los arreglos de la sesión 1 están hechos y probados sin cuenta (navbar a
@@ -100,8 +119,7 @@ sesión iniciada, que el preview sin Supabase no muestra:
 ### La prueba del rival que no vuelve falla siempre
 
 `e2e/sala.spec.ts:215` («si el rival no vuelve en dos minutos…») no ve el
-aviso «Invitado se desconectó. Si no vuelve en m:ss, la serie es tuya.»
-(línea 858). Falla igual con y sin los cambios de coherencia visual.
+aviso «Invitado se desconectó. Si no vuelve en m:ss, la serie es tuya.». Falla igual con y sin los cambios de coherencia visual.
 
 - **Por dónde empezar:** ver si el aviso cambió de texto o si la
   desconexión simulada ya no dispara la presencia; correrla sola con
