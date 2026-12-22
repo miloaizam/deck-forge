@@ -82,26 +82,156 @@ revisable. Las decisiones del dueño van anotadas en cada sesión
 
 ### Diferencias entre vistas (revisión del 22-12-2026)
 
-Salieron de `pnpm run capturas`; los recortes comparados están en el tablero
-de la auditoría. Se corrigen por grupos cuando se aprueben:
+Son **24 diferencias** entre páginas, componentes, avisos y ventanas. Están
+medidas y con propuesta, y **no hay ninguna corregida**: el dueño las deja
+para trabajarlas en sus vacaciones.
 
-- **Falla:** si el catálogo no carga, `BuilderView` ignora `catalogo.error` y
-  el panel queda cargando para siempre, sin «Reintentar».
-- **Medidas:** altura del `h1` (Banlist, baraja, sala y práctica), títulos de
-  tarjeta (16, 17 y 20 px), campos (36, 44 y 48 px), pastillas (22, 24 y
-  28 px), cartas 2 px más adentro que el buscador.
-- **Piezas dobles:** sumar y quitar copias (`QuantityStepper` y
-  `ColeccionLista`), la tarjeta de baraja de `ComunidadView` y unas 30 cajas
-  con borde escritas a mano.
-- **Disposición:** contador de sección, botones de Cuenta, X o Cancelar en
-  las ventanas, botones de Colección en el teléfono, título de la práctica en
-  el teléfono, esqueleto de la Colección, fondo difuminado de `/baraja`.
-- **Terminado cuando:** una segunda pasada de capturas no muestra ninguna, y
-  una prueba avisa si aparece otra caja a mano.
+**Dónde verlas.** Con recortes lado a lado, en el
+[tablero](https://claude.ai/artifact/5Yg1S91PZjRZYB4NwQLivR) (privado, solo lo
+abre su cuenta). La lista es `capturas/tablero/diferencias.py`; el tablero sale
+de ahí.
 
-### Sesión 1 · Probar con cuenta lo que ya se arregló
+**Por decidir antes de partir** (la recomendación va en la propuesta):
 
-Los arreglos de la sesión 1 están hechos y probados sin cuenta (navbar a
+1. ¿Se aplican las propuestas tal como están en el tablero?
+2. Fondo difuminado de la cabecera de `/baraja`: se recomienda quitarlo
+   (sesión 5).
+3. Aviso flotante en el teléfono: se recomienda abajo, sobre la barra de la
+   baraja, y de a uno (sesión 2).
+4. Comillas de los nombres: se recomienda «X» en todas partes (sesión 1).
+   DESIGN.md §9 trae hoy un ejemplo con "X" y habría que cambiarlo.
+
+**Cómo se hace cada sesión:**
+
+1. `pnpm run build && pnpm run capturas`, y guardar `capturas/salida/` aparte
+   como el «antes». Va contra `out/` en el puerto 4173, que tiene que estar
+   libre.
+2. Corregir. Lo que cambie una medida o un texto fijo va también en DESIGN.md
+   y, si el jugador lo nota, en `novedades.ts` y `faq.ts`.
+3. Volver a sacar las capturas y compararlas con las de antes: solo tiene que
+   cambiar lo de la sesión.
+4. `pnpm run check`, `pnpm run audit`, `pnpm run e2e` y `pnpm run a11y`. Si
+   toca Cuenta o la Comunidad, `pnpm run e2e:nube` (deja en `out/` un build
+   simulado: hay que rehacer el normal). `sala.spec.ts:215` ya fallaba.
+5. Borrar lo corregido de aquí y de `diferencias.py`, correr
+   `pnpm run tablero` y actualizar el tablero con lo que deja en
+   `capturas/salida/tablero/`.
+
+**No se tocan, son distintas a propósito:** portada y 404 con títulos y botones
+más grandes; mesa en partida compacta; `TARJETA` de 14 px y `PANEL` de 18; las
+dos tarjetas anchas de Documentos; «Descargar PDF» principal solo dentro del
+documento; el código de sala; y el marco dorado o rojo, que no va en filas
+chicas ni en el tablero de la mesa.
+
+#### Diferencias 1 · Lo que dicen los avisos
+
+- **Falla: el constructor no avisa si el catálogo no carga.**
+  `BuilderView.tsx:190` no mira `catalogo.error` y el panel queda cargando
+  para siempre. Usar el aviso y el «Reintentar» de `ConCatalogo.tsx`.
+- **Error en línea con cuatro formas.** La variante ámbar de `AVISO_EN_LINEA`
+  está a mano en `LobbyMesa.tsx:139`, `SalaDetalle.tsx:445`,
+  `TableroMesa.tsx:1370` y `MesaEnLinea.tsx:572`; `AVISO_ERROR` va sin borde
+  en `AliasForm.tsx:94` y `RequiereCuenta.tsx:100`; y `CuentaView.tsx:161` es
+  solo texto. Dejar una pieza en `ui.ts`, con borde e icono. Los `Vacio` con
+  `role="alert"` se quedan: ocupan el lugar de la lista entera.
+- **La misma acción con otras palabras.** Guardar (`BuilderView.tsx:408`,
+  `DeckDetailView.tsx:200`), duplicar (`DeckDetailView.tsx:395`,
+  `DeckListView.tsx:127`), copiar enlace (`actions.ts:18` y `:36`,
+  `ColeccionAcciones.tsx:57`, `SalaDetalle.tsx:384` y `:386`) y reportar
+  (`ReportarDialog.tsx:63`). Fórmula: qué cosa y qué pasó, sin
+  «correctamente», «al portapapeles» ni «Gracias».
+- **Tono que no corresponde** (la regla está en `toast.ts`).
+  `SalaDetalle.tsx:372` pinta en verde cerrar la sala (rojo) y salir de ella
+  (violeta); `MesaEnLinea.tsx:424` pinta en violeta el resultado declarado
+  (verde); `ColeccionAcciones.tsx:79` dice en violeta que algo no se pudo
+  (ámbar). De paso: el `despues` de `hacer()` en `EntreJuegos.tsx:155` no lo
+  usa nadie.
+- **Confirmaciones.** `SalaDetalle.tsx:548` dice «Cerrar» o «Salir»: va la
+  acción completa. Lo definitivo termina en «No se puede deshacer.»
+  (`DeckListView.tsx:206`, `DeckDetailView.tsx:488`, `BuilderView.tsx:750`), y
+  en presente («Se borran», `CuentaView.tsx:224`).
+- **Comillas**, si se aprueba: `grep -rn '"\${' src/components`.
+- **Terminado cuando:** hay una sola pieza de error, la fórmula de avisos y
+  confirmaciones está en DESIGN.md §9, y una prueba de `e2e/sitio.spec.ts`
+  corta `cards.json` y ve «Reintentar» en el constructor.
+
+#### Diferencias 2 · Dónde salen los avisos y cómo se cierran las ventanas
+
+- **El aviso flotante tapa cosas.** En el teléfono, la X de `DeckSheet`, el
+  título y el botón principal; en la mesa, la alerta de mano llena. La
+  posición sale de `Toaster.tsx` (`--aviso-top`), `globals.css:728` y
+  `TableroMesa.tsx:501`. Abajo hay que esquivar la barra de la baraja, los
+  botones de la hoja abierta y «Volver arriba».
+- **Duración fija por tono** (`TONOS` en `Toaster.tsx`): sumar unos 60 ms por
+  letra, con lo de hoy como mínimo. La barra usa el mismo valor.
+- **X, Cancelar y fondo.** Si la ventana pide decidir: botones, sin X y sin
+  cerrar al tocar el fondo. Si solo muestra: X, y también el fondo.
+  «Terminar el juego» (`DialogoResultado.tsx`) lleva las dos cosas. El
+  comentario de `onCerrar` en `VentanaMesa.tsx` dice que el fondo cierra y no
+  es así. Ojo: en `DialogoRevelado` cerrar a mitad de una búsqueda es una
+  decisión.
+- **Diez botones de icono sin `title`:** `CardModal.tsx:175`,
+  `HelpButton.tsx:122`, `Navbar.tsx:217`, `Select.tsx:283`, `Toaster.tsx:98`,
+  `DeckSheet.tsx:99`, `DialogoMarcas.tsx:49` y `:59`, `DialogoNumero.tsx:33` y
+  `:48`.
+- **Terminado cuando:** en el teléfono ningún aviso tapa un botón con la hoja
+  abierta ni cerrada, y Esc, X y fondo hacen lo mismo en ventanas del mismo
+  tipo.
+
+#### Diferencias 3 · Medidas
+
+- **Altura del `h1`:** `BanlistDocumento.tsx:46` usa `py-10`, y el resto
+  `pt-7 pb-10`. La baraja, la sala y la práctica quedan 4 px más abajo: medir
+  qué los empuja.
+- **Contador de sección:** pegado al título, como `ColeccionLista.tsx:82`.
+  Faltan `DeckSections.tsx:138` y `DeckPanel.tsx:208`.
+- **Título de tarjeta:** 20 px (`TITULO_PANEL`) en paneles y 16 en tarjetas de
+  lista. `fe-de-erratas/page.tsx:103` usa 17 y «Borrar la cuenta» usa 16.
+- **Campos:** 44 px y letra de 14 (`TEXT_FIELD`). `DECK_NAME_FIELD`
+  (`ui.ts:71`) mide 48 y `AliasForm.tsx:83`, 36. Fondo `surface` dentro de un
+  panel y `panel` sobre la página.
+- **Pastillas:** 24 px. La del formato mide 28 (`DeckDetailView.tsx:282`,
+  `CabeceraSala.tsx:52`) y la de estado, 22.
+- **Botones de Cuenta:** los dos abajo a la izquierda (`CuentaView.tsx:121` y
+  `:180`).
+- **Esqueleto de la Colección:** filas con fondo (`Skeleton.tsx:101`).
+- **Cartas 2 px más adentro** que el buscador en el Catálogo y el constructor:
+  `CardGrid.tsx:64` centra las filas y deja el resto a los lados.
+- **Terminado cuando:** en «Por componente» queda una altura por tipo de campo
+  y de pastilla.
+
+#### Diferencias 4 · Piezas repetidas
+
+- **Sumar y quitar copias:** `QuantityStepper` (44 px) y `ColeccionLista`
+  (36 px), más el «+» de la carta en violeta. Una sola pieza.
+- **Tarjeta de baraja:** `ComunidadView` escribe la suya. Pasa a
+  `TarjetaBaraja`, con el autor y los likes como añadidos.
+- **Unas 30 cajas a mano:** `border-line` con `bg-panel` o `bg-surface` fuera
+  de `PANEL` y `TARJETA`. La de los menús está en `Select.tsx:314`,
+  `MenuMesa.tsx:101` y `VistaPrevia.tsx:31`. Las que de verdad son otra cosa
+  se quedan, con su porqué.
+- **Terminado cuando:** no queda ninguna marcada «a mano» sin motivo, y una
+  prueba falla si aparece otra.
+
+#### Diferencias 5 · Teléfono, cabecera y repaso
+
+- **Práctica sin título en el teléfono:** `MesaPracticaView.tsx:52` devuelve
+  solo el `Vacio`. Ponerle encima la misma cabecera que en escritorio, y
+  quitarle `encabezado="h1"`.
+- **Botones de Colección en tres filas:** dejar dos, el buscador arriba y los
+  botones con el selector abajo.
+- **Fondo de `/baraja`**, si se aprueba: borrar `FondoPortada.tsx` y su uso en
+  `DeckDetailView.tsx:256`.
+- **Repaso:** mirar todas las capturas en los dos temas. Sin foto todavía:
+  imagen de la colección en partes, salir de la sala como invitado, rival
+  desconectado, cartel «Tu turno», elegir cantidad, publicar sin alias, error
+  de la Comunidad, y `error.tsx` y `global-error.tsx`.
+- **Terminado cuando:** una pasada completa de capturas no muestra diferencias
+  y la lista del tablero queda vacía.
+
+### Probar con cuenta lo que ya se arregló
+
+Estos arreglos están hechos y probados sin cuenta (navbar a
 320 px, color de la barra del navegador, «Volver arriba»). Falta verlos con
 sesión iniciada, que el preview sin Supabase no muestra:
 
