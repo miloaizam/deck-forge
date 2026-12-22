@@ -56,8 +56,8 @@ export const TEXT_FIELD =
   "border-line bg-panel text-ink placeholder:text-muted focus-visible:outline-brand-500 rounded-chip h-11 w-full border px-3 text-sm";
 
 /**
- * El nombre de la baraja en /constructor: la misma caja del buscador, mas cuadrada y
- * mas alta, que es lo primero del panel y conviene que pese.
+ * El nombre de la baraja en /constructor: la misma caja del buscador, mas alta,
+ * que es lo primero del panel y conviene que pese.
  *
  * El fondo lo pone quien lo usa: en el panel de escritorio va `bg-surface`
  * sobre el panel, y en la hoja del movil se queda con el `bg-panel` de aqui
@@ -68,7 +68,7 @@ export const TEXT_FIELD =
  * aplasta los items que pueden encogerse. El campo pasaba de 48px a 20 en
  * cuanto se empezaba a armar la baraja, que es justo cuando se usa.
  */
-export const DECK_NAME_FIELD = cn(TEXT_FIELD, "h-12 shrink-0 rounded-md text-[15px]");
+export const DECK_NAME_FIELD = cn(TEXT_FIELD, "h-12 shrink-0 text-[15px]");
 
 /**
  * La descripcion de la baraja: la misma caja del nombre, de dos lineas y con
@@ -81,7 +81,7 @@ export const DECK_NAME_FIELD = cn(TEXT_FIELD, "h-12 shrink-0 rounded-md text-[15
  */
 export const DECK_NOTE_FIELD = cn(
   DECK_NAME_FIELD,
-  "h-auto shrink-0 resize-none rounded-md py-2.5 leading-snug",
+  "h-auto shrink-0 resize-none py-2.5 leading-snug",
 );
 
 /**
@@ -257,7 +257,7 @@ export const TARJETA_ENLACE =
  * mesa), con la portada a la izquierda (`PORTADA_BARAJA`). `@container`: lo
  * de adentro se acomoda al ancho de la tarjeta.
  */
-export const TARJETA_BARAJA = `aparece border-line bg-panel rounded-panel @container flex gap-3 border p-3.5 ${TARJETA_ENLACE}`;
+export const TARJETA_BARAJA = `aparece border-line bg-panel rounded-panel @container isolate flex gap-3 border p-3.5 ${TARJETA_ENLACE}`;
 
 /** El titulo de una tarjeta enlace, estirado sobre toda ella. */
 export const ENLACE_TARJETA =

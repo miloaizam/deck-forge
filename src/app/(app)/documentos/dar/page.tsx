@@ -50,7 +50,7 @@ export default async function DarPage() {
   ];
 
   return (
-    <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-10 sm:px-6">
+    <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 pt-7 pb-10 sm:px-6">
       <DocumentHeader
         doc={DOCUMENTOS.dar}
         titulo={DAR.titulo}

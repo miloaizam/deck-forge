@@ -92,7 +92,7 @@ function SinBarajas({ className }: { className?: string }) {
       titulo="Todavía no tienes barajas."
       texto={
         NUBE_ACTIVA
-          ? "Las barajas que armes se guardan en este navegador y, si entras con tu cuenta, también en la nube, para tenerlas en cualquier equipo."
+          ? "Las barajas que armes se guardan en este navegador. Con tu cuenta, además las tienes en cualquier equipo."
           : "Las barajas que armes se guardan en este navegador."
       }
       className={className}

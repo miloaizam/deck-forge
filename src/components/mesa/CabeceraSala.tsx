@@ -33,8 +33,11 @@ export function CabeceraSala({
   children,
 }: CabeceraSalaProps) {
   return (
-    <header className="sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-x-6">
-      <p className="eyebrow mb-3 sm:col-start-1 sm:row-start-1">
+    <header
+      data-cabecera-acciones
+      className="sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-x-6"
+    >
+      <p className="eyebrow mb-2 sm:col-start-1 sm:row-start-1">
         <Link href="/mesa/" className="hover:text-ink">
           Mesa
         </Link>

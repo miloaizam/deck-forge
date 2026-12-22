@@ -88,12 +88,12 @@ export function LobbyMesa({ codigoInicial }: { codigoInicial: string | null }) {
   return (
     <section aria-labelledby="mesa-titulo" className="flex flex-col">
       {/* La cabecera de las demas paginas (Mis barajas, la Comunidad…). */}
-      <div className="mb-10">
-        <p className="eyebrow mb-3">Mesa</p>
+      <div className="mb-6">
+        <p className="eyebrow mb-2">Mesa</p>
         <h1 id="mesa-titulo" className={TITULO_PAGINA}>
           Salas de juego
         </h1>
-        <p className="text-muted mt-3 leading-relaxed">
+        <p className="text-muted mt-2 leading-relaxed">
           Crea una sala y comparte su código, o únete a la de otra persona.
         </p>
       </div>

@@ -30,15 +30,15 @@ export default async function EdicionPage({ params }: PageProps<"/catalogo/[edic
   const { inicial, total, facets } = await getCatalogPage(edicion);
 
   return (
-    <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-10 sm:px-6">
-      <p className="eyebrow mb-3">Catálogo</p>
+    <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 pt-7 pb-10 sm:px-6">
+      <p className="eyebrow mb-2">Catálogo</p>
       <h1 className={TITULO_PAGINA}>{ed.titulo}</h1>
-      <p className="text-muted mt-3 leading-relaxed">
+      <p className="text-muted mt-2 leading-relaxed">
         {ed.titulo} tiene {total} cartas. Busca por nombre o texto de habilidad, o utiliza
         los filtros para una mejor búsqueda.
       </p>
 
-      <div className="mt-10">
+      <div className="mt-6">
         <CatalogView inicial={inicial} total={total} facets={facets} edicion={edicion} />
       </div>
     </main>

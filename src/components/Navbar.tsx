@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import {
   FileText,
   Layers,
@@ -87,8 +87,24 @@ const LINK = `inline-flex h-11 items-center gap-1.5 whitespace-nowrap rounded-ch
  */
 const TRANSICION = ["pagina"];
 
+/**
+ * De que seccion es la baraja abierta en `/baraja`: propia (`?m=`) o de la
+ * Comunidad (`?p=`). Una compartida por enlace no es de ninguna. Es una hoja
+ * que no pinta nada, para que el `<Suspense>` que pide `useSearchParams` no se
+ * lleve la navbar del HTML.
+ */
+function SeccionDeBaraja({ onSeccion }: { onSeccion: (href: string | null) => void }) {
+  const params = useSearchParams();
+  const seccion = params.has("m") ? "/barajas" : params.has("p") ? "/comunidad" : null;
+  useEffect(() => onSeccion(seccion), [seccion, onSeccion]);
+  return null;
+}
+
 export function Navbar() {
-  const pathname = usePathname();
+  const ruta = usePathname();
+  const [seccion, setSeccion] = useState<string | null>(null);
+  const enBaraja = isActive(ruta, "/baraja");
+  const pathname = (enBaraja && seccion) || ruta;
   const [open, setOpen] = useState(false);
   // Sin cuenta, el constructor, Mis barajas y la coleccion no se ofrecen: los
   // piden (`RequiereCuenta`). Se entra desde el icono de la cuenta.
@@ -110,6 +126,11 @@ export function Navbar() {
     // Con nombre propio en las View Transitions: queda quieta y por encima del
     // contenido que se funde al cambiar de pagina (globals.css).
     <header className="border-line bg-bg/85 sticky top-0 z-30 border-b backdrop-blur [view-transition-name:navbar]">
+      {enBaraja && (
+        <Suspense fallback={null}>
+          <SeccionDeBaraja onSeccion={setSeccion} />
+        </Suspense>
+      )}
       <nav
         aria-label="Principal"
         className="mx-auto flex max-w-[1480px] items-center gap-2 px-4 py-3 sm:px-6"

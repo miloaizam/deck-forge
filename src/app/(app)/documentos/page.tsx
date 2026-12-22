@@ -22,18 +22,18 @@ export default function DocumentosPage() {
   ).length;
 
   return (
-    <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-10 sm:px-6">
-      <p className="eyebrow mb-3">Documentos</p>
+    <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 pt-7 pb-10 sm:px-6">
+      <p className="eyebrow mb-2">Documentos</p>
       <h1 className={TITULO_PAGINA}>Reglas del formato</h1>
-      <p className="text-muted mt-3 leading-relaxed">
+      <p className="text-muted mt-2 leading-relaxed">
         Léelos aquí o descárgalos en PDF. El DAR y la Fe de Erratas valen para los tres
         formatos; cada uno tiene su Banlist.
       </p>
 
-      {/* Una sobre otra hasta xl, y de a tres desde ahi, todas del mismo
-          ancho: arriba la Banlist de cada formato y debajo el DAR y la Fe de
-          Erratas, que valen para los tres. */}
-      <div className="mt-10 grid gap-5 xl:grid-cols-3">
+      {/* Una sobre otra hasta xl. Desde ahi, arriba la Banlist de cada formato
+          y debajo, a media pagina, el DAR y la Fe de Erratas, que valen para
+          los tres: a tercios dejaban un hueco. */}
+      <div className="mt-6 grid gap-5 xl:grid-cols-3">
         <Tarjeta
           doc={DOCUMENTOS.banlist}
           icono={<Ban size={20} aria-hidden="true" />}
@@ -67,6 +67,8 @@ export default function DocumentosPage() {
             [BANLISTS.infanteria.errantes?.length ?? 0, "Errantes"],
           ]}
         />
+      </div>
+      <div className="mt-5 grid gap-5 xl:grid-cols-2">
         <Tarjeta
           doc={DOCUMENTOS.dar}
           icono={<BookOpenText size={20} aria-hidden="true" />}
@@ -134,9 +136,9 @@ function Tarjeta({
           </Link>
         </h2>
       </div>
-      {/* Dos lineas en todas: el texto se escribe para que quepa, y el alto
-          fijo deja las cifras y los botones a la misma altura en cada fila. */}
-      <p className="text-muted mt-3 min-h-[3.25rem] leading-relaxed">{descripcion}</p>
+      {/* El texto se escribe para medir lo mismo en toda la fila: asi las
+          cifras quedan a la misma altura. */}
+      <p className="text-muted mt-3 leading-relaxed">{descripcion}</p>
 
       <dl className="mt-5 grid grid-cols-3 gap-2">
         {cifras.map(([n, texto]) => (

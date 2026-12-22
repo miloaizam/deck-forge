@@ -44,7 +44,7 @@ export default function FeDeErratasPage() {
   ).filter(([, l]) => l.length > 0);
 
   return (
-    <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-10 sm:px-6">
+    <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 pt-7 pb-10 sm:px-6">
       <DocumentHeader
         doc={DOCUMENTOS.feDeErratas}
         titulo="Fe de Erratas"

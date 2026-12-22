@@ -10,10 +10,10 @@ export const metadata: Metadata = {
 
 export default function ComunidadPage() {
   return (
-    <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-10 sm:px-6">
-      <p className="eyebrow mb-3">Comunidad</p>
+    <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 pt-7 pb-10 sm:px-6">
+      <p className="eyebrow mb-2">Comunidad</p>
       <h1 className={TITULO_PAGINA}>Barajas públicas</h1>
-      <p className="text-muted mt-3 leading-relaxed">
+      <p className="text-muted mt-2 leading-relaxed">
         Las barajas publicadas por otros jugadores. Si tienes cuenta puedes copiarlas y
         darles like para que suban en la clasificación.
       </p>

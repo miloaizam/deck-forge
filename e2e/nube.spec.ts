@@ -277,6 +277,10 @@ test.describe("con la nube encendida", () => {
     await conSesion(page, USUARIO_A);
 
     await page.goto(`/baraja/?m=${deck.id}`);
+    // En el telefono el enlace esta en el HTML aunque el menu siga cerrado.
+    await expect(page.locator('nav [aria-current="page"]').first()).toHaveText(
+      "Mis barajas",
+    );
     await page.getByRole("button", { name: /^Visibilidad de la baraja/ }).click();
     await page.getByRole("option", { name: "Pública" }).click();
     await page.getByLabel("Alias", { exact: true }).fill("Milo_ñandú");
@@ -729,7 +733,7 @@ test.describe("con la nube encendida", () => {
       ["/barajas/", "ver tus barajas"],
       ["/coleccion/", "llevar tu colección"],
       [`/baraja/?m=${deck.id}`, "ver tus barajas"],
-      ["/cuenta/", "guardar tus barajas en la nube"],
+      ["/cuenta/", "tener tus barajas en cualquier equipo"],
     ]) {
       await page.goto(ruta);
       await expect(

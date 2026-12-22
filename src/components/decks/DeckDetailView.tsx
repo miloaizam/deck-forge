@@ -26,6 +26,7 @@ import { DeckDetailSkeleton } from "../Skeleton";
 import { toast } from "../toast";
 import { copyPublicLink, copyShareLink } from "./actions";
 import { DeckIssues } from "./DeckIssues";
+import { FondoPortada } from "./FondoPortada";
 import { registrarCopia } from "../nube/comunidad-api";
 import { PublicaAcciones, usePublica } from "../nube/PublicaAcciones";
 import { PublicarControl } from "../nube/PublicarControl";
@@ -36,7 +37,13 @@ import { useDecks, useHydrated } from "./use-decks";
 import { useSharedCode } from "./use-shared-code";
 import { agruparImpresiones } from "@/lib/card-order";
 import { claveAfinidad, etiquetaAfinidad } from "@/lib/comunidad";
-import { deckTitle, duplicateDeck, newDeckId, setCover } from "@/lib/deck";
+import {
+  cartaDePortada,
+  deckTitle,
+  duplicateDeck,
+  newDeckId,
+  setCover,
+} from "@/lib/deck";
 import { decodeDeck } from "@/lib/deck-code";
 import {
   indiceDe,
@@ -217,6 +224,7 @@ function DeckDetail({ deFormato }: DeckDetailViewProps) {
 
   const res = resolveDeck(deck, index);
   const stats = deckStats(res);
+  const portada = cartaDePortada(deck, index.porId);
   const issues = validateDeck(deck, index);
   const legal = isLegal(issues);
   const compartido = Boolean(d) || publica !== null;
@@ -238,8 +246,19 @@ function DeckDetail({ deFormato }: DeckDetailViewProps) {
           // Una grilla desde `sm`: los botones a la altura del titulo y lo
           // de la Comunidad (enlace, likes, copias) a la del subtitulo. El
           // orden del DOM es el del telefono, donde va todo en una columna.
-          <header className="sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-x-6">
-            <p className="eyebrow mb-3 sm:col-start-1 sm:row-start-1">
+          <header
+            data-cabecera-acciones
+            className="relative z-10 sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-x-6"
+          >
+            {/* El `z-10` de la cabecera deja el menu de visibilidad sobre las
+                cartas; sin el, el fondo la aislaba por debajo. */}
+            {portada && (
+              <FondoPortada
+                src={portada.thumb}
+                className="-inset-x-4 -top-7 -bottom-6 mask-x-from-90% mask-b-from-40% sm:-inset-x-6"
+              />
+            )}
+            <p className="eyebrow mb-2 sm:col-start-1 sm:row-start-1">
               {deLaComunidad ? (
                 <Link href="/comunidad" className="hover:text-ink">
                   Comunidad

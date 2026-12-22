@@ -26,7 +26,7 @@ export default async function Home() {
     // cinta cambia de sitio con `order`: en el telefono va entre el texto y
     // los botones, para que se vea sin bajar; desde `md`, al pie, a todo el
     // ancho, y el resto queda centrado en lo que sobra.
-    <main className="bg-forge relative flex flex-1 flex-col items-center overflow-hidden pt-20 pb-12 md:pb-8">
+    <main className="bg-forge relative flex flex-1 flex-col items-center overflow-hidden pt-14 pb-12 md:pb-6">
       {/* La portada no lleva navbar, asi que el control de tema va esquinado
           arriba a la derecha. */}
       <div className="absolute top-5 right-5 z-10">
@@ -41,7 +41,7 @@ export default async function Home() {
       />
 
       <div className="relative order-1 w-full max-w-[1040px] px-6 text-center md:mt-auto">
-        <div className="border-line bg-accent-soft shadow-glow rounded-app mx-auto mb-10 flex size-24 items-center justify-center border">
+        <div className="border-line bg-accent-soft shadow-glow rounded-app mx-auto mb-7 flex size-24 items-center justify-center border">
           {/* El isotipo blanco desaparece sobre el marco claro, asi que cada
               tema usa su version. Lo conmuta el CSS, igual que el resto. */}
           <Image
@@ -103,7 +103,7 @@ export default async function Home() {
 
       {/* En el HTML va al final, tras los botones: con el teclado se llega
           primero a «Entrar a la forja» y despues a las doce cartas. */}
-      <div className="relative order-2 mt-10 w-full md:order-4 md:mt-12">
+      <div className="relative order-2 mt-10 w-full md:order-4 md:mt-8">
         <CintaCartas fijas={fijas} />
       </div>
     </main>

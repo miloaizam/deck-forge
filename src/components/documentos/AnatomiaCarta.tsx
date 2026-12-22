@@ -39,7 +39,7 @@ export function AnatomiaCarta({ carta }: { carta: CartaDoc }) {
             key={p.letra}
             aria-hidden="true"
             style={{ left: `${p.x}%`, top: `${p.y}%` }}
-            className="bg-brand-600 ring-bg absolute flex size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[12px] font-bold text-white shadow-lg ring-2"
+            className="bg-brand-600 ring-bg shadow-carta absolute flex size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[12px] font-bold text-white ring-2"
           >
             {p.letra}
           </span>

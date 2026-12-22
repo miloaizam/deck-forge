@@ -7,6 +7,7 @@ import { MAX_COPIAS_COLECCION, porTipo, type Coleccion } from "@/lib/coleccion";
 import { editionTitle, origenTitle } from "@/lib/editions";
 import type { Card } from "@/lib/types";
 import {
+  CARD_RATIO,
   BLOQUEADO,
   BOTON_ICONO_LIBRE_COMPACTO,
   BOTON_SECUNDARIO,
@@ -107,9 +108,10 @@ export function ColeccionLista({
                       if (el?.complete && el.naturalWidth) el.dataset.cargada = "";
                     }}
                     className={cn(
-                      "imagen-carga rounded-mini w-9 shrink-0",
+                      "imagen-carga border-line rounded-mini w-9 shrink-0 border",
                       vista === "faltan" && "opacity-60 grayscale",
                     )}
+                    style={{ aspectRatio: CARD_RATIO }}
                   />
                   {/* Edicion y frecuencia, sin el codigo: el jugador busca la
                       carta por su nombre y su edicion, no por su numero. */}

@@ -144,7 +144,7 @@ function Fila({
           style={{ aspectRatio: CARD_RATIO }}
         />
         <span className="min-w-0 flex-1">
-          <span className="text-ink group-hover:text-accent block truncate text-[13px] leading-tight transition-colors">
+          <span className="text-ink group-hover:text-accent line-clamp-2 text-[13px] leading-tight transition-colors">
             {entry.card.nombre}
           </span>
           <span className="text-muted block truncate text-[11px]">

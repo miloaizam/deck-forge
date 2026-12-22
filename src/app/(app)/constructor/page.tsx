@@ -21,15 +21,14 @@ export default async function ConstructorPage() {
 
   return (
     // pb-24 bajo lg para que la barra fija de la baraja no tape la ultima fila.
-    <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 pt-10 pb-24 sm:px-6 lg:pb-10">
-      <p className="eyebrow mb-3">Mis barajas</p>
+    <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 pt-7 pb-24 sm:px-6 lg:pb-10">
+      <p className="eyebrow mb-2">Mis barajas</p>
       <h1 className={TITULO_PAGINA}>Arma tu baraja</h1>
-      <p className="text-muted mt-3 leading-relaxed">
-        Arma tu baraja del formato Escuelas Elementales. Al guardarla queda en Mis
-        barajas.
+      <p className="text-muted mt-2 leading-relaxed">
+        Elige el formato, agrega cartas y guárdala: queda en Mis barajas.
       </p>
 
-      <div className="mt-10">
+      <div className="mt-6">
         <RequiereCuenta
           para="armar tus barajas"
           esqueleto={<CardGridSkeleton variante="constructor" />}

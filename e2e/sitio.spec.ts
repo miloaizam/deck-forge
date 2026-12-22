@@ -507,6 +507,10 @@ test.describe("formatos", () => {
       pila("Ver Traer el Horror · 2 copias").getByText("Baneada"),
     ).toBeVisible();
     await expect(pila("Ver Lararium · 3 copias").locator(".marca")).toHaveCount(0);
+    // Los avisos iguales van en una sola linea que nombra las cartas.
+    await expect(
+      page.getByText(/^Únicas con más de 1 copia: Shingas \(3\), /),
+    ).toBeVisible();
   });
 
   test("cada Banlist se abre desde Documentos", async ({ page }) => {

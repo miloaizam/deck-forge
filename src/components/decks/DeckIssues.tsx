@@ -1,6 +1,6 @@
 import { Ban, CircleCheck, Info, TriangleAlert } from "lucide-react";
 
-import { DECK_TOTAL, isLegal, type DeckIssue } from "@/lib/deck-rules";
+import { agruparIssues, DECK_TOTAL, isLegal, type DeckIssue } from "@/lib/deck-rules";
 import { DESCRIPCION_FORMATO, NOMBRE_FORMATO } from "@/lib/formatos";
 import type { Formato } from "@/lib/types";
 import { PASTILLA } from "@/lib/ui";
@@ -29,8 +29,9 @@ const GRAVES = new Set<DeckIssue["code"]>(["carta-prohibida", "carta-fuera-de-fo
  * con el mismo color: rojo lo que la saca del formato (una baneada), ambar lo
  * que todavia falta, y una guia neutra mientras la baraja esta vacia —una lista
  * de cuatro errores a quien todavia no hizo nada es un reto, no una ayuda—.
- * Caja, barra, titulo y lista van del mismo tono. El color nunca va solo: el
- * titulo lleva su icono y cada linea dice con palabras que falta.
+ * Caja, barra, titulo y puntos van del mismo tono; la lista se lee en `ink`,
+ * que entera de color era un bloque. El color nunca va solo: el titulo lleva
+ * su icono y cada linea dice con palabras que falta.
  */
 export function DeckIssues({
   issues,
@@ -41,8 +42,9 @@ export function DeckIssues({
   className,
 }: DeckIssuesProps) {
   const legal = isLegal(issues);
-  const errores = issues.filter((i) => i.gravedad === "error");
-  const avisos = issues.filter((i) => i.gravedad === "aviso");
+  const lineas = agruparIssues(issues);
+  const errores = lineas.filter((i) => i.gravedad === "error");
+  const avisos = lineas.filter((i) => i.gravedad === "aviso");
   const grave = errores.some((i) => GRAVES.has(i.code));
   const pct = Math.min(100, Math.round((total / DECK_TOTAL) * 100));
 
@@ -129,9 +131,7 @@ export function DeckIssues({
         (errores.length > 0 || avisos.length > 0) && (
           // Una lista de verdad, con su punto del color de la caja: el icono
           // ya va en el titulo y repetirlo en cada linea era ruido.
-          <ul
-            className={cn("flex flex-col gap-1.5 text-[13px] leading-snug", COLOR.texto)}
-          >
+          <ul className="text-ink flex flex-col gap-1.5 text-[13px] leading-snug">
             {[
               // Lo que saca la baraja del formato va primero.
               ...errores.filter((i) => GRAVES.has(i.code)),

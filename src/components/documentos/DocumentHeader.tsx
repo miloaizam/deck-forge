@@ -26,13 +26,13 @@ export function DocumentHeader({
     <header>
       {/* El eyebrow es la vuelta, como en el detalle de una baraja: un enlace
           «‹ Documentos» encima repetia la misma palabra. */}
-      <p className="eyebrow mb-3">
+      <p className="eyebrow mb-2">
         <Link href="/documentos" className="hover:text-ink">
           Documentos
         </Link>
       </p>
       <h1 className={TITULO_PAGINA}>{titulo}</h1>
-      <p className="text-muted mt-3 leading-relaxed">{bajada}</p>
+      <p className="text-muted mt-2 leading-relaxed">{bajada}</p>
       <p className="text-muted mt-2 text-[13px] leading-relaxed">{origen}</p>
       <DocumentActions doc={doc} nombre={titulo} peso={peso} className="mt-5" />
       {children}

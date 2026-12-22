@@ -10,10 +10,10 @@ export const metadata: Metadata = {
 
 export default function NovedadesPage() {
   return (
-    <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-10 sm:px-6">
-      <p className="eyebrow mb-3">Novedades</p>
+    <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 pt-7 pb-10 sm:px-6">
+      <p className="eyebrow mb-2">Novedades</p>
       <h1 className={TITULO_PAGINA}>Lo nuevo en DeckForge</h1>
-      <p className="text-muted mt-3 leading-relaxed">
+      <p className="text-muted mt-2 leading-relaxed">
         Los cambios importantes de DeckForge para que estés siempre al día.
       </p>
 

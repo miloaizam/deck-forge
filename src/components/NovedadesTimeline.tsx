@@ -91,7 +91,7 @@ export function NovedadesTimeline() {
   }, [ir]);
 
   return (
-    <div className="mt-10 lg:grid lg:grid-cols-[minmax(0,760px)_14rem] lg:items-start lg:gap-12">
+    <div className="mt-6 lg:grid lg:grid-cols-[minmax(0,760px)_14rem] lg:items-start lg:gap-12">
       <div>
         {/* La linea es el borde izquierdo de la lista; cada fecha lleva un punto
           encima de ella. El primero, el mas reciente, es el unico con brillo. */}

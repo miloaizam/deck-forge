@@ -15,6 +15,7 @@ import {
 } from "./deck";
 import {
   admite,
+  agruparIssues,
   affinityLabel,
   buildCardIndex,
   canAdd,
@@ -724,4 +725,24 @@ test("la portada por defecto es el Aliado con mas copias, no los Oros", () => {
     "t-1",
   );
   assert.equal(portadaPorDefecto([], tipoDe), null);
+});
+
+test("los avisos iguales de cartas distintas se juntan en una linea", () => {
+  const unica = (carta: string) => ({
+    code: "copias-unica" as const,
+    gravedad: "error" as const,
+    mensaje: `${carta} es Única`,
+    grupo: { titulo: "Únicas con más de 1 copia", carta: `${carta} (2)` },
+  });
+  const suelto = {
+    code: "sin-nombre" as const,
+    gravedad: "aviso" as const,
+    mensaje: "Ponle un nombre.",
+  };
+  assert.deepEqual(
+    agruparIssues([unica("Karna"), suelto, unica("Shingas")]).map((i) => i.mensaje),
+    ["Únicas con más de 1 copia: Karna (2), Shingas (2).", "Ponle un nombre."],
+  );
+  // Una sola conserva su frase.
+  assert.deepEqual(agruparIssues([unica("Karna")]), [unica("Karna")]);
 });

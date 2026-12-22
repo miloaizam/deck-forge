@@ -14,15 +14,15 @@ export const metadata: Metadata = {
 
 export default function CuentaPage() {
   return (
-    <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-10 sm:px-6">
-      <p className="eyebrow mb-3">Tu cuenta</p>
+    <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 pt-7 pb-10 sm:px-6">
+      <p className="eyebrow mb-2">Tu cuenta</p>
       <h1 className={TITULO_PAGINA}>Perfil y datos guardados</h1>
-      <p className="text-muted mt-3 leading-relaxed">
+      <p className="text-muted mt-2 leading-relaxed">
         Tu alias, tu foto, y tus barajas y tu colección en cualquier dispositivo.
       </p>
-      <div className="mt-8">
+      <div className="mt-6">
         <RequiereCuenta
-          para="guardar tus barajas en la nube"
+          para="tener tus barajas en cualquier equipo"
           esqueleto={<CuentaEsqueleto />}
         >
           <CuentaView />

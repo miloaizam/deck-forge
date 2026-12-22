@@ -14,6 +14,7 @@ import {
   CloudOff,
 } from "lucide-react";
 
+import { FondoPortada } from "../decks/FondoPortada";
 import { Vacio } from "../Vacio";
 import { marcarCargada } from "../CardTile";
 import { BotonesFiltro } from "../Filters";
@@ -235,7 +236,7 @@ export function ComunidadView() {
   };
 
   return (
-    <div className="mt-10 flex flex-col gap-5">
+    <div className="mt-6 flex flex-col gap-5">
       {/* La misma fila que el buscador del catalogo (Filters.tsx): el campo
           llena lo que dejan los botones hasta 20rem (el ancho del constructor);
           dentro va el orden por nombre (A-Z, Z-A), que manda sobre el de abajo. */}
@@ -392,6 +393,7 @@ export function ComunidadView() {
                   // barajas (92 px de ancho, 64 en una tarjeta angosta).
                   className={TARJETA_BARAJA}
                 >
+                  {portada && <FondoPortada src={portada.thumb} />}
                   {portada ? (
                     <Image
                       src={portada.thumb}

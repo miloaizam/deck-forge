@@ -147,7 +147,8 @@ Las cifras de contadores y tablas van siempre con `tabular-nums`.
 - **La cabecera de cada página**: el eyebrow dice el nombre del enlace de la
   navbar que lleva a esa vista, también en sus subpáginas. El `h1` dice otra
   cosa, sin repetir la palabra («Catálogo» / «Todas las cartas»). El
-  subtítulo va en una sola línea en escritorio.
+  subtítulo va en una sola línea en escritorio. Va apretada, para que el
+  contenido se vea sin bajar: 28 px sobre el eyebrow y 24 bajo el subtítulo.
 - La mesa es solo para escritorio: bajo 1024 px lo dice y no carga. En
   partida, la barra (turno, acciones, marcador y menú «Partida») queda fija
   bajo la navbar y la mano propia, fija al pie; el tablero pasa por detrás.
@@ -261,8 +262,8 @@ Un botón de icono lleva **`aria-label` y `title`**. Un botón con texto
 | Panel | `PANEL` | tarjetas de análisis y de documento, cajas de Cuenta, panel del constructor |
 | Tarjeta | `TARJETA` | novedades, erratas, casos del DAR |
 | Tarjeta enlace | `TARJETA_ENLACE` + un título con `::after` que la cubre; lo que se pulsa aparte va con `relative z-10` | tarjetas de baraja, tarjetas de `/documentos` |
-| Tarjeta de baraja | `TARJETA_BARAJA`, `ENLACE_TARJETA` (toda la tarjeta es un enlace) y `PORTADA_BARAJA` | Mis barajas, Comunidad, elegir baraja en la mesa |
-| Estado de baraja | `DeckIssues` | caja, barra, título y lista en **un solo tono** |
+| Tarjeta de baraja | `TARJETA_BARAJA`, `ENLACE_TARJETA` (toda la tarjeta es un enlace) y `PORTADA_BARAJA` | Mis barajas, Comunidad, elegir baraja en la mesa; detrás, su arte difuminado (`FondoPortada`), igual que en la cabecera de `/baraja` |
+| Estado de baraja | `DeckIssues` | caja, barra, título y puntos en **un solo tono**, la lista en `ink`; los avisos iguales van en una línea (`agruparIssues`) |
 | Aviso en línea | `AVISO_EN_LINEA` | algo que espera una decisión (borrador) |
 | Error en línea | `AVISO_ERROR` + `CircleAlert` de 14 | un error con `role="alert"` junto a lo que falló (alias, inicio de sesión) |
 | Aviso flotante | `toast()` → `Toaster` | filete e icono del tono, barra de tiempo; se detiene con el cursor |

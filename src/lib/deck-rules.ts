@@ -526,6 +526,29 @@ export interface DeckIssue {
   mensaje: string;
   /** A que carta apunta, para resaltar su fila en el panel. */
   identidad?: string;
+  /** Para juntar los avisos que solo cambian de carta (`agruparIssues`). */
+  grupo?: { titulo: string; carta: string };
+}
+
+/**
+ * Los avisos que dicen lo mismo de cartas distintas, en uno que las nombra:
+ * trece «X es Única…» seguidos no se leian. Uno solo conserva su frase.
+ */
+export function agruparIssues(issues: DeckIssue[]): DeckIssue[] {
+  const cartas = new Map<string, string[]>();
+  for (const { grupo } of issues) {
+    if (!grupo) continue;
+    cartas.set(grupo.titulo, [...(cartas.get(grupo.titulo) ?? []), grupo.carta]);
+  }
+  const vistos = new Set<string>();
+  return issues.flatMap((i) => {
+    const titulo = i.grupo?.titulo;
+    const nombres = titulo ? (cartas.get(titulo) ?? []) : [];
+    if (!titulo || nombres.length < 2) return [i];
+    if (vistos.has(titulo)) return [];
+    vistos.add(titulo);
+    return [{ ...i, mensaje: `${titulo}: ${nombres.join(", ")}.` }];
+  });
 }
 
 /**
@@ -570,6 +593,10 @@ function mensajeDeCopias(
           ? `${card.nombre} es Única: la baraja ya lleva su única copia.`
           : `${card.nombre} es Única: se admite 1 copia y la baraja lleva ${copias}.`,
       identidad: card.identidad,
+      grupo: {
+        titulo: "Únicas con más de 1 copia",
+        carta: `${card.nombre} (${copias})`,
+      },
     };
   }
   return {
@@ -580,6 +607,10 @@ function mensajeDeCopias(
         ? `La baraja ya lleva ${copias} copias de ${card.nombre}, el máximo permitido.`
         : `La baraja lleva ${copias} copias de ${card.nombre} y el máximo es ${MAX_COPIAS}.`,
     identidad: card.identidad,
+    grupo: {
+      titulo: `Cartas con más de ${MAX_COPIAS} copias`,
+      carta: `${card.nombre} (${copias})`,
+    },
   };
 }
 
@@ -706,6 +737,10 @@ export function validateDeck(deck: Deck, index: CardIndex): DeckIssue[] {
         gravedad: "error",
         mensaje: `${card.nombre} está baneada en la Banlist ${NOMBRE_FORMATO[index.formato]}.`,
         identidad: card.identidad,
+        grupo: {
+          titulo: `Baneadas en la Banlist ${NOMBRE_FORMATO[index.formato]}`,
+          carta: card.nombre,
+        },
       });
     } else if (card.fueraDeFormato) {
       issues.push({
@@ -713,6 +748,13 @@ export function validateDeck(deck: Deck, index: CardIndex): DeckIssue[] {
         gravedad: "error",
         mensaje: mensajeFueraDeFormato(card, index.formato),
         identidad: card.identidad,
+        grupo: {
+          titulo:
+            card.fueraDeFormato === "frecuencia"
+              ? `Sin impresión ${FRECUENCIAS_EN_PALABRAS[index.formato]}, no entran en ${NOMBRE_FORMATO[index.formato]}`
+              : `De fuera del bloque, la Banlist ${NOMBRE_FORMATO[index.formato]} no las admite`,
+          carta: card.nombre,
+        },
       });
     } else if (card.legalidad === "restringida") {
       issues.push({
@@ -720,6 +762,7 @@ export function validateDeck(deck: Deck, index: CardIndex): DeckIssue[] {
         gravedad: "aviso",
         mensaje: `${card.nombre} está restringida en el formato.`,
         identidad: card.identidad,
+        grupo: { titulo: "Restringidas en el formato", carta: card.nombre },
       });
     }
   }

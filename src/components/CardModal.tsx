@@ -377,7 +377,7 @@ function Impresiones({
   return (
     <div className="mt-4">
       <p className={ROTULO}>Impresiones ({impresiones.length})</p>
-      <ul className="scrollbar-slim mt-1 flex gap-2 overflow-x-auto p-1 pb-2">
+      <ul className="scrollbar-slim mt-1 flex gap-3 overflow-x-auto p-1 pb-2">
         {impresiones.map((c) => {
           const elegida = c.id === actual.id;
           const enBaraja = copiasDe?.(c.id) ?? 0;
@@ -393,10 +393,10 @@ function Impresiones({
                 aria-label={`${etiqueta} (${c.frecuencia})${enBaraja ? `, ${enBaraja} ${enDestino}` : ""}`}
                 title={etiqueta}
                 className={cn(
-                  "rounded-mini focus-visible:outline-brand-500 block overflow-hidden border-2 transition-colors",
+                  "rounded-mini focus-visible:outline-brand-500 hover:outline-brand-500 block overflow-hidden outline-2 outline-offset-2 transition-[outline-color,opacity]",
                   elegida
-                    ? "border-brand-500"
-                    : "hover:outline-brand-500 border-transparent opacity-80 hover:opacity-100 hover:outline-2 hover:outline-offset-2",
+                    ? "outline-brand-500"
+                    : "opacity-80 outline-transparent hover:opacity-100",
                 )}
               >
                 <Image

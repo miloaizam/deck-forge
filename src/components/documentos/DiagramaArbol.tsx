@@ -45,7 +45,7 @@ export function DiagramaArbol() {
         tabIndex={0}
         role="region"
         aria-label="Árbol de resolución de habilidades"
-        className="bg-surface border-line rounded-panel overflow-x-auto border p-3 sm:p-4"
+        className="bg-surface border-line rounded-panel overflow-x-auto border p-4 sm:p-5"
       >
         <svg
           viewBox="0 0 680 290"

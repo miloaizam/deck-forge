@@ -140,7 +140,7 @@ export function CintaCartas({ fijas }: { fijas: CartaCinta[] }) {
             <img
               src={conImagenes ? c.thumb : undefined}
               srcSet={conImagenes ? `${c.thumb} 200w, ${c.imagen} 420w` : undefined}
-              sizes="(min-width: 768px) 150px, 112px"
+              sizes="(min-width: 768px) 170px, 128px"
               alt={c.nombre}
               loading="lazy"
               decoding="async"
@@ -154,7 +154,7 @@ export function CintaCartas({ fijas }: { fijas: CartaCinta[] }) {
               }}
               style={{ aspectRatio: CARD_RATIO }}
               // Sin `src`, el navegador pintaria el `alt` como texto.
-              className="imagen-carga block w-28 text-transparent md:w-[150px]"
+              className="imagen-carga block w-32 text-transparent md:w-[170px]"
             />
           </Link>
         </li>

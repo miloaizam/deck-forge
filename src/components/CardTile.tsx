@@ -50,7 +50,7 @@ export function CardTile({
     // otro <button>. Mismo apano que en Select.tsx con el boton de limpiar.
     <div
       className={cn(
-        "group border-line bg-panel relative overflow-hidden border",
+        "group border-line bg-panel relative flex h-full flex-col overflow-hidden border",
         CONTORNO_CARTA,
       )}
     >
@@ -60,7 +60,7 @@ export function CardTile({
         // Sin aria-label: el nombre accesible es el texto que se ve (nombre y
         // tipo), con la accion delante en sr-only (WCAG 2.5.3). Por eso la
         // imagen va con alt vacio: repetiria el nombre.
-        className="focus-visible:outline-brand-500 block w-full text-left"
+        className="focus-visible:outline-brand-500 flex w-full flex-1 flex-col text-left"
       >
         <span className="sr-only">Ver detalle de </span>
         <span className="relative block">
@@ -102,7 +102,7 @@ export function CardTile({
           )}
         </span>
         <span className="block px-2.5 py-2">
-          <span className="text-ink group-hover:text-accent block truncate text-[13px] leading-tight font-medium transition-colors">
+          <span className="text-ink group-hover:text-accent line-clamp-2 text-[13px] leading-tight font-medium transition-colors">
             {card.nombre}
           </span>
           <span className="text-muted mt-0.5 block truncate text-[11px]">
@@ -138,8 +138,9 @@ export function CardTile({
           <span
             aria-live="polite"
             className={cn(
-              "text-[15px] tabular-nums",
-              copies > 0 ? "text-accent font-bold" : "text-muted/50",
+              "text-accent text-[15px] font-bold tabular-nums",
+              // Un «0» en cada carta era ruido: solo lo oye el lector.
+              copies === 0 && "sr-only",
             )}
           >
             {copies}

@@ -13,14 +13,14 @@ export const metadata: Metadata = {
 
 export default function ColeccionPage() {
   return (
-    <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-10 sm:px-6">
-      <p className="eyebrow mb-3">Colección</p>
+    <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 pt-7 pb-10 sm:px-6">
+      <p className="eyebrow mb-2">Colección</p>
       <h1 className={TITULO_PAGINA}>Tus cartas</h1>
-      <p className="text-muted mt-3 leading-relaxed">
+      <p className="text-muted mt-2 leading-relaxed">
         Las cartas que tienes y las que te faltan para conseguir tu colección soñada.
       </p>
 
-      <div className="mt-10">
+      <div className="mt-6">
         {/* Una coleccion compartida (`#c=`) se abre sin cuenta. */}
         <RequiereCuenta
           para="llevar tu colección"

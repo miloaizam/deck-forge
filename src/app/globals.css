@@ -716,6 +716,14 @@ html[data-barajas="0"] .solo-con-barajas {
     }
   }
 
+  /* Los avisos salen arriba a la derecha, justo donde una baraja y una sala
+     tienen sus botones: ahi bajan, para no taparlos. */
+  @media (width >= 40rem) {
+    :root:has([data-cabecera-acciones]) {
+      --aviso-top: 12.5rem;
+    }
+  }
+
   /* Lo que se escribe sobre el arte de una carta: "Errata", "Baneada"
      (`CardMarks.tsx`) y el oro inicial. Los colores van fijos en los dos
      temas, porque el arte es el mismo: letra clara sobre un fondo oscuro que

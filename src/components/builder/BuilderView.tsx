@@ -422,7 +422,7 @@ export function BuilderView({
   const vaciarYa = () => {
     setConfirmarVaciar(false);
     setDeck((d) => clearDeck(d));
-    toast("Baraja vaciada: se quitaron todas sus cartas.", "delete");
+    toast("Baraja vaciada.", "delete");
   };
 
   const agregar = (card: Card, zone: DeckZone = zona) => {
@@ -629,10 +629,10 @@ export function BuilderView({
           {/* El titulo va FUERA del div que scrollea, para que no se vaya al
               recorrer el panel: es el mismo papel que cumple la cabecera
               pegajosa de la hoja bajo lg, y dice lo mismo. */}
-          <h2 className={cn(TITULO_PANEL, "border-line mx-2 mt-1 mb-1 border-b pb-3")}>
+          <h2 className={cn(TITULO_PANEL, "border-line mx-3 mt-2 mb-1 border-b pb-3")}>
             La baraja
           </h2>
-          <div className="scrollbar-slim min-h-0 overflow-y-auto p-2">
+          <div className="scrollbar-slim min-h-0 overflow-y-auto px-3 py-2">
             {/* El panel crece y se encoge con transicion al agregar o quitar
                 cartas, en vez de saltar (AutoHeight). */}
             <AutoHeight className="flex flex-col gap-4">

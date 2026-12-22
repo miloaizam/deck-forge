@@ -239,7 +239,7 @@ export function PageSkeleton({ variante }: { variante: PageSkeletonVariant }) {
   return (
     <main
       aria-busy="true"
-      className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-10 sm:px-6"
+      className="mx-auto w-full max-w-[1480px] flex-1 px-4 pt-7 pb-10 sm:px-6"
     >
       <p className="sr-only" role="status">
         Cargando…
@@ -252,7 +252,7 @@ export function PageSkeleton({ variante }: { variante: PageSkeletonVariant }) {
         </div>
       )}
 
-      <div className={cn(variante !== "baraja" && "mt-10")}>
+      <div className={cn(variante !== "baraja" && "mt-6")}>
         {variante === "catalogo" && (
           <div className="flex flex-col gap-5">
             <FiltersSkeleton />

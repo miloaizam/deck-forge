@@ -95,36 +95,17 @@ sesión iniciada, que el preview sin Supabase no muestra:
 - **Terminado cuando:** los cinco se ven bien en el sitio publicado, o con
   `pnpm run e2e:nube` y `e2e/sala.spec.ts`.
 
-## Segunda ronda visual
-
-Sigue a la auditoría del 09-12-2026, con la mesa primero. Va por sesiones: cada
-una se publica y se borra de aquí al terminarla, y solo se frena si hay algo que
-decidir. Las decisiones ya tomadas están en `GAME.md`.
-
-### Sesión 7 · Detalles del resto
-
-- **Por dónde empezar:** agrupar los avisos iguales de `DeckIssues`; la navbar
-  marca «Mis barajas» en `/baraja`; nombres largos, «0» y título repetido en el
-  constructor; el hueco de Documentos; cabeceras más bajas; portada; y lo que
-  quedó de la auditoría (`DeckSheet` gris al apuntar, relleno del panel,
-  impresión elegida, `rounded-md` en `DECK_NAME_FIELD`, miniatura de
-  `ColeccionLista`, `p-3` en los diagramas del DAR, `shadow-lg` en
-  `AnatomiaCarta`, «la nube», «Baraja vaciada:» y subtítulos de una línea).
-- **Decidido:** en el detalle de una baraja, «Editar» sigue secundario y «Robar
-  mano» principal; «Recuperar» tampoco cambia.
-- **Terminado cuando:** e2e y a11y pasan y no queda nada de esta lista.
-
 ## Técnico
 
 ### La prueba del rival que no vuelve falla siempre
 
-`e2e/sala.spec.ts:824` («si el rival no vuelve en dos minutos…») no ve el
+`e2e/sala.spec.ts:844` («si el rival no vuelve en dos minutos…») no ve el
 aviso «Invitado se desconectó. Si no vuelve en m:ss, la serie es tuya.»
-(línea 838). Falla igual con y sin los cambios de coherencia visual.
+(línea 858). Falla igual con y sin los cambios de coherencia visual.
 
 - **Por dónde empezar:** ver si el aviso cambió de texto o si la
   desconexión simulada ya no dispara la presencia; correrla sola con
-  `pnpm exec playwright test e2e/sala.spec.ts:824 --project=escritorio`.
+  `pnpm exec playwright test e2e/sala.spec.ts:844 --project=escritorio`.
 - **Terminado cuando:** pasa en `pnpm run e2e`.
 
 ### Los enlaces viejos `/mazo/?d=…` dan 404

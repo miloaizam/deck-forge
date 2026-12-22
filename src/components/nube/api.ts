@@ -63,7 +63,7 @@ export async function api(ruta: string, opciones: Opciones = {}): Promise<unknow
       credentials: "omit",
     });
   } catch {
-    throw new ErrorNube(0, null, "Sin conexión con la nube.");
+    throw new ErrorNube(0, null, "Sin conexión.");
   }
 
   const texto = await res.text();
@@ -117,7 +117,7 @@ export async function storage(
       credentials: "omit",
     });
   } catch {
-    throw new ErrorNube(0, null, "Sin conexión con la nube.");
+    throw new ErrorNube(0, null, "Sin conexión.");
   }
   if (!res.ok) throw new ErrorNube(res.status, null, `La nube respondió ${res.status}.`);
 }

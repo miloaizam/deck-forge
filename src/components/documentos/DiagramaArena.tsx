@@ -32,7 +32,7 @@ const ZONAS: { id: string; nombre: string; dentro: boolean; celda: string }[] = 
 export function DiagramaArena() {
   return (
     <figure className="my-6">
-      <div className="bg-surface border-line rounded-panel border p-3 sm:p-4">
+      <div className="bg-surface border-line rounded-panel border p-4 sm:p-5">
         <ul className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)] grid-rows-[repeat(3,minmax(4.5rem,auto))] gap-2 sm:gap-3">
           {ZONAS.map((z) => (
             <li key={z.id} className={cn("flex", z.celda)}>

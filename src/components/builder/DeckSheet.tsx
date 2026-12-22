@@ -65,7 +65,7 @@ export function DeckSheet({
           onClick={() => onOpenChange(true)}
           // Sin aria-label: el nombre es el texto visible (WCAG 2.5.3), con la
           // accion dicha antes para quien no ve la flecha.
-          className="focus-visible:outline-brand-500 hover:bg-surface flex h-14 w-full items-center gap-3 px-4 transition-colors"
+          className="focus-visible:outline-brand-500 hover:outline-brand-500 flex h-14 w-full items-center gap-3 px-4 -outline-offset-2 hover:outline-2"
         >
           <span className="sr-only">Abrir el panel de la baraja:</span>
           <span className="text-ink text-lg font-bold tabular-nums">
