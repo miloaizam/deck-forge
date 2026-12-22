@@ -1,6 +1,6 @@
 import { Minus, Plus, Sparkles } from "lucide-react";
 
-import { CardMarks, marcoDe } from "./CardMarks";
+import { CardMarks, MarcoCarta } from "./CardMarks";
 import { estaBaneada } from "@/lib/erratas";
 import { claseDeOro, PASTILLA_ORO, subtituloDeCarta } from "@/lib/oros";
 import type { Card, Formato } from "@/lib/types";
@@ -52,7 +52,6 @@ export function CardTile({
       className={cn(
         "group border-line bg-panel relative flex h-full flex-col overflow-hidden border",
         CONTORNO_CARTA,
-        marcoDe(card, formato),
       )}
     >
       <button
@@ -64,7 +63,7 @@ export function CardTile({
         className="focus-visible:outline-brand-500 flex w-full flex-1 flex-col text-left"
       >
         <span className="sr-only">Ver detalle de </span>
-        <span className="relative block">
+        <span className="rounded-card relative block overflow-hidden">
           {/* <img> y no next/image: con `unoptimized` (no hay servidor),
               next/image pisa el srcSet. La miniatura de 200 px se ve borrosa
               en una pantalla 2x, que pide ~370 px fisicos: ahi baja la imagen
@@ -91,6 +90,7 @@ export function CardTile({
             )}
             style={{ aspectRatio: CARD_RATIO }}
           />
+          <MarcoCarta card={card} formato={formato} />
           {/* Los Oros iniciales de edicion y de raza se lucen: son la carta
               que se elige por gusto. La pastilla es adorno; el texto de abajo
               ya dice la clase para el lector de pantalla. */}

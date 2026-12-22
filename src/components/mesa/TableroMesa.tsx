@@ -1467,6 +1467,7 @@ export function TableroMesa({
       {previa && cartaPrevia && (
         <VistaPrevia
           card={cartaPrevia}
+          formato={formato}
           left={previa.left}
           top={BAJO_NAVBAR + altoBarra + 12}
         />

@@ -482,8 +482,8 @@ export const FAQ: FaqSection[] = [
         pregunta: "¿Qué hay en cada sección?",
         respuesta: [
           MESA_ACTIVA
-            ? "**Mis barajas**, **Colección** y **Mesa** aparecen en la barra de arriba cuando inicias sesión. **Novedades** se abre desde el final de esta ayuda."
-            : "**Mis barajas** y **Colección** aparecen en la barra de arriba cuando inicias sesión. **Novedades** se abre desde el final de esta ayuda.",
+            ? "**Mis barajas**, **Colección** y **Mesa** aparecen en la barra de arriba cuando inicias sesión. **Novedades** se abre con su icono, arriba a la derecha, junto al de la ayuda."
+            : "**Mis barajas** y **Colección** aparecen en la barra de arriba cuando inicias sesión. **Novedades** se abre con su icono, arriba a la derecha, junto al de la ayuda.",
         ],
         lista: [
           "**Catálogo:** todas las cartas del formato, con buscador y filtros.",
@@ -496,7 +496,7 @@ export const FAQ: FaqSection[] = [
               ]
             : []),
           "**Documentos:** el **Documento Actualizado de Reglas**, la **Fe de Erratas** y la **Banlist** de cada formato (Estándar, VCR e Infantería). Se pueden leer en el sitio, abrir en PDF o descargar, y el catálogo y el constructor ya aplican la Fe de Erratas y las Banlists.",
-          "**Novedades**, desde el final de esta ayuda: lo que ha cambiado en el sitio, de lo más nuevo a lo más antiguo.",
+          "**Novedades**, con su icono de arriba a la derecha: lo que ha cambiado en el sitio, de lo más nuevo a lo más antiguo.",
         ],
       },
       {

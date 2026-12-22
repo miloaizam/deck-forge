@@ -257,7 +257,7 @@ export const TARJETA_ENLACE =
  * mesa), con la portada a la izquierda (`PORTADA_BARAJA`). `@container`: lo
  * de adentro se acomoda al ancho de la tarjeta.
  */
-export const TARJETA_BARAJA = `aparece border-line bg-panel rounded-panel @container isolate flex gap-3 border p-3.5 ${TARJETA_ENLACE}`;
+export const TARJETA_BARAJA = `aparece border-line bg-panel rounded-panel @container flex gap-3 border p-3.5 ${TARJETA_ENLACE}`;
 
 /** El titulo de una tarjeta enlace, estirado sobre toda ella. */
 export const ENLACE_TARJETA =

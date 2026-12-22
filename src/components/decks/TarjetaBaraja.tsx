@@ -6,7 +6,6 @@ import type { ReactNode } from "react";
 import { Check, EyeOff, Globe } from "lucide-react";
 
 import { marcarCargada } from "../CardTile";
-import { FondoPortada } from "./FondoPortada";
 import { EstadoPastilla, estadoDeBaraja } from "./DeckIssues";
 import { cartaDePortada, deckTitle } from "@/lib/deck";
 import {
@@ -97,7 +96,6 @@ export function TarjetaBaraja({
     >
       {/* La portada va a la izquierda de todo lo demas. Solo una baraja vacia
           queda sin foto: un hueco vacio diria menos que la tarjeta sin ella. */}
-      {portada && <FondoPortada src={portada.thumb} />}
       {portada && (
         <Image
           src={portada.thumb}

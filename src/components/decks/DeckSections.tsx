@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Coins, Star } from "lucide-react";
 
-import { marcasDe, marcoDe } from "../CardMarks";
+import { marcasDe, MarcoCarta } from "../CardMarks";
 import { marcarCargada } from "../CardTile";
 import type { ResolvedDeck, ResolvedEntry } from "@/lib/deck-rules";
 import { SECCIONES_DE_LA_BARAJA, type Formato, type Tipo } from "@/lib/types";
@@ -197,12 +197,7 @@ function Pila({
             // que el nombre lo pone el boton una sola vez.
             <span
               key={i}
-              // El marco va aqui y no en la imagen: el gris de una baneada
-              // tambien lo apagaria.
-              className={cn(
-                "border-line rounded-card shadow-panel absolute inset-x-0 top-0 block overflow-hidden border",
-                marcoDe(fila.card, formato),
-              )}
+              className="border-line rounded-card shadow-panel absolute inset-x-0 top-0 block overflow-hidden border"
               style={{
                 aspectRatio: CARD_RATIO,
                 transform: `translateY(${i * ASOMO * 100}%)`,
@@ -220,6 +215,7 @@ function Pila({
                   estaBaneada(fila.card, formato) && "carta-baneada",
                 )}
               />
+              <MarcoCarta card={fila.card} formato={formato} />
             </span>
           ))}
           {fila.n > dibujadas && (

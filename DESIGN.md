@@ -82,7 +82,7 @@ algo destructivo. Siempre con su icono: el color no es el único indicador.
 
 El dorado de errata no reutiliza `warning`: son de la misma familia, pero
 `warning` significa «no se pudo». **Sobre el arte no se escribe** ni «Errata» ni
-«Baneada»: la carta lleva un marco de 2 px (`marcoDe`), dorado `#D9A520` o rojo
+«Baneada»: la carta lleva un marco de 2 px alrededor del arte (`MarcoCarta`), dorado `#D9A520` o rojo
 `#DC2626`, igual en los dos temas, y la palabra va en su pie o entre las
 pastillas del detalle (`CardMarks`). Con las dos cosas manda el rojo. La baneada
 va además en gris (`.carta-baneada`), salvo en su detalle.
@@ -262,7 +262,7 @@ Un botón de icono lleva **`aria-label` y `title`**. Un botón con texto
 | Panel | `PANEL` | tarjetas de análisis y de documento, cajas de Cuenta, panel del constructor |
 | Tarjeta | `TARJETA` | novedades, erratas, casos del DAR |
 | Tarjeta enlace | `TARJETA_ENLACE` + un título con `::after` que la cubre; lo que se pulsa aparte va con `relative z-10` | tarjetas de baraja, tarjetas de `/documentos` |
-| Tarjeta de baraja | `TARJETA_BARAJA`, `ENLACE_TARJETA` (toda la tarjeta es un enlace) y `PORTADA_BARAJA` | Mis barajas, Comunidad, elegir baraja en la mesa; detrás, su arte difuminado (`FondoPortada`), igual que en la cabecera de `/baraja` |
+| Tarjeta de baraja | `TARJETA_BARAJA`, `ENLACE_TARJETA` (toda la tarjeta es un enlace) y `PORTADA_BARAJA` | Mis barajas, Comunidad, elegir baraja en la mesa. Fondo liso, como toda tarjeta: el arte difuminado (`FondoPortada`) queda para la cabecera de `/baraja` |
 | Estado de baraja | `DeckIssues` | caja, barra, título y puntos en **un solo tono**, la lista en `ink`; los avisos iguales van en una línea (`agruparIssues`) |
 | Aviso en línea | `AVISO_EN_LINEA` | algo que espera una decisión (borrador) |
 | Error en línea | `AVISO_ERROR` + `CircleAlert` de 14 | un error con `role="alert"` junto a lo que falló (alias, inicio de sesión) |
@@ -286,13 +286,15 @@ mientras baja.
 |---|---|---|---|
 | Grilla (`CardTile`) | hasta 200 px | `CONTORNO_CARTA` | marco, «Oro inicial», pie `− n +` en el constructor |
 | Mesa de `/baraja` | 10 por fila, copias apiladas | `CONTORNO_CARTA_GRUPO` (la pila entera) | marco, moneda, estrella de portada |
-| Mano de prueba | hasta 88 px | `CONTORNO_CARTA` | nada |
+| Mano de prueba | hasta 88 px | `CONTORNO_CARTA` | marco |
 | Mesa (`/mesa`) | 100 px lógicos, `rounded-mini` | `CONTORNO_CARTA` (cartas, montones y ventanas de mirar o buscar) | marcas y Fuerza |
 | Detalle (`CardModal`) | 420 px | — | marco y selector de impresiones |
 | Filas (colección, panel) | 28–36 px, `rounded-mini` | la fila | — |
 
-El marco (`marcoDe`) va donde la carta se elige o se lee. En las filas, no: ahí el
-estado de la baraja ya avisa.
+El marco (`MarcoCarta`) rodea solo el arte, nunca su pie, y va donde la carta se
+elige o se lee. En las filas, no: ahí el estado de la baraja ya avisa. En el
+tablero de `/mesa` tampoco, porque el dorado se confunde con el jugador 1: lo
+lleva la vista previa.
 
 ---
 

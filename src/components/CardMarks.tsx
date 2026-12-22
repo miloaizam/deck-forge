@@ -1,7 +1,7 @@
-import { PASTILLA } from "@/lib/ui";
-import { cn } from "@/lib/utils";
 import { estaBaneada, tieneErrata } from "@/lib/erratas";
 import type { Card, Formato } from "@/lib/types";
+import { PASTILLA } from "@/lib/ui";
+import { cn } from "@/lib/utils";
 
 /** Basta el nombre: las listas de la Fe de Erratas y la Banlist van por nombre. */
 type ConNombre = Pick<Card, "nombre">;
@@ -9,13 +9,30 @@ type ConNombre = Pick<Card, "nombre">;
 /**
  * El marco de una carta: rojo si la Banlist del formato la prohibe, dorado si
  * la Fe de Erratas o esa Banlist la corrigen. Con las dos cosas manda el rojo.
- * Sobre el arte no se escribe nada (decision del proyecto, 22-12-2026). Va en
- * un `cn()` despues de `border border-line`, que son las que reemplaza.
+ * Sobre el arte no se escribe nada (decision del proyecto, 22-12-2026).
+ *
+ * Rodea solo el arte, en todas las vistas: va dentro de una caja `relative` con
+ * su redondeo, encima de la imagen. Asi no mueve nada de sitio y el gris de una
+ * baneada no lo apaga.
  */
-export function marcoDe(card: ConNombre, formato: Formato = "estandar"): string {
-  if (estaBaneada(card, formato)) return "border-2 border-marco-baneada";
-  if (tieneErrata(card, formato)) return "border-2 border-marco-errata";
-  return "";
+export function MarcoCarta({
+  card,
+  formato = "estandar",
+}: {
+  card: ConNombre;
+  formato?: Formato;
+}) {
+  const baneada = estaBaneada(card, formato);
+  if (!baneada && !tieneErrata(card, formato)) return null;
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none absolute inset-0 rounded-[inherit] border-2",
+        baneada ? "border-marco-baneada" : "border-marco-errata",
+      )}
+    />
+  );
 }
 
 /** Lo que dice el marco, en palabras: el color no puede ir solo. */

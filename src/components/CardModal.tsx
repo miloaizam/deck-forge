@@ -6,7 +6,7 @@ import { Minus, Plus, Replace, X } from "lucide-react";
 
 import { AbilityText } from "./AbilityText";
 import { CartaInclinable } from "./CartaInclinable";
-import { CardMarks, marcoDe } from "./CardMarks";
+import { CardMarks, MarcoCarta } from "./CardMarks";
 import { marcarCargada } from "./CardTile";
 import { editionTitle, origenTitle } from "@/lib/editions";
 import {
@@ -201,12 +201,10 @@ export function CardModal({
                       height={600}
                       priority
                       onLoad={marcarCargada}
-                      className={cn(
-                        "imagen-carga border-line rounded-card w-full border",
-                        marcoDe(mostrada, formato),
-                      )}
+                      className="imagen-carga border-line rounded-card w-full border"
                       style={{ aspectRatio: CARD_RATIO }}
                     />
+                    <MarcoCarta card={mostrada} formato={formato} />
                   </div>
                 </CartaInclinable>
                 {onChangeCard && impresiones && impresiones.length > 1 && (

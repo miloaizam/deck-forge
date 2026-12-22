@@ -4,9 +4,12 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import { Hand, RotateCcw } from "lucide-react";
 
+import { MarcoCarta, marcasDe } from "../CardMarks";
 import { marcarCargada } from "../CardTile";
 import type { ResolvedDeck, RuleCard } from "@/lib/deck-rules";
 import { mazoParaRobar, robarMano, MANO_INICIAL, MANO_MINIMA } from "@/lib/hand-test";
+import { estaBaneada } from "@/lib/erratas";
+import type { Formato } from "@/lib/types";
 import {
   BOTON_PRIMARIO,
   BOTON_SECUNDARIO,
@@ -20,6 +23,7 @@ import { cn } from "@/lib/utils";
 interface HandTesterProps {
   res: ResolvedDeck;
   oroInicial: string | null;
+  formato: Formato;
   onVer: (cardId: string) => void;
   className?: string;
 }
@@ -32,7 +36,13 @@ interface HandTesterProps {
  * la ronda. El azar es `Math.random`: para ver manos posibles sobra, no es un
  * juego con apuestas.
  */
-export function HandTester({ res, oroInicial, onVer, className }: HandTesterProps) {
+export function HandTester({
+  res,
+  oroInicial,
+  formato,
+  onVer,
+  className,
+}: HandTesterProps) {
   const mazo = useMemo(() => mazoParaRobar(res, oroInicial), [res, oroInicial]);
   const porId = useMemo(() => {
     const m = new Map<string, RuleCard>();
@@ -121,11 +131,13 @@ export function HandTester({ res, oroInicial, onVer, className }: HandTesterProp
                     <button
                       type="button"
                       onClick={() => onVer(id)}
-                      aria-label={`Ver ${card.nombre}`}
+                      aria-label={["Ver " + card.nombre, ...marcasDe(card, formato)].join(
+                        " · ",
+                      )}
                       className={cn(
                         // El foco va en la propia carta: CONTORNO_CARTA solo
                         // lo pinta en un descendiente (has-focus-visible).
-                        "border-line focus-visible:outline-brand-500 block w-full overflow-hidden border",
+                        "border-line focus-visible:outline-brand-500 relative block w-full overflow-hidden border",
                         CONTORNO_CARTA,
                         "rounded-mini",
                       )}
@@ -136,9 +148,13 @@ export function HandTester({ res, oroInicial, onVer, className }: HandTesterProp
                         width={200}
                         height={286}
                         onLoad={marcarCargada}
-                        className="imagen-carga w-full"
+                        className={cn(
+                          "imagen-carga w-full",
+                          estaBaneada(card, formato) && "carta-baneada",
+                        )}
                         style={{ aspectRatio: CARD_RATIO }}
                       />
+                      <MarcoCarta card={card} formato={formato} />
                     </button>
                   </li>
                 );

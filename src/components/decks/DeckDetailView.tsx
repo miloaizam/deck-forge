@@ -458,6 +458,7 @@ function DeckDetail({ deFormato }: DeckDetailViewProps) {
           <HandTester
             res={res}
             oroInicial={deck.oroInicial}
+            formato={deck.formato}
             onVer={verCarta}
             className={PANEL_ANALISIS}
           />

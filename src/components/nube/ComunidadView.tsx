@@ -14,7 +14,6 @@ import {
   CloudOff,
 } from "lucide-react";
 
-import { FondoPortada } from "../decks/FondoPortada";
 import { Vacio } from "../Vacio";
 import { marcarCargada } from "../CardTile";
 import { BotonesFiltro } from "../Filters";
@@ -393,7 +392,6 @@ export function ComunidadView() {
                   // barajas (92 px de ancho, 64 en una tarjeta angosta).
                   className={TARJETA_BARAJA}
                 >
-                  {portada && <FondoPortada src={portada.thumb} />}
                   {portada ? (
                     <Image
                       src={portada.thumb}

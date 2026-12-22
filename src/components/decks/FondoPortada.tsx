@@ -1,10 +1,9 @@
 import { cn } from "@/lib/utils";
 
 /**
- * El arte de la portada, difuminado y muy tenue, detras de una baraja: su
- * tarjeta y la cabecera de su detalle. Va dentro de un contenedor
- * `relative isolate` (o con `z-*`, si de el cuelga un menu). A mas de 10 % el texto `muted` baja de 4,5:1 sobre un
- * arte claro.
+ * El arte de la portada, difuminado y muy tenue, detras de la cabecera de
+ * `/baraja`. Va dentro de un contenedor `relative` con `z-*`. A mas de 10 % el
+ * texto `muted` baja de 4,5:1 sobre un arte claro.
  */
 export function FondoPortada({ src, className }: { src: string; className?: string }) {
   return (

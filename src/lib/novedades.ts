@@ -159,12 +159,22 @@ const MESA_PIEZAS: Novedad = {
 export const NOVEDADES: Novedad[] = [
   {
     fecha: "2026-12-22",
+    version: "7.18.0",
+    tipo: "Mejora",
+    titulo: "Las Novedades, siempre a la vista",
+    texto: [
+      "Esta página tiene su icono arriba a la derecha, junto al de la ayuda.",
+      "El marco dorado o rojo rodea solo el arte de la carta en todas las vistas, y sale también en la mano de prueba y en la vista grande de la mesa. Las tarjetas de barajas tienen todas el mismo fondo.",
+    ],
+  },
+  {
+    fecha: "2026-12-22",
     version: "7.17.0",
     tipo: "Mejora",
     titulo: "Barajas más claras de un vistazo",
     texto: [
       "Los avisos iguales de una baraja se juntan en una línea que nombra las cartas: «Únicas con más de 1 copia: Shingas (3), Karna (2)».",
-      "El arte de la portada acompaña de fondo a cada baraja, en su tarjeta y en su detalle. En el constructor, los nombres largos se leen enteros y el contador solo sale en las cartas que llevas.",
+      "El arte de la portada acompaña de fondo a cada baraja en su detalle. En el constructor, los nombres largos se leen enteros y el contador solo sale en las cartas que llevas.",
       "En todas las páginas el contenido empieza más arriba, y las cartas de la portada son más grandes.",
     ],
   },

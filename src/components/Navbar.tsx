@@ -10,6 +10,7 @@ import {
   Library,
   LibraryBig,
   Menu,
+  Sparkles,
   Swords,
   Users,
   X,
@@ -22,7 +23,7 @@ import { useConCuenta } from "./nube/use-con-cuenta";
 import { ThemeToggle } from "./ThemeToggle";
 import { MESA_ACTIVA } from "@/lib/mesa/activa";
 import { NUBE_ACTIVA } from "@/lib/supabase-config";
-import { BOTON_ICONO } from "@/lib/ui";
+import { BOTON_ICONO, BOTON_ICONO_LIBRE } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 interface NavLink {
@@ -192,10 +193,23 @@ export function Navbar() {
         </div>
 
         {/* A 360 px la cuenta, la ayuda, el tema y el menu no caben junto al
-            logotipo entero: bajo `sm` el logotipo se achica y se juntan. */}
-        <div className="ml-auto flex items-center gap-1 sm:gap-2">
-          {/* La cuenta, la ayuda y el tema quedan a la vista tambien en el
+            logotipo entero: bajo `sm` el logotipo se achica y van
+            pegados (cada uno mide 44 px, asi que el aire ya lo traen). */}
+        <div className="ml-auto flex items-center sm:gap-2">
+          {/* Novedades, la ayuda, el tema y la cuenta quedan a la vista tambien en el
               telefono: no se pliegan en el menu. */}
+          <Link
+            href="/novedades"
+            aria-label="Novedades"
+            title="Novedades"
+            aria-current={isActive(pathname, "/novedades") ? "page" : undefined}
+            className={cn(
+              BOTON_ICONO_LIBRE,
+              "aria-[current=page]:bg-accent-soft aria-[current=page]:text-accent rounded-full",
+            )}
+          >
+            <Sparkles size={16} aria-hidden="true" />
+          </Link>
           <HelpButton />
           <ThemeToggle />
           <AccountButton />

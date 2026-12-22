@@ -525,3 +525,20 @@ test.describe("formatos", () => {
     await expect(page.getByRole("heading", { name: /^Errantes/ })).toBeVisible();
   });
 });
+
+test("Novedades se abre desde la navbar, y la fila cabe en cualquier ancho", async ({
+  page,
+}) => {
+  await entrarSimulado(page);
+  await page.goto("/catalogo/");
+  await page.getByRole("banner").getByRole("link", { name: "Novedades" }).click();
+  await expect(page).toHaveURL(/\/novedades\/$/);
+  for (const width of [320, 360, 381, 412, 768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    const sobra = await page
+      .locator("header nav")
+      .first()
+      .evaluate((nav) => nav.scrollWidth - nav.clientWidth);
+    expect(sobra, `a ${width} px`).toBeLessThanOrEqual(0);
+  }
+});
