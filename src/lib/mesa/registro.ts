@@ -157,13 +157,19 @@ export function textoDeEntrada(
       frase = `Fase: ${FASES.includes(e.detalle as Fase) ? NOMBRE_FASE[e.detalle as Fase] : e.detalle}.`; // seguro: includes acaba de comprobar que es una Fase
       break;
     case "pasarTurno":
-      frase = `Turno ${e.cuantas}${jugadorDe && e.objetivo ? ` de ${jugadorDe(e.objetivo)}` : ""}.`;
+      // «Turno 3 de Tú» no se dice: a quien lee le toca.
+      frase =
+        jugadorDe && e.objetivo
+          ? e.objetivo === yo
+            ? `Turno ${e.cuantas}: te toca.`
+            : `Turno ${e.cuantas} de ${jugadorDe(e.objetivo)}.`
+          : `Turno ${e.cuantas}.`;
       break;
     case "prioridad":
       frase = `Prioridad para ${jugadorDe && e.objetivo ? jugadorDe(e.objetivo) : "el jugador"}.`;
       break;
     case "sortear":
-      frase = `Moneda: ${e.detalle}.${jugadorDe && e.objetivo ? ` Comienza ${jugadorDe(e.objetivo)}.` : ""}`;
+      frase = `Moneda: ${e.detalle}.${jugadorDe && e.objetivo ? (e.objetivo === yo ? " Comienzas tú." : ` Comienza ${jugadorDe(e.objetivo)}.`) : ""}`;
       break;
     default:
       frase = "Hizo algo en la mesa.";

@@ -830,15 +830,15 @@ test("al recargar en medio de un juego, la mesa vuelve igual y se sigue jugando"
       .getByText(/^Moneda: (cara|sello)\. Comienza(s tú| Anfitrión)\.$/),
   ).toBeAttached();
 
-  // Pasando dos veces, B le deja el turno a A una de ellas: A recibe el
-  // aviso, y B, que lo paso, no.
-  const pasar = b
-    .getByRole("navigation", { name: "Turno" })
-    .getByRole("button", { name: "Pasar turno" });
+  // B le deja el turno a A: si la moneda ya se lo dio, primero lo toma. A
+  // recibe el aviso, y B, que lo paso, no.
+  const turno = b.getByRole("navigation", { name: "Turno" });
+  const pasar = turno.getByRole("button", { name: "Pasar turno" });
+  const deA = (await turno.textContent())?.includes("Anfitrión");
   await pasar.click();
-  await pasar.click();
-  await expect(a.locator("body > [role=status]").getByText("Tu turno.")).toBeAttached();
-  await expect(b.locator("body > [role=status]").getByText("Tu turno.")).toHaveCount(0);
+  if (deA) await pasar.click();
+  await expect(a.locator("[data-turno]").getByText("Tu turno")).toBeAttached();
+  await expect(b.locator("[data-turno]").getByText("Tu turno")).toHaveCount(0);
 });
 
 test("si el rival no vuelve en dos minutos, la serie es de quien siguio conectado", async ({

@@ -273,10 +273,8 @@ test("mirar, buscar, barajar desde el Cementerio, marcas, turno y registro", asy
   await expect(marcador.getByRole("button", { name: "Siguiente fase" })).toHaveCount(0);
   await marcador.getByRole("button", { name: "Pasar turno" }).click();
   await expect(marcador).toContainText("Turno 2");
-  // Solo, el turno no se avisa: «Tu turno.» es para cuando lo pasa el rival.
-  await expect(page.locator("body > [role=status]").getByText("Tu turno.")).toHaveCount(
-    0,
-  );
+  // Solo, el turno no se avisa: «Tu turno» es para cuando lo pasa el rival.
+  await expect(page.locator("[data-turno]").getByText("Tu turno")).toHaveCount(0);
 
   // El registro tiene alto fijo: con mas lineas no crece, scrollea por dentro.
   const alto = (await registro.boundingBox())?.height ?? 0;
@@ -284,7 +282,7 @@ test("mirar, buscar, barajar desde el Cementerio, marcas, turno y registro", asy
     await page.getByRole("button", { name: "Lanzar moneda" }).click();
   }
   expect((await registro.boundingBox())?.height).toBe(alto);
-  const lista = registro.getByRole("list");
+  const lista = registro.locator(".overflow-y-auto");
   expect(await lista.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
 
   // La moneda, y una linea por accion, numeradas sin huecos.
@@ -500,4 +498,55 @@ test("una carta se lee en grande al apuntarla o enfocarla, y una oculta no", asy
   await expect(previa).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(previa).toHaveCount(0);
+});
+
+test("atajos, registro por turnos y avisos que no tapan los botones", async ({
+  page,
+}, info) => {
+  test.skip(!MESA, "solo con la mesa encendida");
+  test.skip(info.project.name !== "escritorio", "una vez basta");
+  await page.goto("/mesa/practica/");
+  await page.getByRole("button", { name: /Para la mesa/ }).click();
+  const registro = page.getByRole("complementary", { name: "Registro" });
+  const marcador = page.getByRole("navigation", { name: "Turno" });
+  const mano = zona(page, "Mano");
+
+  // Sin el foco en la mesa no hacen nada; con el foco, si.
+  await page.keyboard.press("r");
+  await expect(mano).toHaveAttribute("aria-label", "Mano, 8 cartas");
+  await mano.getByRole("button").first().focus();
+  await page.keyboard.press("r");
+  await expect(mano).toHaveAttribute("aria-label", "Mano, 9 cartas");
+  await page.keyboard.press("t");
+  await expect(marcador).toContainText("Turno 2");
+
+  // En un menu o escribiendo, tampoco.
+  await mano.getByRole("button").first().click();
+  await page.keyboard.press("t");
+  await page.getByRole("menuitem", { name: "Marcas…" }).click();
+  await page.getByRole("textbox").fill("tr");
+  await page.getByRole("dialog").getByRole("button", { name: "Cerrar" }).click();
+  await expect(marcador).toContainText("Turno 2");
+
+  // El aviso de la moneda no tapa ningun boton de la barra.
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Lanzar moneda" }).click();
+  const aviso = page.locator("[popover] li").first();
+  await expect(aviso).toBeVisible();
+  const caja = (await aviso.boundingBox())!;
+  for (const nombre of ["Pasar turno", "Lanzar moneda", "Cambiar de baraja"]) {
+    const b = (await page.getByRole("button", { name: nombre }).boundingBox())!;
+    expect(b.y + b.height).toBeLessThanOrEqual(caja.y);
+  }
+
+  // Un turno se pliega, y la carta que nombra el registro se abre.
+  await mano.getByRole("button").first().click();
+  await page.getByRole("menuitem", { name: "Línea de Defensa" }).click();
+  await registro.getByRole("listitem").first().getByRole("button").click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  const inicio = registro.getByText("Preparó la mesa");
+  await expect(inicio).toBeVisible();
+  await registro.getByText("Turno 1", { exact: true }).click();
+  await expect(inicio).toBeHidden();
 });

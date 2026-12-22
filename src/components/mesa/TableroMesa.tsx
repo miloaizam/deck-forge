@@ -36,6 +36,7 @@ import { DialogoRevelado } from "./DialogoRevelado";
 import { MarcadorTurno } from "./MarcadorTurno";
 import { MenuMesa, type ItemMenu } from "./MenuMesa";
 import { RegistroMesa } from "./RegistroMesa";
+import { useMovimiento } from "./useMovimiento";
 import { VentanaMesa } from "./VentanaMesa";
 import { ANCHO_PREVIA, VistaPrevia } from "./VistaPrevia";
 import type { Accion, ZonaBuscable } from "@/lib/mesa/apply";
@@ -332,8 +333,18 @@ export function TableroMesa({
       YO,
     );
 
-  // La moneda y el turno que te pasa el rival se avisan: el registro, a un
-  // costado, no se ve si uno mira la mesa. Lo que ya estaba al entrar, no.
+  const desdeDonde = useMovimiento(mesa, mesaRef);
+
+  // El turno que te pasa el rival se dice al centro de la mesa, un momento. El
+  // que ya era tuyo al entrar, no.
+  const [alEntrar] = useState(() => mesa.registro.at(-1)?.n ?? 0);
+  const pase = mesa.registro.findLast((e) => e.tipo === "pasarTurno");
+  const meToca =
+    pase && pase.n > alEntrar && pase.objetivo === YO && pase.por !== YO ? pase.n : null;
+  const activo = mesa.jugadores.find((j) => j.id === mesa.turno.activo);
+
+  // La moneda se avisa: el registro, a un costado, no se ve si uno mira la
+  // mesa. Lo que ya estaba al entrar, no.
   useEffect(() => {
     const ultima = mesa.registro.at(-1)?.n ?? 0;
     const desde = avisadaHasta.current;
@@ -350,8 +361,6 @@ export function TableroMesa({
               ? " Comienzas tú."
               : ` Comienza ${nombreJugador?.(e.objetivo) ?? "el rival"}.`;
         toast(`Moneda: ${e.detalle}.${comienza}`, "info");
-      } else if (e.tipo === "pasarTurno" && e.objetivo === YO && e.por !== YO) {
-        toast("Tu turno.", "info");
       }
     }
   }, [mesa.registro, YO, rival, nombreJugador]);
@@ -483,8 +492,21 @@ export function TableroMesa({
   useEffect(() => {
     const el = marco.current;
     if (!el) return;
+    const raiz = document.documentElement.style;
     const medir = () => {
-      setAltoBarra(barra.current?.offsetHeight ?? 0);
+      const altoDeBarra = barra.current?.offsetHeight ?? 0;
+      setAltoBarra(altoDeBarra);
+      // Los avisos salen bajo la barra y sobre el registro: arriba tapaban el
+      // marcador y «Partida».
+      raiz.setProperty("--aviso-top", `${BAJO_NAVBAR + altoDeBarra + 12}px`);
+      const registro = mesaRef.current?.nextElementSibling?.getBoundingClientRect();
+      if (registro && registro.left > el.getBoundingClientRect().right) {
+        raiz.setProperty("--aviso-left", `${registro.left}px`);
+        raiz.setProperty("--aviso-ancho", `${registro.width}px`);
+      } else {
+        raiz.removeProperty("--aviso-left");
+        raiz.removeProperty("--aviso-ancho");
+      }
       const arriba = el.getBoundingClientRect().top + window.scrollY;
       const alto = window.innerHeight - arriba - 24;
       const ancho = Math.min(el.clientWidth / ANCHO, 1.25);
@@ -501,6 +523,7 @@ export function TableroMesa({
     return () => {
       observador.disconnect();
       window.removeEventListener("resize", medir);
+      for (const p of ["top", "left", "ancho"]) raiz.removeProperty(`--aviso-${p}`);
     };
   }, [altoTotal, rivalPresente]);
 
@@ -750,6 +773,11 @@ export function TableroMesa({
     // carta suele cambiar de zona y desmontarse, y entonces no hay click.
     recienSoltada.current = true;
     setTimeout(() => (recienSoltada.current = false), 0);
+    desdeDonde(
+      uid,
+      e.clientX - (CARTA_W * escala) / 2,
+      e.clientY - (CARTA_H * escala) / 2,
+    );
     soltar(uid, e.clientX, e.clientY);
   }
 
@@ -822,6 +850,25 @@ export function TableroMesa({
       if (r && r.left + r.width / 2 < clientX) i++;
     }
     return i;
+  }
+
+  /**
+   * R, T y M: robar, pasar el turno y la moneda. Solo con el foco dentro de la
+   * mesa (WCAG 2.1.4) y nunca al escribir, en un menu o en una ventana.
+   */
+  function atajos(e: React.KeyboardEvent<HTMLDivElement>) {
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!(e.target instanceof Element)) return;
+    if (e.target.closest("dialog, [role=menu], input, textarea, select")) return;
+    const tecla = e.key.toLowerCase();
+    if (tecla === "r" && yo.zonas.castillo.length > 0) {
+      hacer({ tipo: "robar", jugador: YO });
+    } else if (tecla === "t" && (!rival || mesa.turno.activo === YO)) {
+      hacer({ tipo: "pasarTurno" });
+    } else if (tecla === "m") {
+      hacer({ tipo: "sortear" });
+    } else return;
+    e.preventDefault();
   }
 
   function alPulsarCarta(e: React.MouseEvent<HTMLElement>, uid: string) {
@@ -1003,20 +1050,34 @@ export function TableroMesa({
               "absolute inset-y-3 w-1 rounded-full",
               girada ? "left-0" : "right-0",
               color.punto,
+              // La mitad de quien juega se enciende; la otra queda atras.
+              "transition-opacity duration-200",
+              activo !== j && "opacity-30",
             )}
           />
         )}
         {placa && (
           <div
-            className="pointer-events-none absolute inset-y-0 left-4 flex items-center gap-2.5"
+            className="pointer-events-none absolute inset-y-0 left-4 flex items-center gap-4"
             style={{ width: ANCHO_PLACA - 24 }}
           >
-            <Avatar ruta={fotoJugador?.(j.id) ?? null} lado={48} />
             <span
-              className={cn("truncate font-semibold", color.texto)}
+              className={cn(
+                "shrink-0 rounded-full outline-offset-3 outline-transparent transition-[outline-color] duration-200",
+                color.texto,
+                activo === j && "outline-3 outline-current",
+              )}
+            >
+              <Avatar ruta={fotoJugador?.(j.id) ?? null} lado={48} />
+            </span>
+            <span
+              className="flex min-w-0 flex-col leading-tight"
               style={{ fontSize: Math.min(22, 13 / escala) }}
             >
-              {quien(j.id)}
+              <span className={cn("truncate font-semibold", color.texto)}>
+                {quien(j.id)}
+              </span>
+              {activo === j && <span className="text-muted text-[0.85em]">En turno</span>}
             </span>
           </div>
         )}
@@ -1170,7 +1231,13 @@ export function TableroMesa({
   const objetivoPedido = pedido ? jugadorDe(mesa, pedido.jugador) : undefined;
 
   return (
-    <div className="-mt-6 flex flex-col gap-3">
+    // Con `tabIndex` -1, un clic en cualquier parte de la mesa deja el foco
+    // adentro, que es donde valen los atajos.
+    <div
+      tabIndex={-1}
+      onKeyDown={atajos}
+      className="-mt-6 flex flex-col gap-3 outline-none"
+    >
       {/* La barra de la partida queda fija bajo la navbar: con rival la mesa se
           recorre con el scroll, y el turno, las acciones y lo que hace el rival
           tienen que seguir a la vista. */}
@@ -1185,12 +1252,24 @@ export function TableroMesa({
           <MarcadorTurno
             turno={mesa.turno}
             onPasar={() => hacer({ tipo: "pasarTurno" })}
+            de={
+              rival && activo
+                ? {
+                    nombre: quien(activo.id),
+                    mio: activo.id === YO,
+                    color:
+                      COLOR_JUGADOR[Math.min(mesa.jugadores.indexOf(activo), 1)].texto,
+                  }
+                : undefined
+            }
           />
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => hacer({ tipo: "robar", jugador: YO })}
               disabled={yo.zonas.castillo.length === 0}
+              aria-keyshortcuts="R"
+              title="Atajo: R"
               className={BOTON_SECUNDARIO_COMPACTO}
             >
               <Hand size={14} aria-hidden="true" />
@@ -1233,9 +1312,11 @@ export function TableroMesa({
             <button
               type="button"
               onClick={() => hacer({ tipo: "sortear" })}
+              aria-keyshortcuts="M"
+              title="Atajo: M"
               className={BOTON_SECUNDARIO_COMPACTO}
             >
-              <Coins size={14} aria-hidden="true" />
+              <Coins data-moneda size={14} aria-hidden="true" />
               Lanzar moneda
             </button>
           </div>
@@ -1320,6 +1401,7 @@ export function TableroMesa({
         >
           <div ref={marco} style={{ height: altoTotal * escala }}>
             <div
+              data-lienzo
               className="bg-forge border-line rounded-panel relative origin-top-left border"
               style={{ width: ANCHO, height: altoTotal, transform: `scale(${escala})` }}
             >
@@ -1339,6 +1421,7 @@ export function TableroMesa({
           <div ref={franja} className="bg-bg sticky bottom-0 z-10 py-2">
             <div style={{ height: ALTO_ZONA * escala }}>
               <div
+                data-lienzo
                 className="relative origin-top-left"
                 style={{
                   width: ANCHO,
@@ -1356,10 +1439,29 @@ export function TableroMesa({
         <RegistroMesa
           registro={mesa.registro}
           texto={texto}
+          nombreDe={(id) => cartas.get(id)?.nombre}
+          onCarta={(id) => setVista(cartas.get(id) ?? null)}
+          turno={mesa.turno.numero}
           jugadores={mesa.jugadores.map((j) => ({ id: j.id, nombre: quien(j.id) }))}
           style={{ top: BAJO_NAVBAR + altoBarra + 12 }}
           className="h-80 xl:sticky xl:h-[30rem] xl:max-h-[calc(100dvh-16rem)]"
         />
+      </div>
+
+      {/* La region existe siempre: solo asi se anuncia lo que entra en ella. */}
+      <div
+        role="status"
+        data-turno
+        className="pointer-events-none fixed inset-x-0 top-[42%] z-30 flex justify-center"
+      >
+        {meToca !== null && (
+          <p
+            key={meToca}
+            className="tu-turno bg-panel border-brand-500 text-ink shadow-panel rounded-card border-2 px-8 py-4 text-2xl font-bold"
+          >
+            Tu turno
+          </p>
+        )}
       </div>
 
       {previa && cartaPrevia && (

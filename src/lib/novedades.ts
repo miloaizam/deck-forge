@@ -96,6 +96,18 @@ const MESA_ESPACIO: Novedad = {
   ],
 };
 
+/** Movimiento y turno (segunda ronda visual, sesion 4). */
+const MESA_MOVIMIENTO: Novedad = {
+  fecha: "2026-12-22",
+  version: "7.14.0",
+  tipo: "Mejora",
+  titulo: "En la Mesa se ve qué se movió y de quién es el turno",
+  texto: [
+    "Las cartas se deslizan de una zona a otra, también las que mueve tu rival. La mitad de quien juega queda encendida y, cuando te pasan el turno, «Tu turno» aparece al centro.",
+    "El registro va por turnos, que se pliegan, y al tocar el nombre de una carta se abre. Con la mesa seleccionada, R roba, T pasa tu turno y M lanza la moneda. Y los avisos ya no tapan los botones de arriba.",
+  ],
+};
+
 /** Leer las cartas sin abrir su menu (segunda ronda visual, sesion 3). */
 const MESA_LEER: Novedad = {
   fecha: "2026-12-22",
@@ -133,7 +145,7 @@ const MESA_PIEZAS: Novedad = {
 };
 
 export const NOVEDADES: Novedad[] = [
-  ...(MESA_ACTIVA ? [MESA_LEER, MESA_TABLERO] : []),
+  ...(MESA_ACTIVA ? [MESA_MOVIMIENTO, MESA_LEER, MESA_TABLERO] : []),
   {
     fecha: "2026-12-22",
     version: "7.11.0",

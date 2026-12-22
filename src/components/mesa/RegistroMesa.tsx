@@ -1,19 +1,42 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { ScrollText } from "lucide-react";
+import { ChevronDown, ScrollText } from "lucide-react";
 
 import type { EntradaRegistro } from "@/lib/mesa/table";
 import { cn } from "@/lib/utils";
-import { COLOR_JUGADOR, ROTULO } from "@/lib/ui";
+import { CHEVRON, COLOR_JUGADOR, ROTULO } from "@/lib/ui";
 
 interface RegistroMesaProps {
   registro: EntradaRegistro[];
   texto: (e: EntradaRegistro) => string;
+  /** El nombre de una carta, para reconocerla dentro del texto. */
+  nombreDe: (cartaId: string) => string | undefined;
+  /** Abrir una carta que nombra el registro. */
+  onCarta: (cartaId: string) => void;
+  /** El turno en curso, para numerar los del registro. */
+  turno: number;
   /** Los jugadores en el orden en que se sentaron: el 1 y el 2. */
   jugadores: { id: string; nombre: string }[];
   className?: string;
   style?: CSSProperties;
+}
+
+interface GrupoTurno {
+  turno: number;
+  lineas: EntradaRegistro[];
+}
+
+/** Lo mas nuevo arriba, por turno: pasar el turno abre el que sigue. */
+function porTurnos(registro: EntradaRegistro[], actual: number): GrupoTurno[] {
+  const grupos: GrupoTurno[] = [{ turno: actual, lineas: [] }];
+  for (const e of [...registro].reverse()) {
+    grupos[grupos.length - 1].lineas.push(e);
+    if (e.tipo === "pasarTurno") {
+      grupos.push({ turno: grupos[grupos.length - 1].turno - 1, lineas: [] });
+    }
+  }
+  return grupos.filter((g) => g.lineas.length > 0);
 }
 
 /**
@@ -25,13 +48,46 @@ interface RegistroMesaProps {
 export function RegistroMesa({
   registro,
   texto,
+  nombreDe,
+  onCarta,
+  turno,
   jugadores,
   className,
   style,
 }: RegistroMesaProps) {
-  const lineas = [...registro].reverse();
+  const ultima = registro.at(-1);
   const indice = new Map(jugadores.map((j, i) => [j.id, i]));
   const color = (por: string) => COLOR_JUGADOR[Math.min(indice.get(por) ?? 0, 1)];
+  /** El texto de una linea, con cada carta que nombra como boton. */
+  const conCartas = (e: EntradaRegistro) => {
+    const ids = new Map<string, string>();
+    for (const id of e.cartas) {
+      const nombre = id && nombreDe(id);
+      if (id && nombre) ids.set(nombre, id);
+    }
+    if (ids.size === 0) return texto(e);
+    const nombres = [...ids.keys()]
+      // La mas larga primero: «Marte» no puede cortar «Marte Vengador».
+      .sort((a, b) => b.length - a.length)
+      .map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    return texto(e)
+      .split(new RegExp(`(${nombres.join("|")})`))
+      .map((parte, i) => {
+        const id = i % 2 === 1 ? ids.get(parte) : undefined;
+        return id ? (
+          <button
+            key={i}
+            type="button"
+            onClick={() => onCarta(id)}
+            className="hover:text-accent focus-visible:outline-brand-500 rounded-[3px] text-left font-medium underline decoration-current/40 underline-offset-2 focus-visible:outline-2"
+          >
+            {parte}
+          </button>
+        ) : (
+          parte
+        );
+      });
+  };
   return (
     <aside
       aria-labelledby="mesa-registro"
@@ -64,24 +120,43 @@ export function RegistroMesa({
         </p>
       </div>
       <p className="sr-only" role="status">
-        {lineas[0] ? texto(lineas[0]) : ""}
+        {ultima ? texto(ultima) : ""}
       </p>
-      <ol className="min-h-0 flex-1 overflow-y-auto px-2 py-2">
-        {lineas.map((e) => (
-          <li
-            key={e.n}
-            className={cn(
-              "text-ink mb-1 rounded-r-[6px] border-l-[3px] px-2 py-1.5 text-[13px] leading-snug last:mb-0",
-              color(e.por).linea,
-            )}
-          >
-            <span className={cn("mr-1.5 font-semibold tabular-nums", color(e.por).texto)}>
-              {e.n}.
-            </span>
-            {texto(e)}
-          </li>
+      <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-2">
+        {porTurnos(registro, turno).map((g) => (
+          <details key={g.turno} open className="group">
+            <summary className="bg-panel text-muted hover:text-ink focus-visible:outline-brand-500 sticky top-0 z-10 flex cursor-pointer list-none items-center gap-1.5 rounded-[6px] px-1 py-1.5 text-[12px] font-semibold tabular-nums transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 [&::-webkit-details-marker]:hidden">
+              <ChevronDown
+                size={14}
+                aria-hidden="true"
+                className={cn(CHEVRON, "group-open:rotate-180")}
+              />
+              Turno {g.turno}
+            </summary>
+            <ol>
+              {g.lineas.map((e) => (
+                <li
+                  key={e.n}
+                  className={cn(
+                    "text-ink mb-1 rounded-r-[6px] border-l-[3px] px-2 py-1.5 text-[13px] leading-snug",
+                    color(e.por).linea,
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "mr-1.5 font-semibold tabular-nums",
+                      color(e.por).texto,
+                    )}
+                  >
+                    {e.n}.
+                  </span>
+                  {conCartas(e)}
+                </li>
+              ))}
+            </ol>
+          </details>
         ))}
-      </ol>
+      </div>
     </aside>
   );
 }

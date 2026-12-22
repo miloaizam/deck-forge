@@ -101,14 +101,6 @@ Sigue a la auditoría del 09-12-2026, con la mesa primero. Va por sesiones: cada
 una se publica y se borra de aquí al terminarla, y solo se frena si hay algo que
 decidir. Las decisiones ya tomadas están en `GAME.md`.
 
-### Sesión 4 · Movimiento y turno
-
-- **Por dónde empezar:** mostrar de quién es el turno (`turno.activo`), la
-  carta que se desliza entre zonas, registro por turnos y atajos R, T y M. Los
-  avisos flotantes tapan el marcador y «Partida»: moverlos en la mesa.
-- **Terminado cuando:** se respeta el movimiento reducido y ningún aviso tapa
-  un botón.
-
 ### Sesión 5 · Antes y después de jugar
 
 - **Por dónde empezar:** el lobby con las salas abiertas arriba y la práctica en

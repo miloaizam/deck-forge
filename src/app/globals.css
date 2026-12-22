@@ -140,7 +140,7 @@
   --color-errata: #8a5300;
   --color-errata-soft: #fdf3d0;
   /* Amarillo y celeste oscuros: los del tema oscuro no se leen sobre blanco. */
-  --color-jugador-1: #a16207;
+  --color-jugador-1: #854d0e;
   --color-jugador-1-soft: #fef9c3;
   --color-jugador-2: #0369a1;
   --color-jugador-2-soft: #e0f2fe;
@@ -390,6 +390,42 @@ html[data-barajas="0"] .solo-con-barajas {
   }
   .carta-3d-brillo {
     display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * «Tu turno», un momento al centro de la mesa (TableroMesa.tsx). Con
+ * movimiento reducido dura lo mismo, sin crecer: es un aviso y hay que leerlo.
+ * ------------------------------------------------------------------ */
+.tu-turno {
+  animation: tu-turno 1.8s var(--ease-out-soft) both;
+}
+@keyframes tu-turno {
+  0% {
+    opacity: 0;
+    scale: 0.96;
+  }
+  12%,
+  85% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tu-turno {
+    animation: tu-turno-quieto 1.8s step-end both !important;
+  }
+}
+@keyframes tu-turno-quieto {
+  0% {
+    visibility: visible;
+  }
+  100% {
+    visibility: hidden;
   }
 }
 

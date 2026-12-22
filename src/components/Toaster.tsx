@@ -128,7 +128,8 @@ function ToastItem({ t }: { t: Toast }) {
 /**
  * Donde se pintan los avisos de `toast()`: arriba a la derecha, bajo la navbar.
  * Abajo a la derecha esta el boton de volver arriba, y en el constructor del
- * telefono el borde de abajo es de la barra de la baraja.
+ * telefono el borde de abajo es de la barra de la baraja. La mesa los corre
+ * bajo su barra con `--aviso-*` (TableroMesa), para no tapar sus botones.
  *
  * La region `role="status"` es una sola para todo el sitio y existe siempre,
  * aunque este vacia: un lector de pantalla solo anuncia lo que entra en una
@@ -181,7 +182,7 @@ export function Toaster() {
         // El popover trae de fabrica borde, fondo, relleno y centrado: aqui se
         // quitan y se ancla arriba a la derecha. `pointer-events-none` deja
         // pulsar lo que haya debajo del hueco entre avisos.
-        className="pointer-events-none fixed top-20 right-4 bottom-auto left-auto m-0 w-[calc(100vw-2rem)] overflow-visible border-0 bg-transparent p-0 sm:right-6 sm:w-[24rem]"
+        className="pointer-events-none fixed top-(--aviso-top,5rem) right-4 bottom-auto left-auto m-0 w-[calc(100vw-2rem)] overflow-visible border-0 bg-transparent p-0 sm:right-6 sm:left-(--aviso-left,auto) sm:w-(--aviso-ancho,24rem)"
       >
         <ul className="flex flex-col">
           {lista.map((t) => (

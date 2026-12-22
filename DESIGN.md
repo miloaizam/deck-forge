@@ -77,7 +77,7 @@ algo destructivo. Siempre con su icono: el color no es el único indicador.
 | `warning` / `warning-soft` | `#FBBF24` / 10 % | `#7A4F00` / `#FDF4D6` | no se pudo, con el motivo; incompleta |
 | `accent` | | | informativo: enlace copiado |
 | `errata` / `errata-soft` | `#FCD34D` / 14 % | `#8A5300` / `#FDF3D0` | **lo que cambió una errata**: texto, nombre, raza o frecuencia, y las notas de la Banlist |
-| `jugador-1` / `-soft` | `#FACC15` | `#A16207` / `#FEF9C3` | la mesa, jugador 1: filetes, nombre y registro |
+| `jugador-1` / `-soft` | `#FACC15` | `#854D0E` / `#FEF9C3` | la mesa, jugador 1: filetes, nombre y registro |
 | `jugador-2` / `-soft` | `#38BDF8` | `#0369A1` / `#E0F2FE` | la mesa, jugador 2: filetes, nombre y registro |
 
 El dorado de errata no reutiliza `warning`: son de la misma familia, pero
@@ -174,7 +174,10 @@ Las cifras de contadores y tablas van siempre con `tabular-nums`.
   abre y cierra de golpe.
 - Lo que se anima al cerrar sigue montado mientras sale (`hidden`). Los
   cambios de alto, con `AutoHeight`.
-- Al cambiar un filtro, opacidad; nada se reordena con animación.
+- Al cambiar un filtro, opacidad; nada se reordena con animación. La mesa es
+  la excepción: sus cartas se deslizan de una zona a otra (`useMovimiento`,
+  con `element.animate`), porque ver qué se movió es parte del juego. «Tu
+  turno» dura 1,8 s, que es un aviso, y la moneda gira 0,6 s.
 - **Se respeta `prefers-reduced-motion`**, ya resuelto en `globals.css`; no lo
   anules.
 
