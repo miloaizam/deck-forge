@@ -109,6 +109,15 @@ const MESA_PIEZAS: Novedad = {
 };
 
 export const NOVEDADES: Novedad[] = [
+  {
+    fecha: "2026-12-22",
+    version: "7.11.0",
+    tipo: "Mejora",
+    titulo: "Novedades se abre desde la ayuda",
+    texto: [
+      "El enlace a Novedades ya no está al pie de cada página. Se abre desde el final de la ayuda, con el botón «?» de arriba.",
+    ],
+  },
   ...(MESA_ACTIVA ? [MESA_ESPACIO] : []),
   {
     fecha: "2026-12-10",

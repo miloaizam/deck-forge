@@ -41,7 +41,7 @@ interface NavLink {
  *
  * Seis enlaces como mucho (decision del proyecto, 27-11-2026). El Constructor
  * no va: se entra desde Mis barajas («Armar una baraja», «Editar») y es parte
- * de esa seccion. Novedades va al pie de pagina (layout raiz).
+ * de esa seccion. A Novedades se llega desde la ayuda (HelpButton).
  */
 const LINKS: NavLink[] = [
   { href: "/catalogo", label: "Catálogo", Icon: LibraryBig },
