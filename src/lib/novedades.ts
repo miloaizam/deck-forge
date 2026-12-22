@@ -96,6 +96,18 @@ const MESA_ESPACIO: Novedad = {
   ],
 };
 
+/** El tablero con jerarquia (segunda ronda visual, sesion 2). */
+const MESA_TABLERO: Novedad = {
+  fecha: "2026-12-22",
+  version: "7.12.0",
+  tipo: "Mejora",
+  titulo: "Un tablero más claro en la Mesa",
+  texto: [
+    "Las Líneas resaltan sobre los montones, las cartas van al centro de su zona y una línea violeta separa tu lado del de tu rival. Los nombres de las zonas se leen mejor y ya no se pisan.",
+    "Cada jugador tiene su color, el mismo del registro, y su foto y su nombre junto a su mano.",
+  ],
+};
+
 /** La mesa con las piezas del resto del sitio (sesion 4 de coherencia visual). */
 const MESA_PIEZAS: Novedad = {
   fecha: "2026-12-09",
@@ -109,6 +121,7 @@ const MESA_PIEZAS: Novedad = {
 };
 
 export const NOVEDADES: Novedad[] = [
+  ...(MESA_ACTIVA ? [MESA_TABLERO] : []),
   {
     fecha: "2026-12-22",
     version: "7.11.0",

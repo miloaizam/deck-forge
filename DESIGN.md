@@ -77,8 +77,8 @@ algo destructivo. Siempre con su icono: el color no es el único indicador.
 | `warning` / `warning-soft` | `#FBBF24` / 10 % | `#7A4F00` / `#FDF4D6` | no se pudo, con el motivo; incompleta |
 | `accent` | | | informativo: enlace copiado |
 | `errata` / `errata-soft` | `#FCD34D` / 14 % | `#8A5300` / `#FDF3D0` | **lo que cambió una errata**: texto, nombre, raza o frecuencia, y las notas de la Banlist |
-| `jugador-1` / `-soft` | `#FACC15` | `#A16207` / `#FEF9C3` | registro de la mesa, jugador 1 |
-| `jugador-2` / `-soft` | `#38BDF8` | `#0369A1` / `#E0F2FE` | registro de la mesa, jugador 2 |
+| `jugador-1` / `-soft` | `#FACC15` | `#A16207` / `#FEF9C3` | la mesa, jugador 1: filetes, nombre y registro |
+| `jugador-2` / `-soft` | `#38BDF8` | `#0369A1` / `#E0F2FE` | la mesa, jugador 2: filetes, nombre y registro |
 
 El dorado de errata no reutiliza `warning`: son de la misma familia, pero
 `warning` significa «no se pudo». El lazo «Errata» va en `#FACC15` con letra
@@ -148,6 +148,10 @@ Las cifras de contadores y tablas van siempre con `tabular-nums`.
 - La mesa es solo para escritorio: bajo 1024 px lo dice y no carga. En
   partida, la barra (turno, acciones, marcador y menú «Partida») queda fija
   bajo la navbar y la mano propia, fija al pie; el tablero pasa por detrás.
+- En la mesa las zonas tienen tres pesos: las Líneas son cajas anchas, el
+  Castillo lleva la suya y los demás montones van sin caja. El color de cada
+  jugador (`COLOR_JUGADOR`) va solo en filetes y en su nombre, que se dice una
+  vez, junto a su mano. Los rótulos miden 11 px reales a cualquier escala.
 
 ---
 

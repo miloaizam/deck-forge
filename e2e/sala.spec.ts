@@ -1136,6 +1136,21 @@ test("con rival, la barra y la mano quedan a la vista al recorrer la mesa", asyn
   const mano = zona(a, "Mano");
   const pasar = a.getByRole("button", { name: "Pasar turno" });
 
+  // Los rotulos caben en su zona y se leen: 11 px de verdad, ya escalados.
+  const rotulos = await a.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>("[data-zona] > p")].map((p) => {
+      const r = p.getBoundingClientRect();
+      const z = p.parentElement!.getBoundingClientRect();
+      const escala = r.width / p.offsetWidth;
+      return {
+        cabe: r.left >= z.left && r.right <= z.right,
+        px: Math.round(parseFloat(getComputedStyle(p).fontSize) * escala),
+      };
+    }),
+  );
+  expect(rotulos).toHaveLength(20);
+  expect(rotulos.every((r) => r.cabe && r.px === 11)).toBe(true);
+
   // Arriba, al medio y mas abajo: la mano entera y el turno no se mueven.
   for (const y of [0, 200, 400]) {
     await a.evaluate((alto) => window.scrollTo(0, alto), y);

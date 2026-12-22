@@ -5,7 +5,7 @@ import { ScrollText } from "lucide-react";
 
 import type { EntradaRegistro } from "@/lib/mesa/table";
 import { cn } from "@/lib/utils";
-import { ROTULO } from "@/lib/ui";
+import { COLOR_JUGADOR, ROTULO } from "@/lib/ui";
 
 interface RegistroMesaProps {
   registro: EntradaRegistro[];
@@ -15,23 +15,6 @@ interface RegistroMesaProps {
   className?: string;
   style?: CSSProperties;
 }
-
-/**
- * Cada jugador con su color (tokens `jugador-1` y `jugador-2`): un filete a la
- * izquierda, un fondo suave y el numero. El texto sigue en `ink`.
- */
-const COLOR = [
-  {
-    linea: "border-l-jugador-1 bg-jugador-1-soft",
-    numero: "text-jugador-1",
-    punto: "bg-jugador-1",
-  },
-  {
-    linea: "border-l-jugador-2 bg-jugador-2-soft",
-    numero: "text-jugador-2",
-    punto: "bg-jugador-2",
-  },
-] as const;
 
 /**
  * El registro de acciones, a un costado (GAME.md §2): para que ninguno se
@@ -48,7 +31,7 @@ export function RegistroMesa({
 }: RegistroMesaProps) {
   const lineas = [...registro].reverse();
   const indice = new Map(jugadores.map((j, i) => [j.id, i]));
-  const color = (por: string) => COLOR[Math.min(indice.get(por) ?? 0, 1)];
+  const color = (por: string) => COLOR_JUGADOR[Math.min(indice.get(por) ?? 0, 1)];
   return (
     <aside
       aria-labelledby="mesa-registro"
@@ -73,7 +56,7 @@ export function RegistroMesa({
             >
               <span
                 aria-hidden="true"
-                className={cn("size-2 shrink-0 rounded-full", COLOR[i].punto)}
+                className={cn("size-2 shrink-0 rounded-full", COLOR_JUGADOR[i].punto)}
               />
               <span className="truncate">{j.nombre}</span>
             </span>
@@ -92,9 +75,7 @@ export function RegistroMesa({
               color(e.por).linea,
             )}
           >
-            <span
-              className={cn("mr-1.5 font-semibold tabular-nums", color(e.por).numero)}
-            >
+            <span className={cn("mr-1.5 font-semibold tabular-nums", color(e.por).texto)}>
               {e.n}.
             </span>
             {texto(e)}

@@ -761,5 +761,9 @@ Cada sesión termina con algo que funciona y se puede probar, y con
   siempre fija al pie, en vez de achicar todo para que quepa (decisión del
   proyecto). La mano salió del lienzo escalado: `ALTO` ya no la incluye.
 - **Terminar, salir y abandonar** van en el menú «Partida».
-- **Cada mitad llevará el color de su jugador**, solo en filetes y nombres
-  (decisión del proyecto; sesión 2 de `TODO.md`).
+- **Cada mitad lleva el color de su jugador**, solo en filetes y nombres
+  (decisión del proyecto). Su foto y su nombre van una vez, junto a su mano:
+  las zonas del rival ya no dicen «de quién» a la vista, sí al lector de
+  pantalla.
+- **`TableroMesa` no se parte en `Zona`, `Ficha` y `Mano`**: comparten el
+  arrastre y los menús, y cada pieza pediría más de diez props.

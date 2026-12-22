@@ -710,6 +710,7 @@ function Conectada({
           ) : null
         }
         nombreJugador={(id) => (id === lado ? "Tú" : nombres[rival])}
+        fotoJugador={(id) => (id === "a" ? sala.avatar_a : sala.avatar_b)}
       />
     </>
   );

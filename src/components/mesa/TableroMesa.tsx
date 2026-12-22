@@ -8,17 +8,27 @@ import {
   type ReactNode,
 } from "react";
 import {
+  Backpack,
+  Ban,
+  Castle,
   Coins,
   Eraser,
   Eye,
+  Flag,
   Hand,
+  HandCoins,
   Layers,
   RotateCcw,
+  Shield,
   Shuffle,
+  Skull,
+  Swords,
   TriangleAlert,
+  type LucideIcon,
 } from "lucide-react";
 
 import { CardModal } from "../CardModal";
+import { Avatar } from "../nube/Avatar";
 import { toast } from "../toast";
 import { CaraOdorso } from "./CaraOdorso";
 import { DialogoMarcas } from "./DialogoMarcas";
@@ -52,6 +62,7 @@ import {
   AVISO_EN_LINEA,
   BOTON_PRIMARIO_COMPACTO,
   BOTON_SECUNDARIO_COMPACTO,
+  COLOR_JUGADOR,
   CONTORNO_CARTA,
   ROTULO,
   CONTADOR,
@@ -65,6 +76,7 @@ import {
   ALTO_ZONA,
   ANCHO,
   MANO_RIVAL,
+  ROTULO_ZONA,
   SEPARACION,
 } from "@/lib/mesa/medidas";
 
@@ -72,8 +84,10 @@ const CARTA_W = 100;
 const CARTA_H = 143;
 /** El aire entre el borde de una zona y lo que tiene adentro, por los cuatro lados. */
 const AIRE = 8;
-/** Donde empiezan las cartas, bajo el rotulo: aire, rotulo de 16 y aire. */
-const ALTO_ROTULO = AIRE + 16 + AIRE;
+/** Donde empiezan las cartas, bajo el rotulo. */
+const ALTO_ROTULO = AIRE + ROTULO_ZONA + AIRE;
+/** Lo que ocupan la foto y el nombre de un jugador al borde de su mano. */
+const ANCHO_PLACA = 190;
 /** El `top` de la fila `n` de zonas. */
 const fila = (n: number) => 16 + n * (ALTO_ZONA + 10);
 /** Donde terminan las tres filas. */
@@ -120,6 +134,32 @@ function cajaRival(zona: Zona): Caja {
   };
 }
 
+/** Lo que se ve, tenue, en una zona sin cartas. */
+const ICONO_ZONA: Record<Zona, LucideIcon> = {
+  ataque: Swords,
+  defensa: Shield,
+  apoyo: Flag,
+  reserva: Coins,
+  oroPagado: HandCoins,
+  castillo: Castle,
+  cementerio: Skull,
+  destierro: Ban,
+  soporte: Backpack,
+  mano: Hand,
+};
+
+/**
+ * Cuanto pesa cada zona: las Lineas son el campo, el Castillo destaca entre
+ * los montones y lo demas va callado, sin caja.
+ */
+function pesoDe(zona: Zona): string {
+  if (zona === "ataque" || zona === "defensa" || zona === "apoyo") {
+    return "bg-panel/80 border-line";
+  }
+  if (zona === "castillo") return "bg-panel border-line";
+  return zona === "mano" ? "bg-surface border-line" : "border-transparent";
+}
+
 /** El orden en que se ofrecen los destinos en «Mandar a». */
 const DESTINOS: Zona[] = [
   "mano",
@@ -143,13 +183,21 @@ interface Revisando {
 }
 
 /**
- * Donde va la carta numero `i` de `n` en una fila de ancho `w`. Se mide por
- * dentro del borde de 1, como el `left` de lo que va adentro.
+ * Donde va la carta numero `i` de `n` en una fila de ancho `w`, con la fila
+ * al centro. Se mide por dentro del borde de 1, como el `left` de lo que va
+ * adentro. `margen` es lo que se deja libre a cada lado.
  */
-function izquierdaEnFila(i: number, n: number, w: number): number {
-  const libre = w - 2 - 2 * AIRE - CARTA_W;
-  const paso = n > 1 ? Math.min(CARTA_W + 8, libre / (n - 1)) : 0;
-  return AIRE + i * paso;
+function izquierdaEnFila(
+  i: number,
+  n: number,
+  w: number,
+  margen = AIRE,
+  carta = CARTA_W,
+  pasoMaximo = CARTA_W + 8,
+): number {
+  const libre = w - 2 - 2 * margen - carta;
+  const paso = n > 1 ? Math.min(pasoMaximo, libre / (n - 1)) : 0;
+  return margen + (libre - (n - 1) * paso) / 2 + i * paso;
 }
 
 interface MenuAbierto {
@@ -218,6 +266,8 @@ interface TableroMesaProps {
   cabecera: ReactNode;
   /** Con rival: como se llama cada jugador, para el registro y los rotulos. */
   nombreJugador?: (id: string) => string;
+  /** Con rival: la foto de cada jugador (`Avatar`), al borde de su mano. */
+  fotoJugador?: (id: string) => string | null;
   /** Algo mas sobre la mesa: el estado de la conexion en el 1v1. */
   aviso?: ReactNode;
 }
@@ -238,6 +288,7 @@ export function TableroMesa({
   formato,
   cabecera,
   nombreJugador,
+  fotoJugador,
   aviso,
 }: TableroMesaProps) {
   const [menu, setMenu] = useState<MenuAbierto | null>(null);
@@ -831,6 +882,12 @@ export function TableroMesa({
     const propia = j.id === YO;
     const rotulo = propia ? NOMBRE_ZONA[zona] : `${NOMBRE_ZONA[zona]} de ${quien(j.id)}`;
     const centro = (caja.w - 2 - CARTA_W) / 2;
+    const color = COLOR_JUGADOR[Math.min(mesa.jugadores.indexOf(j), 1)];
+    const esLinea = zona === "ataque" || zona === "defensa" || zona === "apoyo";
+    // Con rival, cada mano lleva al borde de quien es, y las cartas le dejan sitio.
+    const placa = rival !== null && zona === "mano";
+    const margen = placa ? ANCHO_PLACA : AIRE;
+    const Icono = ICONO_ZONA[zona];
     return (
       <section
         key={`${j.id}-${zona}`}
@@ -839,24 +896,65 @@ export function TableroMesa({
         data-jugador={j.id}
         className={cn(
           "border-line rounded-card absolute border",
-          enJuego(zona) ? "bg-panel/60" : "bg-surface/60",
-          arrastre?.x != null && "border-dashed",
+          pesoDe(zona),
+          arrastre?.x != null && "border-line border-dashed",
           // Donde caeria la carta: el anillo de la marca, el mismo del foco.
           arrastre?.sobre === `${j.id}:${zona}` &&
             "outline-brand-500 outline-2 outline-offset-2",
         )}
         style={{ left: caja.x, top: caja.y, width: caja.w, height: caja.h }}
       >
+        {/* El filete del jugador, al borde de fuera de sus Lineas. */}
+        {rival && esLinea && (
+          <span
+            aria-hidden="true"
+            className={cn(
+              "absolute inset-y-3 w-1 rounded-full",
+              girada ? "left-0" : "right-0",
+              color.punto,
+            )}
+          />
+        )}
+        {placa && (
+          <div
+            className="pointer-events-none absolute inset-y-0 left-4 flex items-center gap-2.5"
+            style={{ width: ANCHO_PLACA - 24 }}
+          >
+            <Avatar ruta={fotoJugador?.(j.id) ?? null} lado={48} />
+            <span
+              className={cn("truncate font-semibold", color.texto)}
+              style={{ fontSize: Math.min(22, 13 / escala) }}
+            >
+              {quien(j.id)}
+            </span>
+          </div>
+        )}
         <p
-          // A 12 px y no a 11: la mesa se dibuja escalada, y a 11 no se lee.
+          // El tamano deshace la escala de la mesa: 11 px de verdad en la
+          // pantalla. De quien es lo dicen el color y la placa, no el rotulo.
           className={cn(
             ROTULO,
-            "bg-panel/90 pointer-events-none absolute top-2 left-1/2 z-10 -translate-x-1/2 rounded px-1 text-[12px] leading-4 font-semibold whitespace-nowrap",
+            "pointer-events-none absolute top-2 left-1/2 z-10 -translate-x-1/2 rounded px-1.5 font-semibold tracking-[0.06em] whitespace-nowrap",
+            // Lo anexado asoma por arriba y pasa por detras del rotulo.
+            lista.some((u) => dependientes(mesa, u).length > 0) && "bg-panel/90",
           )}
+          style={{ fontSize: Math.min(20, 11 / escala), lineHeight: `${ROTULO_ZONA}px` }}
         >
-          {rotulo}
-          <span className="ml-1.5 font-normal tabular-nums">{lista.length}</span>
+          {NOMBRE_ZONA[zona]}
+          <span className={cn("ml-2 tabular-nums", lista.length > 0 && "text-ink")}>
+            {lista.length}
+          </span>
         </p>
+
+        {lista.length === 0 && (
+          <Icono
+            aria-hidden="true"
+            size={zona === "mano" && girada ? 32 : 44}
+            strokeWidth={1.5}
+            className="text-muted absolute left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-30"
+            style={{ top: (ALTO_ROTULO + caja.h - AIRE) / 2 }}
+          />
+        )}
 
         {/* La mano del rival: solo los dorsos, y cuantas son. */}
         {girada && zona === "mano"
@@ -866,9 +964,7 @@ export function TableroMesa({
                 aria-hidden="true"
                 className="border-line rounded-mini absolute overflow-hidden border"
                 style={{
-                  left:
-                    AIRE +
-                    i * Math.min(40, (caja.w - 60) / Math.max(1, lista.length - 1)),
+                  left: izquierdaEnFila(i, lista.length, caja.w, margen, 36, 40),
                   top: ALTO_ROTULO,
                   width: 36,
                   height: 51,
@@ -881,7 +977,7 @@ export function TableroMesa({
             lista.map((uid, i) =>
               fichaEnMesa(
                 uid,
-                izquierdaEnFila(i, lista.length, caja.w),
+                izquierdaEnFila(i, lista.length, caja.w, margen),
                 ALTO_ROTULO,
                 girada,
               ),
@@ -1133,10 +1229,18 @@ export function TableroMesa({
         >
           <div ref={marco} style={{ height: altoTotal * escala }}>
             <div
-              className="bg-surface border-line rounded-panel relative origin-top-left border"
+              className="bg-forge border-line rounded-panel relative origin-top-left border"
               style={{ width: ANCHO, height: altoTotal, transform: `scale(${escala})` }}
             >
               {rival && ZONAS.map((z) => zonaEnMesa(z, rival, true))}
+              {/* El centro de la mesa, entre las dos Lineas de Ataque. */}
+              {rival && (
+                <span
+                  aria-hidden="true"
+                  className="bg-brand-500 absolute inset-x-4 h-0.5 rounded-full"
+                  style={{ top: ALTO_RIVAL + (SEPARACION + 16) / 2 - 1 }}
+                />
+              )}
               {ZONAS.map((z) => z !== "mano" && zonaEnMesa(z, yo, false))}
             </div>
           </div>

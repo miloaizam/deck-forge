@@ -97,20 +97,9 @@ sesión iniciada, que el preview sin Supabase no muestra:
 
 ## Segunda ronda visual
 
-Sigue a la auditoría del 09-12-2026, con la mesa primero. Va por sesiones y al
-cerrar cada una se muestran capturas antes de seguir. La sesión 1 (barra y mano
-fijas) está hecha.
-
-### Sesión 2 · Un tablero con jerarquía
-
-- **Por dónde empezar:** separar `Zona`, `Ficha` y `Mano` de `TableroMesa.tsx`
-  sin cambiar nada visible. Después: las Líneas pesan más que los montones, las
-  dos Líneas de Ataque se miran en una franja central, y cada mitad lleva el
-  color, la foto y el nombre de su jugador una sola vez (los rótulos del rival
-  se pisan: «Oro Pagado de…» con «Mazo de Soporte de…»). Rótulos de 11 px
-  reales a cualquier escala e icono tenue en las zonas vacías.
-- **Terminado cuando:** ningún rótulo se pisa a 1280 px y se ve bien en los dos
-  temas.
+Sigue a la auditoría del 09-12-2026, con la mesa primero. Va por sesiones: cada
+una se publica y se borra de aquí al terminarla, y solo se frena si hay algo que
+decidir. Las decisiones ya tomadas están en `GAME.md`.
 
 ### Sesión 3 · Leer las cartas en la mesa
 

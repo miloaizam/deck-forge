@@ -297,6 +297,23 @@ export const COPIAS = cn(PASTILLA, "text-ink font-semibold tabular-nums");
 export const CONTADOR =
   "bg-brand-600 inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1.5 text-[11px] font-semibold text-white tabular-nums";
 
+/**
+ * El color de cada jugador de la mesa, por el orden en que se sentaron: en
+ * filetes, en su nombre y en el registro. Nunca en el fondo de su mitad.
+ */
+export const COLOR_JUGADOR = [
+  {
+    linea: "border-l-jugador-1 bg-jugador-1-soft",
+    texto: "text-jugador-1",
+    punto: "bg-jugador-1",
+  },
+  {
+    linea: "border-l-jugador-2 bg-jugador-2-soft",
+    texto: "text-jugador-2",
+    punto: "bg-jugador-2",
+  },
+] as const;
+
 /** El tono de una accion que se confirma en un modal. */
 export type TonoAccion = "peligro" | "aviso" | "normal";
 
