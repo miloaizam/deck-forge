@@ -767,3 +767,7 @@ Cada sesión termina con algo que funciona y se puede probar, y con
   pantalla.
 - **`TableroMesa` no se parte en `Zona`, `Ficha` y `Mano`**: comparten el
   arrastre y los menús, y cada pieza pediría más de diez props.
+- **La portada de la baraja propia se ve en la sala; la del rival no**, porque
+  su lista es secreta.
+- **«Jugar otra»** crea una sala nueva con el mismo formato y la misma serie:
+  el rival entra con el código nuevo.

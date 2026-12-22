@@ -8,6 +8,7 @@ import {
   Flag,
   Link2,
   LogOut,
+  Plus,
   Trophy,
   Undo2,
   CloudOff,
@@ -29,6 +30,7 @@ import { useDecks } from "../decks/use-decks";
 import { DeckListSkeleton } from "../Skeleton";
 import { toast } from "../toast";
 import {
+  crearSala,
   guardarBaraja,
   leerPrivado,
   latido,
@@ -37,6 +39,7 @@ import {
   salirDeSala,
   verSala,
 } from "./sala-api";
+import { cartaDePortada } from "@/lib/deck";
 import { indiceDe, isLegal, validateDeck } from "@/lib/deck-rules";
 import { NOMBRE_FORMATO } from "@/lib/formatos";
 import { miLado, NOMBRE_ESTADO_SALA, nombreEnSala, type Sala } from "@/lib/mesa/sala";
@@ -133,7 +136,7 @@ export function SalaDetalle({ id, uid }: { id: string; uid: string }) {
     <ConCatalogo esqueleto={<DeckListSkeleton />}>
       {(_, deFormato) =>
         sala.estado === "terminada" ? (
-          <SalaTerminada sala={sala} uid={uid} />
+          <SalaTerminada sala={sala} uid={uid} recibida={recibida} />
         ) : // Con los dos listos, la sala es la mesa (sesion 5).
         sala.estado === "entre_juegos" && miLado(sala, uid) ? (
           <EntreJuegos
@@ -178,7 +181,17 @@ export function SalaDetalle({ id, uid }: { id: string; uid: string }) {
  * decidia, o por abandono (sesiones 6 y 7). La partida ya se borro de la
  * base; queda solo el marcador, quien gano y por que.
  */
-function SalaTerminada({ sala, uid }: { sala: Sala; uid: string }) {
+function SalaTerminada({
+  sala,
+  uid,
+  recibida,
+}: {
+  sala: Sala;
+  uid: string;
+  recibida: number;
+}) {
+  const router = useRouter();
+  const [creando, setCreando] = useState(false);
   const lado = miLado(sala, uid);
   const gane = sala.ganador === uid;
   const rival = lado === "a" ? nombreEnSala(sala, "b") : nombreEnSala(sala, "a");
@@ -213,27 +226,72 @@ function SalaTerminada({ sala, uid }: { sala: Sala; uid: string }) {
           : "Te rendiste en el último juego."
         : `Al mejor de ${sala.mejor_de}.`;
   }
+  const juegos = sala.victorias_a + sala.victorias_b + sala.empates;
+  const detalle = [
+    NOMBRE_FORMATO[sala.formato],
+    `al mejor de ${sala.mejor_de}`,
+    ...(juegos > 0 ? [`${juegos} ${juegos === 1 ? "juego" : "juegos"}`] : []),
+    ...(sala.empates > 0
+      ? [`${sala.empates} ${sala.empates === 1 ? "empate" : "empates"}`]
+      : []),
+  ].join(" · ");
+
+  /** Otra sala con el mismo formato y la misma serie: el codigo es nuevo. */
+  async function otra() {
+    setCreando(true);
+    try {
+      const { id } = await crearSala(sala.formato, sala.mejor_de);
+      router.push(`/mesa/?s=${id}`);
+    } catch (e) {
+      toast(mensajeDeSala(e), "warning");
+      setCreando(false);
+    }
+  }
+
   return (
     <section
       aria-labelledby="sala-titulo"
-      className="mx-auto flex max-w-xl flex-col items-center gap-4 py-10 text-center"
+      className="mx-auto flex w-full max-w-3xl flex-col gap-8 py-6"
     >
-      {gane ? (
-        <Trophy size={40} aria-hidden="true" className="text-accent" />
-      ) : (
-        <Flag size={40} aria-hidden="true" className="text-muted" />
-      )}
-      <h1 id="sala-titulo" className={cn(TITULO_PAGINA, "tabular-nums")}>
-        {titulo}
-      </h1>
-      {porque && <p className="text-muted text-[15px]">{porque}</p>}
-      <p className="text-muted text-[14px]">
-        Sala <span className={CODIGO_SALA}>{sala.codigo}</span> ·{" "}
-        {NOMBRE_FORMATO[sala.formato]} · al mejor de {sala.mejor_de}
-      </p>
-      <Link href="/mesa/" className={cn(BOTON_PRIMARIO, "mt-2")}>
-        Volver a la mesa
-      </Link>
+      <header className="flex flex-col items-center gap-3 text-center">
+        {gane ? (
+          <Trophy size={40} aria-hidden="true" className="text-accent" />
+        ) : (
+          <Flag size={40} aria-hidden="true" className="text-muted" />
+        )}
+        <h1 id="sala-titulo" className={cn(TITULO_PAGINA, "tabular-nums")}>
+          {titulo}
+        </h1>
+        {porque && <p className="text-muted text-[15px]">{porque}</p>}
+      </header>
+
+      <Enfrentamiento
+        sala={sala}
+        uid={uid}
+        recibida={recibida}
+        modo={{ tipo: "final" }}
+      />
+
+      <div className="flex flex-col items-center gap-4">
+        <p className="text-muted text-center text-[14px]">
+          Sala <span className={CODIGO_SALA}>{sala.codigo}</span> · {detalle}
+        </p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => void otra()}
+            disabled={creando}
+            title="Crea una sala nueva con el mismo formato y la misma serie"
+            className={BOTON_PRIMARIO}
+          >
+            <Plus size={16} aria-hidden="true" />
+            Jugar otra
+          </button>
+          <Link href="/mesa/" className={BOTON_SECUNDARIO}>
+            Volver a la mesa
+          </Link>
+        </div>
+      </div>
     </section>
   );
 }
@@ -337,6 +395,7 @@ function SalaAbierta({
   const listoConBaraja = listo
     ? (decks.find((d) => d.id === idListo) ?? guardada ?? null)
     : null;
+  const deLaSala = listoConBaraja ?? baraja;
   const visibles = listo ? (listoConBaraja ? [listoConBaraja] : []) : decks;
 
   return (
@@ -394,6 +453,9 @@ function SalaAbierta({
           uid={uid}
           recibida={recibida}
           modo={{ tipo: "sala" }}
+          portada={
+            deLaSala ? cartaDePortada(deLaSala, indiceSala.porId)?.thumb : undefined
+          }
         />
       </div>
 

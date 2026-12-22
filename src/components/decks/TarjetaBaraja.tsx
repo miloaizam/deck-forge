@@ -7,7 +7,7 @@ import { Check, EyeOff, Globe } from "lucide-react";
 
 import { marcarCargada } from "../CardTile";
 import { EstadoPastilla, estadoDeBaraja } from "./DeckIssues";
-import { deckTitle, portadaPorDefecto } from "@/lib/deck";
+import { cartaDePortada, deckTitle } from "@/lib/deck";
 import {
   deckStats,
   resolveDeck,
@@ -75,10 +75,7 @@ export function TarjetaBaraja({
   const estado = estadoDeBaraja(validateDeck(deck, index));
   // La elegida en /baraja o, si no hay, su Aliado con mas copias: la misma
   // regla que la Comunidad.
-  const portadaId =
-    (deck.portada && index.porId.has(deck.portada) ? deck.portada : null) ??
-    portadaPorDefecto(deck.principal, (id) => index.porId.get(id)?.tipo);
-  const portada = portadaId ? index.porId.get(portadaId) : undefined;
+  const portada = cartaDePortada(deck, index.porId);
 
   return (
     <li

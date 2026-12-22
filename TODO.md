@@ -101,12 +101,6 @@ Sigue a la auditoría del 09-12-2026, con la mesa primero. Va por sesiones: cada
 una se publica y se borra de aquí al terminarla, y solo se frena si hay algo que
 decidir. Las decisiones ya tomadas están en `GAME.md`.
 
-### Sesión 5 · Antes y después de jugar
-
-- **Por dónde empezar:** el lobby con las salas abiertas arriba y la práctica en
-  su tarjeta, `Enfrentamiento` con la portada propia y una pantalla de final.
-- **Terminado cuando:** entrar, esperar y terminar se ven del mismo sitio.
-
 ### Sesión 6 · Las marcas de las cartas
 
 - **Por dónde empezar:** `CardRibbons` y `.lazo`: el lazo tapa el coste. Pasa a

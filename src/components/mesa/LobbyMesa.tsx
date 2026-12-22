@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { DoorOpen, LogIn, Plus, User } from "lucide-react";
 
+import { AutoHeight } from "../AutoHeight";
 import { Select } from "../Select";
-import { Skeleton } from "../Skeleton";
 import { crearSala, mensajeDeSala, misSalas, unirseASala } from "./sala-api";
 import { NOMBRE_FORMATO } from "@/lib/formatos";
 import {
@@ -35,7 +35,7 @@ const CAJA = `${PANEL} flex flex-col gap-4`;
 
 /**
  * La entrada de la mesa: crear una sala (formato y mejor de 3 o 5), unirse
- * con un codigo y volver a las salas abiertas.
+ * con un codigo, practicar en solitario y volver a las salas abiertas.
  */
 export function LobbyMesa({ codigoInicial }: { codigoInicial: string | null }) {
   const router = useRouter();
@@ -86,19 +86,51 @@ export function LobbyMesa({ codigoInicial }: { codigoInicial: string | null }) {
   }
 
   return (
-    <section aria-labelledby="mesa-titulo" className="flex flex-col gap-10">
+    <section aria-labelledby="mesa-titulo" className="flex flex-col">
       {/* La cabecera de las demas paginas (Mis barajas, la Comunidad…). */}
-      <div>
+      <div className="mb-10">
         <p className="eyebrow mb-3">Mesa</p>
         <h1 id="mesa-titulo" className={TITULO_PAGINA}>
           Salas de juego
         </h1>
         <p className="text-muted mt-3 leading-relaxed">
-          Prueba tus barajas contra otra cuenta. Crea una sala y comparte su código, o
-          únete a la de alguien más. Nada se juega solo: cada uno mueve sus cartas y los
-          efectos se conversan.
+          Crea una sala y comparte su código, o únete a la de otra persona.
         </p>
       </div>
+
+      {/* Volver a una partida es lo mas urgente: va primero, y solo si hay. El
+          alto se anima, para que al llegar no empuje de golpe lo de abajo. */}
+      <AutoHeight className={cn(salas?.length && "pb-10")}>
+        {salas && salas.length > 0 && (
+          <section aria-labelledby="mesa-abiertas" className="aparece">
+            <h2 id="mesa-abiertas" className={TITULO_PANEL}>
+              Tus salas abiertas
+            </h2>
+            <ul className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+              {salas.map((s) => (
+                <li key={s.id}>
+                  <Link
+                    href={`/mesa/?s=${s.id}`}
+                    className={cn(
+                      BOTON_SECUNDARIO,
+                      "bg-panel h-auto w-full flex-wrap justify-between gap-y-1 py-3.5",
+                    )}
+                  >
+                    <span className={cn(CODIGO_SALA, "text-ink flex items-center gap-2")}>
+                      <DoorOpen size={16} aria-hidden="true" className="text-accent" />
+                      {s.codigo}
+                    </span>
+                    <span className="text-muted text-[13px]">
+                      {NOMBRE_FORMATO[s.formato]} · al mejor de {s.mejor_de} ·{" "}
+                      {NOMBRE_ESTADO_SALA[s.estado]}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </AutoHeight>
 
       <div className="flex flex-col gap-4">
         {error && (
@@ -129,23 +161,16 @@ export function LobbyMesa({ codigoInicial }: { codigoInicial: string | null }) {
               onChange={(v) => setMejorDe(v === "5" ? 5 : 3)}
               format={(v) => `Al mejor de ${v}`}
             />
-            {/* Crear sala y la practica en solitario, mitad y mitad. Crear es
-                lo principal del lobby: un solo primario (DESIGN.md §6). */}
-            <div className="mt-auto grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={crear}
-                disabled={ocupado}
-                className={BOTON_PRIMARIO}
-              >
-                <Plus size={16} aria-hidden="true" />
-                Crear sala
-              </button>
-              <Link href="/mesa/practica/" className={BOTON_SECUNDARIO}>
-                <User size={16} aria-hidden="true" />
-                Solitario
-              </Link>
-            </div>
+            {/* Lo principal del lobby: un solo primario (DESIGN.md §6). */}
+            <button
+              type="button"
+              onClick={crear}
+              disabled={ocupado}
+              className={cn(BOTON_PRIMARIO, "mt-auto")}
+            >
+              <Plus size={16} aria-hidden="true" />
+              Crear sala
+            </button>
           </div>
 
           <form
@@ -181,42 +206,15 @@ export function LobbyMesa({ codigoInicial }: { codigoInicial: string | null }) {
 
           {/* Tercera columna desde lg; en md, a todo el ancho bajo las dos. */}
           <div className={cn(CAJA, "md:col-span-2 lg:col-span-1")}>
-            <h2 className={TITULO_PANEL}>Tus salas abiertas</h2>
-            {salas === null ? (
-              // La forma de la lista de salas: dos filas del alto de cada enlace.
-              <div aria-busy="true" className="flex flex-col gap-2">
-                <span className="sr-only">Cargando tus salas…</span>
-                <Skeleton className="rounded-chip h-[70px] w-full" />
-                <Skeleton className="rounded-chip h-[70px] w-full" />
-              </div>
-            ) : salas.length === 0 ? (
-              <p className="text-muted text-[14px]">No tienes salas abiertas.</p>
-            ) : (
-              <ul className="flex flex-col gap-2">
-                {salas.map((s) => (
-                  <li key={s.id}>
-                    <Link
-                      href={`/mesa/?s=${s.id}`}
-                      className={cn(
-                        BOTON_SECUNDARIO,
-                        "h-auto w-full flex-wrap justify-between gap-y-1 py-3",
-                      )}
-                    >
-                      <span
-                        className={cn(CODIGO_SALA, "text-ink flex items-center gap-2")}
-                      >
-                        <DoorOpen size={16} aria-hidden="true" className="text-accent" />
-                        {s.codigo}
-                      </span>
-                      <span className="text-muted text-[13px]">
-                        {NOMBRE_FORMATO[s.formato]} · al mejor de {s.mejor_de} ·{" "}
-                        {NOMBRE_ESTADO_SALA[s.estado]}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <h2 className={TITULO_PANEL}>Solitario</h2>
+            <p className="text-muted text-[14px] leading-relaxed">
+              Juega una de tus barajas sin rival, con la misma mesa, para probar manos y
+              ensayar tus primeros turnos.
+            </p>
+            <Link href="/mesa/practica/" className={cn(BOTON_SECUNDARIO, "mt-auto")}>
+              <User size={16} aria-hidden="true" />
+              Practicar
+            </Link>
           </div>
         </div>
       </div>

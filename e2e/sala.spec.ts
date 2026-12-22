@@ -1018,6 +1018,12 @@ test("una serie al mejor de 3 de principio a fin: declarar, anular, side y rendi
   expect(sala.ronda).toBe(3);
   // Sin historial: la partida se borro.
   expect(base.privado.filter((p) => p.mesa === sala.id)).toEqual([]);
+
+  // «Jugar otra» abre una sala nueva con lo mismo.
+  const vieja = a.url();
+  await a.getByRole("button", { name: "Jugar otra" }).click();
+  await expect(a.getByText("Esperando rival…")).toBeVisible();
+  expect(a.url()).not.toBe(vieja);
 });
 
 test("entre juegos, si el rival no vuelve en dos minutos, la serie es del que se quedo", async ({

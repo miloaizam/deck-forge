@@ -129,7 +129,7 @@ const MESA: FaqSection = {
     {
       pregunta: "¿Puedo practicar solo?",
       respuesta: [
-        "Sí: en **Mesa**, con el botón **«Solitario»**, junto a «Crear sala». Eliges una de tus barajas y la juegas sin rival, con la misma mesa.",
+        "Sí: en **Mesa**, en la tarjeta **«Solitario»**, con el botón **«Practicar»**. Eliges una de tus barajas y la juegas sin rival, con la misma mesa.",
       ],
     },
   ],

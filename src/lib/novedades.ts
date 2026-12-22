@@ -96,6 +96,18 @@ const MESA_ESPACIO: Novedad = {
   ],
 };
 
+/** Entrar, esperar y terminar (segunda ronda visual, sesion 5). */
+const MESA_SALAS: Novedad = {
+  fecha: "2026-12-22",
+  version: "7.15.0",
+  tipo: "Mejora",
+  titulo: "Volver a una sala y jugar otra serie, más a mano",
+  texto: [
+    "En Mesa, tus salas abiertas salen primero y practicar en solitario tiene su propia tarjeta. En la sala, la portada de tu baraja acompaña tu nombre; tu rival no la ve.",
+    "Al terminar una serie se ve el marcador con los dos jugadores, y «Jugar otra» crea una sala nueva con el mismo formato y la misma serie.",
+  ],
+};
+
 /** Movimiento y turno (segunda ronda visual, sesion 4). */
 const MESA_MOVIMIENTO: Novedad = {
   fecha: "2026-12-22",
@@ -145,7 +157,7 @@ const MESA_PIEZAS: Novedad = {
 };
 
 export const NOVEDADES: Novedad[] = [
-  ...(MESA_ACTIVA ? [MESA_MOVIMIENTO, MESA_LEER, MESA_TABLERO] : []),
+  ...(MESA_ACTIVA ? [MESA_SALAS, MESA_MOVIMIENTO, MESA_LEER, MESA_TABLERO] : []),
   {
     fecha: "2026-12-22",
     version: "7.11.0",

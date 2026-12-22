@@ -27,7 +27,7 @@ import {
   mensajeDeSala,
 } from "./sala-api";
 import { reloj, useAbandono } from "./use-abandono";
-import { copiesOf, totalCards } from "@/lib/deck";
+import { cartaDePortada, copiesOf, totalCards } from "@/lib/deck";
 import { indiceDe, isLegal, validateDeck } from "@/lib/deck-rules";
 import type { Lado } from "@/lib/mesa/red";
 import {
@@ -348,6 +348,11 @@ export function EntreJuegos({
           uid={uid}
           recibida={recibida}
           modo={{ tipo: "entre", juego }}
+          portada={
+            privado && privado !== "error"
+              ? cartaDePortada(privado.baraja, indice.porId)?.thumb
+              : undefined
+          }
         />
 
         {restante !== null && (

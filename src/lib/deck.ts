@@ -130,6 +130,17 @@ export function portadaPorDefecto(
   );
 }
 
+/** La carta de portada: la elegida si sigue en el catalogo, o la de por defecto. */
+export function cartaDePortada<C extends { tipo: string }>(
+  deck: Pick<Deck, "portada" | "principal">,
+  porId: ReadonlyMap<string, C>,
+): C | undefined {
+  const elegida = deck.portada ? porId.get(deck.portada) : undefined;
+  if (elegida) return elegida;
+  const id = portadaPorDefecto(deck.principal, (x) => porId.get(x)?.tipo);
+  return id ? porId.get(id) : undefined;
+}
+
 export function addCard(deck: Deck, cardId: string, zone: DeckZone, cuantas = 1): Deck {
   return setQuantity(deck, cardId, zone, copiesOf(deck, cardId, zone) + cuantas);
 }
