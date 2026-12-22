@@ -99,13 +99,13 @@ sesión iniciada, que el preview sin Supabase no muestra:
 
 ### La prueba del rival que no vuelve falla siempre
 
-`e2e/sala.spec.ts:844` («si el rival no vuelve en dos minutos…») no ve el
+`e2e/sala.spec.ts:215` («si el rival no vuelve en dos minutos…») no ve el
 aviso «Invitado se desconectó. Si no vuelve en m:ss, la serie es tuya.»
 (línea 858). Falla igual con y sin los cambios de coherencia visual.
 
 - **Por dónde empezar:** ver si el aviso cambió de texto o si la
   desconexión simulada ya no dispara la presencia; correrla sola con
-  `pnpm exec playwright test e2e/sala.spec.ts:844 --project=escritorio`.
+  `pnpm exec playwright test e2e/sala.spec.ts:215 --project=escritorio`.
 - **Terminado cuando:** pasa en `pnpm run e2e`.
 
 ### Los enlaces viejos `/mazo/?d=…` dan 404

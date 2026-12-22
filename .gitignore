@@ -56,3 +56,6 @@ __pycache__/
 # playwright
 /test-results/
 /playwright-report/
+
+# capturas (pnpm run capturas)
+/capturas/salida/
