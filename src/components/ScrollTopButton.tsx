@@ -29,7 +29,8 @@ const enElServidor = () => false;
  */
 export function ScrollTopButton() {
   const visible = useSyncExternalStore(subscribe, lejosDelInicio, enElServidor);
-  const enConstructor = usePathname().startsWith("/constructor");
+  const ruta = usePathname();
+  const enConstructor = ruta.startsWith("/constructor");
 
   const subir = () => {
     // Con "reducir movimiento" el salto es instantaneo (DESIGN.md, movimiento).
@@ -39,6 +40,9 @@ export function ScrollTopButton() {
     // logotipo de la navbar) para que el teclado siga desde ahi.
     document.querySelector<HTMLElement>("header a")?.focus({ preventScroll: true });
   };
+
+  // En la mesa taparia la ultima carta de la mano, que va fija al pie.
+  if (ruta.startsWith("/mesa")) return null;
 
   return (
     <button

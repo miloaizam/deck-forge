@@ -95,7 +95,7 @@ const MESA: FaqSection = {
       pregunta: "¿Cómo muevo las cartas?",
       respuesta: [
         "**Arrástralas** de una zona a otra, o toca una carta para abrir su **menú** (mandarla a otra zona, voltearla, ponerle contadores…). Cada zona tiene el suyo: el del **Castillo** roba, bota, mira, muestra, busca y baraja. Al arrastrar, la zona donde caería la carta se marca. Todo se puede hacer también con el **teclado**: **Tab** entra al tablero, las **flechas** pasan de una carta a otra y **Enter** abre su menú.",
-        "Arriba están el **turno**, **Pasar turno**, **Mulligan**, **Agrupar** y **Lanzar moneda**, y un aviso dice lo que salió y cuándo el rival te pasa el turno. Las fases no se marcan: se conversan entre los dos. A un costado va el **registro** con todo lo que pasó, cada jugador con su color: **amarillo** quien creó la sala y **celeste** quien entró.",
+        "Arriba, siempre a la vista, están el **turno**, **Pasar turno**, **Mulligan**, **Agrupar** y **Lanzar moneda**, y un aviso dice lo que salió y cuándo el rival te pasa el turno. Las fases no se marcan: se conversan entre los dos. A un costado va el **registro** con todo lo que pasó, cada jugador con su color: **amarillo** quien creó la sala y **celeste** quien entró. Con rival, la mesa se recorre hacia abajo y **tu mano queda fija** al pie de la pantalla.",
       ],
     },
     {
@@ -108,7 +108,7 @@ const MESA: FaqSection = {
     {
       pregunta: "¿Cómo termina un juego y la serie?",
       respuesta: [
-        "Con **«Terminar juego»**, arriba de la mesa: declara si **ganaste, perdiste o fue empate**, y tu rival lo confirma. Si **no está de acuerdo**, el juego se **anula** y se juega de nuevo, sin sumar. **«Rendirme»** le da el juego a tu rival en el acto.",
+        "Con **«Terminar juego»**, en el menú **«Partida»** de arriba: declara si **ganaste, perdiste o fue empate**, y tu rival lo confirma. Si **no está de acuerdo**, el juego se **anula** y se juega de nuevo, sin sumar. **«Rendirme»** le da el juego a tu rival en el acto.",
         "Entre un juego y otro puedes **cambiar cartas con tu Mazo de Soporte**, una por otra y siempre con 50 en el Castillo. Los cambios siguen para el resto de la serie; tu baraja guardada no cambia. La serie la gana quien llega primero a 2 juegos (o a 3, al mejor de 5).",
       ],
     },
@@ -122,7 +122,7 @@ const MESA: FaqSection = {
       pregunta: "¿Cómo salgo de una sala?",
       respuesta: [
         "Antes de empezar, con **«Cerrar la sala»** si la creaste tú, o **«Salir de la sala»** si entraste con el código.",
-        "Con la serie empezada hay dos formas. **«Salir por ahora»** te devuelve a Mesa y deja la sala abierta en **«Tus salas abiertas»**, para volver; si no vuelves en **2 minutos**, la serie es para tu rival. **«Abandonar la serie»** se la da en el acto y cierra la sala para los dos.",
+        "Con la serie empezada hay dos formas; mientras juegas están en el menú **«Partida»**. **«Salir por ahora»** te devuelve a Mesa y deja la sala abierta en **«Tus salas abiertas»**, para volver; si no vuelves en **2 minutos**, la serie es para tu rival. **«Abandonar la serie»** se la da en el acto y cierra la sala para los dos.",
         "Una sala donde no queda **nadie conectado** por **15 minutos** se cierra sola, con lo que se estaba jugando: deja de aparecer en «Tus salas abiertas» y su código ya no sirve.",
       ],
     },

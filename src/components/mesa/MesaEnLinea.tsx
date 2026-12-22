@@ -1,13 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as z from "zod/mini";
 import {
-  Flag,
+  ChevronDown,
   Hourglass,
-  DoorOpen,
-  LogOut,
   Monitor,
   RotateCw,
   Scale,
@@ -33,6 +32,7 @@ import {
   rendirse,
   responderResultado,
 } from "./sala-api";
+import { MenuMesa } from "./MenuMesa";
 import { TableroMesa } from "./TableroMesa";
 import { reloj, useAbandono } from "./use-abandono";
 import { useEscritorio } from "./use-escritorio";
@@ -63,9 +63,9 @@ import {
   AVISO_EN_LINEA,
   BOTON_PRIMARIO_COMPACTO,
   BOTON_SECUNDARIO_COMPACTO,
+  CHEVRON,
   ENLACE,
   HOVER_AVISO,
-  HOVER_PELIGRO,
   TITULO_PANEL,
   CODIGO_SALA,
 } from "@/lib/ui";
@@ -199,6 +199,12 @@ function Conectada({
   const [terminando, setTerminando] = useState(false);
   const [anulando, setAnulando] = useState(false);
   const [abandonando, setAbandonando] = useState(false);
+  /** Donde se abrio el menu «Partida», o `null`. */
+  const [menuPartida, setMenuPartida] = useState<{ x: number; y: number } | null>(null);
+  // Estable: el menu devuelve el foco a su primera opcion si esto cambia, y la
+  // sala se vuelve a pintar con cada latido.
+  const cerrarMenuPartida = useCallback(() => setMenuPartida(null), []);
+  const router = useRouter();
   /** Cada intento de conexion rearma el canal entero (es la clave del efecto). */
   const [intento, setIntento] = useState(0);
   /** Los fallos seguidos antes de tener mesa: al tercero, se muestra el error. */
@@ -469,9 +475,9 @@ function Conectada({
   );
   const cabecera = (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-      {/* El eyebrow de las demas paginas; el titulo, un escalon mas chico
-          que el de una pagina, para no quitarle alto al tablero. */}
-      <p className="eyebrow w-full">
+      {/* El eyebrow de las demas paginas, en la misma linea que el titulo para
+          no quitarle alto al tablero. */}
+      <p className="eyebrow">
         <Link href="/mesa/" className="hover:text-ink">
           Mesa
         </Link>
@@ -492,31 +498,22 @@ function Conectada({
       {conexion}
       <button
         type="button"
-        onClick={() => setTerminando(true)}
-        disabled={ocupado || declaroRival || !tablero}
+        aria-haspopup="menu"
+        aria-expanded={menuPartida !== null}
+        onClick={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          // Alineado a la derecha del boton: con sus detalles mide 266.
+          setMenuPartida((m) => (m ? null : { x: r.right - 266, y: r.bottom + 6 }));
+        }}
         className={BOTON_SECUNDARIO_COMPACTO}
       >
-        <Flag size={14} aria-hidden="true" />
-        Terminar juego
+        Partida
+        <ChevronDown
+          size={14}
+          aria-hidden="true"
+          className={cn(CHEVRON, menuPartida && "rotate-180")}
+        />
       </button>
-      <button
-        type="button"
-        onClick={() => setAbandonando(true)}
-        disabled={ocupado}
-        className={cn(BOTON_SECUNDARIO_COMPACTO, HOVER_PELIGRO)}
-      >
-        <LogOut size={14} aria-hidden="true" />
-        Abandonar la serie
-      </button>
-      {/* El mismo «Salir por ahora» que entre juegos: boton e icono. */}
-      <Link
-        href="/mesa/"
-        title="La sala queda abierta: si no vuelves en 2 minutos, la serie es de tu rival."
-        className={BOTON_SECUNDARIO_COMPACTO}
-      >
-        <DoorOpen size={14} aria-hidden="true" />
-        Salir por ahora
-      </Link>
     </div>
   );
 
@@ -585,6 +582,36 @@ function Conectada({
       </p>
     ) : null;
 
+  // Fuera de la cabecera: la barra que la lleva es fija y lo dejaria por debajo
+  // de la navbar.
+  const menuDePartida = menuPartida && (
+    <MenuMesa
+      {...menuPartida}
+      titulo="Partida"
+      onCerrar={cerrarMenuPartida}
+      items={[
+        {
+          etiqueta: "Terminar juego",
+          detalle: "Declara quién ganó o si fue empate.",
+          accion: () => setTerminando(true),
+          deshabilitado: ocupado || declaroRival || !tablero,
+        },
+        {
+          etiqueta: "Salir por ahora",
+          detalle:
+            "La sala queda abierta: si no vuelves en 2 minutos, la serie es de tu rival.",
+          accion: () => router.push("/mesa/"),
+        },
+        {
+          etiqueta: "Abandonar la serie",
+          detalle: `La serie es para ${nombres[rival]} y la sala se cierra.`,
+          accion: () => setAbandonando(true),
+          deshabilitado: ocupado,
+        },
+      ]}
+    />
+  );
+
   const dialogoAbandonar = (
     <ConfirmDialog
       open={abandonando}
@@ -639,6 +666,7 @@ function Conectada({
             : "Conectando a la mesa…"}
         </p>
         <TableroSkeleton />
+        {menuDePartida}
         {dialogoAbandonar}
       </div>
     );
@@ -652,6 +680,7 @@ function Conectada({
           onCerrar={() => setTerminando(false)}
         />
       )}
+      {menuDePartida}
       {dialogoAbandonar}
       <ConfirmDialog
         open={anulando}

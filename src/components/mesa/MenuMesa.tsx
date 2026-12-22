@@ -8,6 +8,8 @@ import { ROTULO } from "@/lib/ui";
 export type ItemMenu =
   | {
       etiqueta: string;
+      /** Lo que conviene saber antes de elegirlo, bajo la etiqueta. */
+      detalle?: string;
       accion: () => void;
       deshabilitado?: boolean;
       /** No cierra el menu al elegirlo: la accion abre otro en su lugar. */
@@ -39,7 +41,9 @@ export function MenuMesa({ x, y, titulo, items, onCerrar }: MenuMesaProps) {
     const el = ref.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
-    el.style.left = `${Math.max(8, Math.min(x, window.innerWidth - r.width - 8))}px`;
+    // `clientWidth` y no `innerWidth`: sin el hueco de la barra de scroll.
+    const ancho = document.documentElement.clientWidth;
+    el.style.left = `${Math.max(8, Math.min(x, ancho - r.width - 8))}px`;
     el.style.top = `${Math.max(8, Math.min(y, window.innerHeight - r.height - 8))}px`;
   }, [x, y, items]);
 
@@ -51,7 +55,9 @@ export function MenuMesa({ x, y, titulo, items, onCerrar }: MenuMesaProps) {
       ?.focus();
 
     const fuera = (e: PointerEvent) => {
-      if (e.target instanceof Node && !ref.current?.contains(e.target)) onCerrar();
+      if (!(e.target instanceof Element) || ref.current?.contains(e.target)) return;
+      // El boton que lo abrio (`aria-expanded`) lo cierra con su propio clic.
+      if (!e.target.closest("[aria-expanded=true]")) onCerrar();
     };
     document.addEventListener("pointerdown", fuera, true);
     return () => {
@@ -119,6 +125,11 @@ export function MenuMesa({ x, y, titulo, items, onCerrar }: MenuMesaProps) {
             )}
           >
             {item.etiqueta}
+            {item.detalle && (
+              <span className="text-muted mt-0.5 block max-w-60 text-[12px] leading-snug">
+                {item.detalle}
+              </span>
+            )}
           </button>
         ),
       )}

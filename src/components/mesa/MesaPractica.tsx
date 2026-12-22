@@ -10,7 +10,7 @@ import { apply, type Accion } from "@/lib/mesa/apply";
 import { newTable } from "@/lib/mesa/setup";
 import type { Mesa } from "@/lib/mesa/table";
 import type { Card, Deck } from "@/lib/types";
-import { BOTON_SECUNDARIO, TITULO_PANEL } from "@/lib/ui";
+import { BOTON_SECUNDARIO_COMPACTO, TITULO_PANEL } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 /** El unico jugador de la practica. */
@@ -39,7 +39,7 @@ export function MesaPractica({ deck, cartas, onCambiarBaraja }: MesaPracticaProp
       formato={deck.formato}
       cabecera={
         <div className="flex flex-wrap items-center gap-2">
-          <p className="eyebrow w-full">
+          <p className="eyebrow mr-1">
             <Link href="/mesa/" className="hover:text-ink">
               Mesa
             </Link>
@@ -50,13 +50,17 @@ export function MesaPractica({ deck, cartas, onCambiarBaraja }: MesaPracticaProp
           <button
             type="button"
             onClick={() => setMesa(newTable([{ id: YO, deck }]))}
-            className={BOTON_SECUNDARIO}
+            className={BOTON_SECUNDARIO_COMPACTO}
           >
             {/* RotateCcw es el Mulligan del tablero, a la vista al lado. */}
             <ListRestart size={14} aria-hidden="true" />
             Empezar de nuevo
           </button>
-          <button type="button" onClick={onCambiarBaraja} className={BOTON_SECUNDARIO}>
+          <button
+            type="button"
+            onClick={onCambiarBaraja}
+            className={BOTON_SECUNDARIO_COMPACTO}
+          >
             <ArrowLeftRight size={14} aria-hidden="true" />
             Cambiar de baraja
           </button>

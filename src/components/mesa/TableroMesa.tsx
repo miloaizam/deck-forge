@@ -74,9 +74,9 @@ const CARTA_H = 143;
 const AIRE = 8;
 /** Donde empiezan las cartas, bajo el rotulo: aire, rotulo de 16 y aire. */
 const ALTO_ROTULO = AIRE + 16 + AIRE;
-/** El `top` de la fila `n` de zonas (la mano es la 3). */
+/** El `top` de la fila `n` de zonas. */
 const fila = (n: number) => 16 + n * (ALTO_ZONA + 10);
-/** Donde terminan las tres filas, sobre la mano. */
+/** Donde terminan las tres filas. */
 const FIN_FILAS = fila(3) - 10;
 
 interface Caja {
@@ -90,7 +90,8 @@ interface Caja {
 
 /**
  * Donde va cada zona, en coordenadas logicas, en el orden que pidio el
- * proyecto: tres columnas por tres filas y la mano abajo, a lo ancho.
+ * proyecto: tres columnas por tres filas. La mano no va en el tablero: tiene
+ * su propia franja al pie de la ventana, y sus coordenadas son las de ahi.
  * Izquierda: Soporte, Cementerio y Destierro. Al medio: Oro Pagado, Castillo
  * y Reserva. A la derecha, ancha: las Lineas de Ataque, Defensa y Apoyo. La
  * de Ataque va arriba porque en el 1v1 queda frente a la del rival.
@@ -105,7 +106,7 @@ const CAJAS: Record<Zona, Caja> = {
   ataque: { x: 496, y: fila(0), w: 1088, h: ALTO_ZONA, forma: "fila" },
   defensa: { x: 496, y: fila(1), w: 1088, h: ALTO_ZONA, forma: "fila" },
   apoyo: { x: 496, y: fila(2), w: 1088, h: ALTO_ZONA, forma: "fila" },
-  mano: { x: 16, y: fila(3), w: 1568, h: ALTO_ZONA, forma: "fila" },
+  mano: { x: 0, y: 0, w: ANCHO, h: ALTO_ZONA, forma: "fila" },
 };
 
 /** Donde va una zona del rival: la propia en espejo, para que se miren. */
@@ -176,7 +177,7 @@ interface Arrastre {
   pointerId: number;
   inicioX: number;
   inicioY: number;
-  /** Donde va la carta fantasma, en coordenadas logicas. `null` hasta moverse. */
+  /** Donde va la carta fantasma, en pixeles de la ventana. `null` hasta moverse. */
   x: number | null;
   y: number | null;
   /** La zona bajo el cursor, `jugador:zona`, para resaltarla. */
@@ -191,15 +192,18 @@ const FLECHAS: Record<string, { x: number; y: number }> = {
   ArrowDown: { x: 0, y: 1 },
 };
 
-/** Donde cae el puntero: la zona (con su jugador) de lo que hay debajo. */
-function zonaBajo(clientX: number, clientY: number) {
-  for (const el of document.elementsFromPoint(clientX, clientY)) {
-    if (el instanceof HTMLElement && el.dataset.zona && el.dataset.jugador) {
-      return { zona: el.dataset.zona, jugador: el.dataset.jugador };
-    }
-  }
-  return null;
+/**
+ * La zona que se VE bajo el puntero. Solo mira lo de mas arriba: el tablero
+ * pasa por detras de la barra y de la mano, y soltar sobre ellas no tiene que
+ * caer en la zona que tapan.
+ */
+function zonaBajo(clientX: number, clientY: number): HTMLElement | null {
+  const el = document.elementFromPoint(clientX, clientY);
+  return el?.closest<HTMLElement>("[data-zona][data-jugador]") ?? null;
 }
+
+/** Bajo la navbar (68 px): donde queda fija la barra de la partida. */
+const BAJO_NAVBAR = 68;
 
 interface TableroMesaProps {
   /** La mesa como la conoce este navegador: lo que no sabe, con `cartaId: ""`. */
@@ -245,9 +249,15 @@ export function TableroMesa({
   const [marcasDe, setMarcasDe] = useState<string | null>(null);
   const [arrastre, setArrastre] = useState<Arrastre | null>(null);
   const [escala, setEscala] = useState(1);
+  /** Lo que mide la barra fija: el registro se queda debajo de ella. */
+  const [altoBarra, setAltoBarra] = useState(0);
 
+  const barra = useRef<HTMLDivElement>(null);
   const marco = useRef<HTMLDivElement>(null);
-  const lienzo = useRef<HTMLDivElement>(null);
+  /** El tablero y la mano: todo lo que recorren las flechas. */
+  const mesaRef = useRef<HTMLDivElement>(null);
+  /** La franja de la mano, fija al pie de la ventana. */
+  const franja = useRef<HTMLDivElement>(null);
   /** El click que sigue a soltar un arrastre no tiene que abrir el menu. */
   const recienSoltada = useRef(false);
   /** La carta o pila del tablero que recibe el Tab; las demas, con flechas. */
@@ -304,7 +314,7 @@ export function TableroMesa({
   // Roving tabindex: el tablero es una sola parada del Tab, la ultima carta
   // enfocada (o la primera); sin `tabIndex` en el JSX, React no lo pisa.
   useEffect(() => {
-    const el = lienzo.current;
+    const el = mesaRef.current;
     if (!el) return;
     const botones = [...el.querySelectorAll<HTMLElement>("button")];
     const antes = tabulable.current;
@@ -329,18 +339,33 @@ export function TableroMesa({
     for (const b of botones) b.tabIndex = b === activo ? 0 : -1;
   });
 
-  /** Las flechas llevan a la carta mas cercana en esa direccion, como se ve. */
+  /**
+   * El centro de una carta en la mesa entera. La franja de la mano flota sobre
+   * el tablero al desplazarse: para las flechas cuenta como lo que es, la
+   * ultima fila.
+   */
+  function centroDe(el: HTMLElement): { x: number; y: number } {
+    const r = el.getBoundingClientRect();
+    const f = franja.current;
+    const baja =
+      f?.contains(el) && marco.current
+        ? marco.current.getBoundingClientRect().bottom - f.getBoundingClientRect().top
+        : 0;
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 + Math.max(0, baja) };
+  }
+
+  /** Las flechas llevan a la carta mas cercana en esa direccion. */
   function moverFoco(e: React.KeyboardEvent<HTMLDivElement>) {
     const dir = FLECHAS[e.key];
     const desde = e.target;
-    if (!dir || !(desde instanceof HTMLButtonElement) || !lienzo.current) return;
-    const a = desde.getBoundingClientRect();
+    if (!dir || !(desde instanceof HTMLButtonElement) || !mesaRef.current) return;
+    const a = centroDe(desde);
     let mejor: HTMLElement | null = null;
     let menor = Infinity;
-    for (const b of lienzo.current.querySelectorAll<HTMLElement>("button")) {
-      const r = b.getBoundingClientRect();
-      const dx = r.left + r.width / 2 - (a.left + a.width / 2);
-      const dy = r.top + r.height / 2 - (a.top + a.height / 2);
+    for (const b of mesaRef.current.querySelectorAll<HTMLElement>("button")) {
+      const c = centroDe(b);
+      const dx = c.x - a.x;
+      const dy = c.y - a.y;
       const avance = dx * dir.x + dy * dir.y;
       if (avance <= 1) continue;
       // Lo desalineado pesa el doble: asi la flecha sigue la fila o la columna.
@@ -361,6 +386,14 @@ export function TableroMesa({
     for (const b of e.currentTarget.querySelectorAll<HTMLElement>("button")) {
       b.tabIndex = b === e.target ? 0 : -1;
     }
+    // Con el teclado, la carta enfocada no queda tapada por la barra ni por la
+    // mano. Con el raton no: la pagina se correria al empezar a arrastrar.
+    if (!e.target.matches(":focus-visible") || franja.current?.contains(e.target)) return;
+    const r = e.target.getBoundingClientRect();
+    const arriba = (barra.current?.getBoundingClientRect().bottom ?? 0) + 8;
+    const abajo = (franja.current?.getBoundingClientRect().top ?? innerHeight) - 8;
+    if (r.top < arriba) window.scrollBy({ top: r.top - arriba });
+    else if (r.bottom > abajo) window.scrollBy({ top: r.bottom - abajo });
   }
 
   // La escala sale del ancho del marco y del alto que queda en la ventana.
@@ -368,15 +401,19 @@ export function TableroMesa({
     const el = marco.current;
     if (!el) return;
     const medir = () => {
-      const alto = window.innerHeight - el.getBoundingClientRect().top - 16;
+      setAltoBarra(barra.current?.offsetHeight ?? 0);
+      const arriba = el.getBoundingClientRect().top + window.scrollY;
+      const alto = window.innerHeight - arriba - 24;
       const ancho = Math.min(el.clientWidth / ANCHO, 1.25);
-      // Sola, la mesa cabe entera en la ventana. Con rival es casi el doble
-      // de alta: llena el ancho y se recorre con el scroll, para que las
-      // cartas no queden diminutas.
-      setEscala(Math.max(0.3, rivalPresente ? ancho : Math.min(ancho, alto / altoTotal)));
+      // Sola, la mesa cabe entera en la ventana, con su mano. Con rival es
+      // casi el doble de alta: llena el ancho y se recorre con el scroll, para
+      // que las cartas no queden diminutas; la mano y la barra no se mueven.
+      const cabe = alto / (altoTotal + ALTO_ZONA);
+      setEscala(Math.max(0.3, rivalPresente ? ancho : Math.min(ancho, cabe)));
     };
     const observador = new ResizeObserver(medir);
     observador.observe(el);
+    if (barra.current) observador.observe(barra.current);
     window.addEventListener("resize", medir);
     return () => {
       observador.disconnect();
@@ -564,13 +601,6 @@ export function TableroMesa({
     hacer({ tipo: "abrirBusqueda", zona, mostrar });
   }
 
-  /** De la pantalla a la mesa: el lienzo esta escalado. */
-  function aLogico(clientX: number, clientY: number): { x: number; y: number } {
-    const r = lienzo.current?.getBoundingClientRect();
-    if (!r) return { x: 0, y: 0 };
-    return { x: (clientX - r.left) / escala, y: (clientY - r.top) / escala };
-  }
-
   function empezarArrastre(e: ReactPointerEvent<HTMLElement>, uid: string) {
     if (e.button !== 0) return;
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -591,9 +621,13 @@ export function TableroMesa({
       arrastre.x !== null ||
       Math.hypot(e.clientX - arrastre.inicioX, e.clientY - arrastre.inicioY) > 5;
     if (!lejos) return;
-    const { x, y } = aLogico(e.clientX, e.clientY);
     const bajo = zonaBajo(e.clientX, e.clientY);
-    setArrastre({ ...arrastre, x, y, sobre: bajo && `${bajo.jugador}:${bajo.zona}` });
+    setArrastre({
+      ...arrastre,
+      x: e.clientX,
+      y: e.clientY,
+      sobre: bajo && `${bajo.dataset.jugador}:${bajo.dataset.zona}`,
+    });
   }
 
   function terminarArrastre(e: ReactPointerEvent<HTMLElement>) {
@@ -610,10 +644,15 @@ export function TableroMesa({
 
   /** Donde cae una carta: sobre otra en juego, o en una zona. */
   function soltar(uid: string, clientX: number, clientY: number) {
-    const debajo = document.elementsFromPoint(clientX, clientY);
-
-    const datos = debajo.flatMap((el) => (el instanceof HTMLElement ? [el.dataset] : []));
-    const sobreCarta = datos.map((d) => d.uid).find((otro) => otro && otro !== uid);
+    const destino = zonaBajo(clientX, clientY);
+    if (!destino) return;
+    // Solo las cartas de la zona que se ve: bajo la mano puede haber otras.
+    const sobreCarta = document
+      .elementsFromPoint(clientX, clientY)
+      .flatMap((el) =>
+        el instanceof HTMLElement && destino.contains(el) ? [el.dataset.uid] : [],
+      )
+      .find((otro) => otro && otro !== uid);
     if (sobreCarta) {
       const raiz = anfitriona(mesa, sobreCarta);
       const donde = ubicar(mesa, raiz);
@@ -649,9 +688,8 @@ export function TableroMesa({
       }
     }
 
-    const dato = zonaBajo(clientX, clientY);
-    const zona = ZONAS.find((z) => z === dato?.zona);
-    const j = dato ? jugadorDe(mesa, dato.jugador) : undefined;
+    const zona = ZONAS.find((z) => z === destino.dataset.zona);
+    const j = jugadorDe(mesa, destino.dataset.jugador ?? "");
     if (!zona || !j) return;
     hacer({
       tipo: "mover",
@@ -668,7 +706,7 @@ export function TableroMesa({
     const lista = j.zonas[zona].filter((u) => u !== sin);
     let i = 0;
     for (const u of lista) {
-      const el = lienzo.current?.querySelector<HTMLElement>(`[data-fila="${u}"]`);
+      const el = mesaRef.current?.querySelector<HTMLElement>(`[data-fila="${u}"]`);
       const r = el?.getBoundingClientRect();
       if (r && r.left + r.width / 2 < clientX) i++;
     }
@@ -788,7 +826,7 @@ export function TableroMesa({
 
   function zonaEnMesa(zona: Zona, j: Jugador, girada: boolean) {
     const base = girada ? cajaRival(zona) : CAJAS[zona];
-    const caja = girada ? base : { ...base, y: base.y + desde };
+    const caja = girada || zona === "mano" ? base : { ...base, y: base.y + desde };
     const lista = j.zonas[zona];
     const propia = j.id === YO;
     const rotulo = propia ? NOMBRE_ZONA[zona] : `${NOMBRE_ZONA[zona]} de ${quien(j.id)}`;
@@ -953,107 +991,118 @@ export function TableroMesa({
   const objetivoPedido = pedido ? jugadorDe(mesa, pedido.jugador) : undefined;
 
   return (
-    <div className="flex flex-col gap-3">
-      {cabecera}
-      {aviso}
-      {/* Una sola fila: el turno y «Pasar turno» primero, y despues las demas
+    <div className="-mt-6 flex flex-col gap-3">
+      {/* La barra de la partida queda fija bajo la navbar: con rival la mesa se
+          recorre con el scroll, y el turno, las acciones y lo que hace el rival
+          tienen que seguir a la vista. */}
+      <div
+        ref={barra}
+        className="bg-bg border-line sticky top-17 z-20 -mx-4 flex flex-col gap-2 border-b px-4 py-2.5 sm:-mx-6 sm:px-6"
+      >
+        {cabecera}
+        {/* Una sola fila: el turno y «Pasar turno» primero, y despues las demas
           acciones. Las fases se conversan, no se marcan. */}
-      <div className="flex flex-wrap items-center gap-2">
-        <MarcadorTurno turno={mesa.turno} onPasar={() => hacer({ tipo: "pasarTurno" })} />
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => hacer({ tipo: "robar", jugador: YO })}
-            disabled={yo.zonas.castillo.length === 0}
-            className={BOTON_SECUNDARIO_COMPACTO}
-          >
-            <Hand size={14} aria-hidden="true" />
-            Robar una
-          </button>
-          <button
-            type="button"
-            onClick={() => hacer({ tipo: "barajar", jugador: YO })}
-            disabled={yo.zonas.castillo.length === 0}
-            className={BOTON_SECUNDARIO_COMPACTO}
-          >
-            <Shuffle size={14} aria-hidden="true" />
-            Barajar
-          </button>
-          <button
-            type="button"
-            onClick={() => hacer({ tipo: "mulligan", jugador: YO })}
-            disabled={yo.zonas.mano.length === 0}
-            className={BOTON_SECUNDARIO_COMPACTO}
-          >
-            <RotateCcw size={14} aria-hidden="true" />
-            Mulligan
-          </button>
-          <button
-            type="button"
-            onClick={() => hacer({ tipo: "agrupar", jugador: YO })}
-            className={BOTON_SECUNDARIO_COMPACTO}
-          >
-            <Layers size={14} aria-hidden="true" />
-            Agrupar
-          </button>
-          <button
-            type="button"
-            onClick={() => hacer({ tipo: "limpiarTemporales" })}
-            className={BOTON_SECUNDARIO_COMPACTO}
-          >
-            <Eraser size={14} aria-hidden="true" />
-            Limpiar Fuerza
-          </button>
-          <button
-            type="button"
-            onClick={() => hacer({ tipo: "sortear" })}
-            className={BOTON_SECUNDARIO_COMPACTO}
-          >
-            <Coins size={14} aria-hidden="true" />
-            Lanzar moneda
-          </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <MarcadorTurno
+            turno={mesa.turno}
+            onPasar={() => hacer({ tipo: "pasarTurno" })}
+          />
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => hacer({ tipo: "robar", jugador: YO })}
+              disabled={yo.zonas.castillo.length === 0}
+              className={BOTON_SECUNDARIO_COMPACTO}
+            >
+              <Hand size={14} aria-hidden="true" />
+              Robar una
+            </button>
+            <button
+              type="button"
+              onClick={() => hacer({ tipo: "barajar", jugador: YO })}
+              disabled={yo.zonas.castillo.length === 0}
+              className={BOTON_SECUNDARIO_COMPACTO}
+            >
+              <Shuffle size={14} aria-hidden="true" />
+              Barajar
+            </button>
+            <button
+              type="button"
+              onClick={() => hacer({ tipo: "mulligan", jugador: YO })}
+              disabled={yo.zonas.mano.length === 0}
+              className={BOTON_SECUNDARIO_COMPACTO}
+            >
+              <RotateCcw size={14} aria-hidden="true" />
+              Mulligan
+            </button>
+            <button
+              type="button"
+              onClick={() => hacer({ tipo: "agrupar", jugador: YO })}
+              className={BOTON_SECUNDARIO_COMPACTO}
+            >
+              <Layers size={14} aria-hidden="true" />
+              Agrupar
+            </button>
+            <button
+              type="button"
+              onClick={() => hacer({ tipo: "limpiarTemporales" })}
+              className={BOTON_SECUNDARIO_COMPACTO}
+            >
+              <Eraser size={14} aria-hidden="true" />
+              Limpiar Fuerza
+            </button>
+            <button
+              type="button"
+              onClick={() => hacer({ tipo: "sortear" })}
+              className={BOTON_SECUNDARIO_COMPACTO}
+            >
+              <Coins size={14} aria-hidden="true" />
+              Lanzar moneda
+            </button>
+          </div>
         </div>
-      </div>
 
-      {delRival && (
-        <div role="status" className={cn(AVISO_EN_LINEA, "items-center")}>
-          <Eye size={16} aria-hidden="true" className="text-accent" />
-          {delRival.para === "todos" ? (
-            <>
+        {delRival && (
+          <div role="status" className={cn(AVISO_EN_LINEA, "items-center")}>
+            <Eye size={16} aria-hidden="true" className="text-accent" />
+            {delRival.para === "todos" ? (
+              <>
+                <span>
+                  {quien(delRival.por)} muestra{" "}
+                  {delRival.uids.length === 1
+                    ? "una carta"
+                    : `${delRival.uids.length} cartas`}
+                  :
+                </span>
+                <ul className="flex flex-wrap gap-1.5">
+                  {delRival.uids.map((uid) => (
+                    <li
+                      key={uid}
+                      className="border-line rounded-mini w-14 overflow-hidden border"
+                    >
+                      <span className="sr-only">{nombre(uid)}</span>
+                      <CaraOdorso card={cartaDe(uid)} bocaAbajo={false} />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : delRival.modo === "buscar" ? (
               <span>
-                {quien(delRival.por)} muestra{" "}
-                {delRival.uids.length === 1
-                  ? "una carta"
-                  : `${delRival.uids.length} cartas`}
-                :
+                {quien(delRival.por)} está buscando en su {NOMBRE_ZONA[delRival.zona]}.
               </span>
-              <ul className="flex flex-wrap gap-1.5">
-                {delRival.uids.map((uid) => (
-                  <li
-                    key={uid}
-                    className="border-line rounded-mini w-14 overflow-hidden border"
-                  >
-                    <span className="sr-only">{nombre(uid)}</span>
-                    <CaraOdorso card={cartaDe(uid)} bocaAbajo={false} />
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : delRival.modo === "buscar" ? (
-            <span>
-              {quien(delRival.por)} está buscando en su {NOMBRE_ZONA[delRival.zona]}.
-            </span>
-          ) : (
-            <span>
-              {quien(delRival.por)} está mirando{" "}
-              {delRival.uids.length === 1
-                ? "la de arriba"
-                : `las ${delRival.uids.length} de arriba`}{" "}
-              de tu Castillo.
-            </span>
-          )}
-        </div>
-      )}
+            ) : (
+              <span>
+                {quien(delRival.por)} está mirando{" "}
+                {delRival.uids.length === 1
+                  ? "la de arriba"
+                  : `las ${delRival.uids.length} de arriba`}{" "}
+                de tu Castillo.
+              </span>
+            )}
+          </div>
+        )}
+        {aviso}
+      </div>
 
       {alertas.length > 0 && (
         <div
@@ -1074,50 +1123,72 @@ export function TableroMesa({
       )}
 
       <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_17rem] xl:items-start">
-        <div ref={marco} className="min-w-0" style={{ height: altoTotal * escala }}>
-          <div
-            ref={lienzo}
-            role="group"
-            aria-label="Mesa: las flechas pasan de una carta a otra"
-            onKeyDown={moverFoco}
-            onFocus={alEnfocar}
-            className="bg-surface border-line rounded-panel relative origin-top-left border"
-            style={{ width: ANCHO, height: altoTotal, transform: `scale(${escala})` }}
-          >
-            {rival && ZONAS.map((z) => zonaEnMesa(z, rival, true))}
-            {ZONAS.map((z) => zonaEnMesa(z, yo, false))}
-
-            {fantasma && (
+        <div
+          ref={mesaRef}
+          role="group"
+          aria-label="Mesa: las flechas pasan de una carta a otra"
+          onKeyDown={moverFoco}
+          onFocus={alEnfocar}
+          className="min-w-0"
+        >
+          <div ref={marco} style={{ height: altoTotal * escala }}>
+            <div
+              className="bg-surface border-line rounded-panel relative origin-top-left border"
+              style={{ width: ANCHO, height: altoTotal, transform: `scale(${escala})` }}
+            >
+              {rival && ZONAS.map((z) => zonaEnMesa(z, rival, true))}
+              {ZONAS.map((z) => z !== "mano" && zonaEnMesa(z, yo, false))}
+            </div>
+          </div>
+          {/* La mano propia, siempre a la vista al pie de la ventana. */}
+          <div ref={franja} className="bg-bg sticky bottom-0 z-10 py-2">
+            <div style={{ height: ALTO_ZONA * escala }}>
               <div
-                aria-hidden="true"
-                className="border-brand-500 rounded-mini shadow-carta pointer-events-none absolute z-50 overflow-hidden border-2"
+                className="relative origin-top-left"
                 style={{
-                  left: (fantasma.x ?? 0) - CARTA_W / 2,
-                  top: (fantasma.y ?? 0) - CARTA_H / 2,
-                  width: CARTA_W,
-                  height: CARTA_H,
+                  width: ANCHO,
+                  height: ALTO_ZONA,
+                  transform: `scale(${escala})`,
                 }}
               >
-                <CaraOdorso
-                  card={cartaDe(fantasma.uid)}
-                  bocaAbajo={
-                    mesa.fichas[fantasma.uid].bocaAbajo ||
-                    ubicar(mesa, fantasma.uid)?.zona === "castillo"
-                  }
-                />
+                {zonaEnMesa("mano", yo, false)}
               </div>
-            )}
+            </div>
           </div>
         </div>
         {/* Alto fijo: el registro scrollea por dentro y no crece con la
-            partida. Cada jugador con su color (jugadores[0] y [1]). */}
+            partida. Al costado, acompana el scroll bajo la barra. */}
         <RegistroMesa
           registro={mesa.registro}
           texto={texto}
           jugadores={mesa.jugadores.map((j) => ({ id: j.id, nombre: quien(j.id) }))}
-          className="h-80 xl:h-[30rem]"
+          style={{ top: BAJO_NAVBAR + altoBarra + 12 }}
+          className="h-80 xl:sticky xl:h-[30rem] xl:max-h-[calc(100dvh-16rem)]"
         />
       </div>
+
+      {/* Fuera del tablero, que esta escalado: va en pixeles de la ventana, por
+          encima de la barra y de la mano. */}
+      {fantasma && (
+        <div
+          aria-hidden="true"
+          className="border-brand-500 rounded-mini shadow-carta pointer-events-none fixed z-50 overflow-hidden border-2"
+          style={{
+            left: (fantasma.x ?? 0) - (CARTA_W * escala) / 2,
+            top: (fantasma.y ?? 0) - (CARTA_H * escala) / 2,
+            width: CARTA_W * escala,
+            height: CARTA_H * escala,
+          }}
+        >
+          <CaraOdorso
+            card={cartaDe(fantasma.uid)}
+            bocaAbajo={
+              mesa.fichas[fantasma.uid].bocaAbajo ||
+              ubicar(mesa, fantasma.uid)?.zona === "castillo"
+            }
+          />
+        </div>
+      )}
 
       {revisando && (
         <VentanaMesa

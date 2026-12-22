@@ -892,12 +892,18 @@ test("si el rival no vuelve en dos minutos, la serie es de quien siguio conectad
   ).toBeVisible();
 });
 
+/** Elige una opcion del menu «Partida», arriba de la mesa. */
+async function enPartida(p: Page, opcion: "Terminar juego" | "Abandonar la serie") {
+  await p.getByRole("button", { name: "Partida" }).click();
+  await p.getByRole("menuitem", { name: opcion }).click();
+}
+
 /** Abre «Terminar juego» y elige como termino. */
 async function terminarJuego(
   p: Page,
   eleccion: "Gané" | "Perdí" | "Empate" | "Rendirme",
 ) {
-  await p.getByRole("button", { name: "Terminar juego" }).click();
+  await enPartida(p, "Terminar juego");
   await p
     .getByRole("dialog", { name: "Terminar el juego" })
     .getByRole("button", { name: eleccion })
@@ -1060,7 +1066,13 @@ for (const tema of ["dark", "light"] as const) {
     await jugarADefensa(a, b, 1);
     await sinViolaciones(a, "la mesa en linea");
 
-    await a.getByRole("button", { name: "Terminar juego" }).click();
+    await a.getByRole("button", { name: "Partida" }).click();
+    await expect(a.getByRole("menu", { name: "Partida" })).toBeInViewport({ ratio: 1 });
+    await sinViolaciones(a, "el menu de la partida");
+    // El mismo boton lo cierra.
+    await a.getByRole("button", { name: "Partida" }).click();
+    await expect(a.getByRole("menu")).toHaveCount(0);
+    await enPartida(a, "Terminar juego");
     await expect(a.getByRole("dialog", { name: "Terminar el juego" })).toBeVisible();
     await sinViolaciones(a, "terminar el juego");
     await a
@@ -1114,6 +1126,64 @@ test("se conecta a la mesa aunque las primeras uniones al canal fallen", async (
   await jugarADefensa(a, b, 1);
 });
 
+test("con rival, la barra y la mano quedan a la vista al recorrer la mesa", async ({
+  browser,
+}, info) => {
+  test.skip(!MESA, "solo con la mesa encendida");
+  test.skip(info.project.name !== "escritorio", "una vez basta");
+  test.setTimeout(60_000);
+  const { a, b } = await empezarPartida(browser);
+  const mano = zona(a, "Mano");
+  const pasar = a.getByRole("button", { name: "Pasar turno" });
+
+  // Arriba, al medio y mas abajo: la mano entera y el turno no se mueven.
+  for (const y of [0, 200, 400]) {
+    await a.evaluate((alto) => window.scrollTo(0, alto), y);
+    await expect(mano).toBeInViewport({ ratio: 0.99 });
+    await expect(pasar).toBeInViewport({ ratio: 0.99 });
+  }
+
+  // Soltar sobre la barra no manda la carta a la zona que tapa.
+  const carta = mano.getByRole("button").first();
+  const c = (await carta.boundingBox())!;
+  const p = (await pasar.boundingBox())!;
+  await a.mouse.move(c.x + c.width / 2, c.y + c.height / 2);
+  await a.mouse.down();
+  await a.mouse.move(p.x + p.width / 2, p.y + p.height / 2, { steps: 8 });
+  await a.mouse.up();
+  await expect(mano).toHaveAttribute("aria-label", "Mano, 8 cartas");
+
+  // De la mano fija a una zona del tablero desplazado, y el rival la ve.
+  const ataque = zona(a, "Línea de Ataque");
+  const z = (await ataque.boundingBox())!;
+  const d = (await carta.boundingBox())!;
+  await a.mouse.move(d.x + d.width / 2, d.y + d.height / 2);
+  await a.mouse.down();
+  await a.mouse.move(z.x + z.width / 2, z.y + z.height / 2, { steps: 8 });
+  await a.mouse.up();
+  await expect(ataque).toHaveAttribute("aria-label", "Línea de Ataque, 1 carta");
+  await expect(zona(b, "Línea de Ataque de Anfitrión")).toHaveAttribute(
+    "aria-label",
+    "Línea de Ataque de Anfitrión, 1 carta",
+  );
+
+  // Con las flechas, la carta enfocada no queda tapada.
+  await a.evaluate(() => window.scrollTo(0, 0));
+  await mano.getByRole("button").first().focus();
+  for (let i = 0; i < 6; i++) {
+    await a.keyboard.press("ArrowUp");
+    const visible = await a.evaluate(() => {
+      const el = document.activeElement!;
+      const r = el.getBoundingClientRect();
+      const enMedio = r.left + r.width / 2;
+      return [r.top + 2, r.bottom - 2].every((y) =>
+        el.contains(document.elementFromPoint(enMedio, y)),
+      );
+    });
+    expect(visible).toBe(true);
+  }
+});
+
 test("abandonar la serie se la da al rival y cierra la sala para los dos", async ({
   browser,
 }, info) => {
@@ -1124,7 +1194,7 @@ test("abandonar la serie se la da al rival y cierra la sala para los dos", async
   const sala = base.salas[0];
   await jugarADefensa(a, b, 1);
 
-  await a.getByRole("button", { name: "Abandonar la serie" }).click();
+  await enPartida(a, "Abandonar la serie");
   const confirmar = a.getByRole("dialog", { name: "¿Abandonar la serie?" });
   await expect(confirmar).toContainText(
     "La serie es para Invitado y la sala se cierra para los dos.",

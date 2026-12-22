@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { ALTO_DUO, ANCHO } from "@/lib/mesa/medidas";
+import { ALTO_DUO, ALTO_ZONA, ANCHO } from "@/lib/mesa/medidas";
 import { CARD_RATIO, COLUMNAS_GRILLA } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -192,10 +192,19 @@ export function TableroSkeleton() {
         <Skeleton className="rounded-chip h-9 w-28" />
       </div>
       <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_17rem] xl:items-start">
-        <div
-          className="esqueleto rounded-panel w-full"
-          style={{ aspectRatio: `${ANCHO} / ${ALTO_DUO}` }}
-        />
+        <div>
+          <div
+            className="esqueleto rounded-panel w-full"
+            style={{ aspectRatio: `${ANCHO} / ${ALTO_DUO}` }}
+          />
+          {/* La mano, fija al pie como la de verdad. */}
+          <div className="bg-bg sticky bottom-0 py-2">
+            <div
+              className="esqueleto rounded-card w-full"
+              style={{ aspectRatio: `${ANCHO} / ${ALTO_ZONA}` }}
+            />
+          </div>
+        </div>
         <Skeleton className="rounded-card h-80 xl:h-[30rem]" />
       </div>
     </div>

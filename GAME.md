@@ -752,3 +752,14 @@ Cada sesión termina con algo que funciona y se puede probar, y con
   dentro, y **cada jugador va con su color**: amarillo el 1, celeste el 2
   (tokens `jugador-1` y `jugador-2`, DESIGN.md), con una leyenda arriba.
 - **Hay que volver a pegar `supabase/mesa.sql`.**
+
+### Segunda ronda visual (22-12-2026)
+
+- **La navbar y el ancho de la mesa no cambian**; la cabecera se compacta y
+  queda fija (decisión del proyecto).
+- **Con rival, cartas grandes y tablero con scroll**, con la mano propia
+  siempre fija al pie, en vez de achicar todo para que quepa (decisión del
+  proyecto). La mano salió del lienzo escalado: `ALTO` ya no la incluye.
+- **Terminar, salir y abandonar** van en el menú «Partida».
+- **Cada mitad llevará el color de su jugador**, solo en filetes y nombres
+  (decisión del proyecto; sesión 2 de `TODO.md`).

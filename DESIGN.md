@@ -145,7 +145,9 @@ Las cifras de contadores y tablas van siempre con `tabular-nums`.
   navbar que lleva a esa vista, también en sus subpáginas. El `h1` dice otra
   cosa, sin repetir la palabra («Catálogo» / «Todas las cartas»). El
   subtítulo va en una sola línea en escritorio.
-- La mesa es solo para escritorio: bajo 1024 px lo dice y no carga.
+- La mesa es solo para escritorio: bajo 1024 px lo dice y no carga. En
+  partida, la barra (turno, acciones, marcador y menú «Partida») queda fija
+  bajo la navbar y la mano propia, fija al pie; el tablero pasa por detrás.
 
 ---
 

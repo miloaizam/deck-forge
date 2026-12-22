@@ -12,8 +12,11 @@ export const ANCHO = 1600;
  * carta de 143, 8 de aire y 1 de borde. El mismo aire de 8 que a los lados.
  */
 export const ALTO_ZONA = 185;
-/** Tres filas de zonas y la mano, con 10 entre ellas y 16 de margen. */
-export const ALTO = 16 + 4 * ALTO_ZONA + 3 * 10 + 16;
+/**
+ * Tres filas de zonas, con 10 entre ellas y 16 de margen. La mano propia va
+ * aparte, fija al pie de la ventana, y mide otra ALTO_ZONA.
+ */
+export const ALTO = 16 + 3 * ALTO_ZONA + 2 * 10 + 16;
 /**
  * Con rival, su mitad va arriba: su mano en una franja de dorsos y sus tres
  * filas en espejo, con su Linea de Ataque frente a la propia (GAME.md §5).

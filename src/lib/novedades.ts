@@ -84,6 +84,18 @@ const MESA_USO: Novedad = {
   ],
 };
 
+/** La barra y la mano fijas (segunda ronda visual, sesion 1). */
+const MESA_ESPACIO: Novedad = {
+  fecha: "2026-12-22",
+  version: "7.10.0",
+  tipo: "Mejora",
+  titulo: "En la Mesa, tu mano y el turno siempre a la vista",
+  texto: [
+    "Contra otra persona, al recorrer la mesa tu mano queda fija al pie de la pantalla y el turno, las acciones y el marcador quedan fijos arriba. Ya no hay que subir y bajar para jugar una carta mirando el lado del rival.",
+    "«Terminar juego», «Salir por ahora» y «Abandonar la serie» van ahora en el menú «Partida», y la cabecera ocupa menos.",
+  ],
+};
+
 /** La mesa con las piezas del resto del sitio (sesion 4 de coherencia visual). */
 const MESA_PIEZAS: Novedad = {
   fecha: "2026-12-09",
@@ -97,6 +109,7 @@ const MESA_PIEZAS: Novedad = {
 };
 
 export const NOVEDADES: Novedad[] = [
+  ...(MESA_ACTIVA ? [MESA_ESPACIO] : []),
   {
     fecha: "2026-12-10",
     version: "7.9.0",

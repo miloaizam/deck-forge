@@ -95,6 +95,66 @@ sesión iniciada, que el preview sin Supabase no muestra:
 - **Terminado cuando:** los cinco se ven bien en el sitio publicado, o con
   `pnpm run e2e:nube` y `e2e/sala.spec.ts`.
 
+## Segunda ronda visual
+
+Sigue a la auditoría del 09-12-2026, con la mesa primero. Va por sesiones y al
+cerrar cada una se muestran capturas antes de seguir. La sesión 1 (barra y mano
+fijas) está hecha.
+
+### Sesión 2 · Un tablero con jerarquía
+
+- **Por dónde empezar:** separar `Zona`, `Ficha` y `Mano` de `TableroMesa.tsx`
+  sin cambiar nada visible. Después: las Líneas pesan más que los montones, las
+  dos Líneas de Ataque se miran en una franja central, y cada mitad lleva el
+  color, la foto y el nombre de su jugador una sola vez (los rótulos del rival
+  se pisan: «Oro Pagado de…» con «Mazo de Soporte de…»). Rótulos de 11 px
+  reales a cualquier escala e icono tenue en las zonas vacías.
+- **Terminado cuando:** ningún rótulo se pisa a 1280 px y se ve bien en los dos
+  temas.
+
+### Sesión 3 · Leer las cartas en la mesa
+
+- **Por dónde empezar:** vista previa grande al apuntar o enfocar (nunca de una
+  carta oculta), Fuerza final, contadores con icono, menú con iconos y las tres
+  zonas más usadas, y anexadas que asomen más.
+- **Terminado cuando:** una carta se lee sin abrir su menú, con ratón y teclado.
+
+### Sesión 4 · Movimiento y turno
+
+- **Por dónde empezar:** mostrar de quién es el turno (`turno.activo`), la
+  carta que se desliza entre zonas, registro por turnos y atajos R, T y M. Los
+  avisos flotantes tapan el marcador y «Partida»: moverlos en la mesa.
+- **Terminado cuando:** se respeta el movimiento reducido y ningún aviso tapa
+  un botón.
+
+### Sesión 5 · Antes y después de jugar
+
+- **Por dónde empezar:** el lobby con las salas abiertas arriba y la práctica en
+  su tarjeta, `Enfrentamiento` con la portada propia y una pantalla de final.
+- **Terminado cuando:** entrar, esperar y terminar se ven del mismo sitio.
+
+### Sesión 6 · Las marcas de las cartas
+
+- **Por dónde empezar:** `CardRibbons` y `.lazo`: el lazo tapa el coste. Pasa a
+  una etiqueta chica bajo el coste, oscura con texto dorado («Errata») o rojo
+  claro («Baneada»).
+- **Decidido:** la carta baneada va además en gris, salvo en el detalle.
+- **Terminado cuando:** ninguna marca tapa coste, Fuerza ni texto, en la grilla,
+  el detalle y las pilas de una baraja.
+
+### Sesión 7 · Detalles del resto
+
+- **Por dónde empezar:** agrupar los avisos iguales de `DeckIssues`; la navbar
+  marca «Mis barajas» en `/baraja`; nombres largos, «0» y título repetido en el
+  constructor; el hueco de Documentos; cabeceras más bajas; portada; y lo que
+  quedó de la auditoría (`DeckSheet` gris al apuntar, relleno del panel,
+  impresión elegida, `rounded-md` en `DECK_NAME_FIELD`, miniatura de
+  `ColeccionLista`, `p-3` en los diagramas del DAR, `shadow-lg` en
+  `AnatomiaCarta`, «la nube», «Baraja vaciada:» y subtítulos de una línea).
+- **Decidido:** en el detalle de una baraja, «Editar» sigue secundario y «Robar
+  mano» principal; «Recuperar» tampoco cambia.
+- **Terminado cuando:** e2e y a11y pasan y no queda nada de esta lista.
+
 ## Técnico
 
 ### La prueba del rival que no vuelve falla siempre

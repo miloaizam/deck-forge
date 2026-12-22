@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { ScrollText } from "lucide-react";
 
 import type { EntradaRegistro } from "@/lib/mesa/table";
@@ -12,6 +13,7 @@ interface RegistroMesaProps {
   /** Los jugadores en el orden en que se sentaron: el 1 y el 2. */
   jugadores: { id: string; nombre: string }[];
   className?: string;
+  style?: CSSProperties;
 }
 
 /**
@@ -42,6 +44,7 @@ export function RegistroMesa({
   texto,
   jugadores,
   className,
+  style,
 }: RegistroMesaProps) {
   const lineas = [...registro].reverse();
   const indice = new Map(jugadores.map((j, i) => [j.id, i]));
@@ -49,6 +52,7 @@ export function RegistroMesa({
   return (
     <aside
       aria-labelledby="mesa-registro"
+      style={style}
       className={cn(
         "border-line bg-panel rounded-card flex min-h-0 flex-col border",
         className,
