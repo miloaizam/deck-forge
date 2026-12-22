@@ -101,13 +101,6 @@ Sigue a la auditoría del 09-12-2026, con la mesa primero. Va por sesiones: cada
 una se publica y se borra de aquí al terminarla, y solo se frena si hay algo que
 decidir. Las decisiones ya tomadas están en `GAME.md`.
 
-### Sesión 3 · Leer las cartas en la mesa
-
-- **Por dónde empezar:** vista previa grande al apuntar o enfocar (nunca de una
-  carta oculta), Fuerza final, contadores con icono, menú con iconos y las tres
-  zonas más usadas, y anexadas que asomen más.
-- **Terminado cuando:** una carta se lee sin abrir su menú, con ratón y teclado.
-
 ### Sesión 4 · Movimiento y turno
 
 - **Por dónde empezar:** mostrar de quién es el turno (`turno.activo`), la

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef } from "react";
+import type { LucideIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { ROTULO } from "@/lib/ui";
@@ -8,6 +9,7 @@ import { ROTULO } from "@/lib/ui";
 export type ItemMenu =
   | {
       etiqueta: string;
+      icono?: LucideIcon;
       /** Lo que conviene saber antes de elegirlo, bajo la etiqueta. */
       detalle?: string;
       accion: () => void;
@@ -120,11 +122,22 @@ export function MenuMesa({ x, y, titulo, items, onCerrar }: MenuMesaProps) {
               if (!item.mantiene) onCerrar();
             }}
             className={cn(
-              "text-ink hover:bg-surface focus-visible:bg-surface px-3 py-2.5 text-left text-sm transition-colors focus-visible:outline-none",
+              "text-ink hover:bg-surface focus-visible:bg-surface shrink-0 px-3 py-2.5 text-left text-sm transition-colors focus-visible:outline-none",
               "disabled:text-muted/40 disabled:hover:bg-transparent",
             )}
           >
-            {item.etiqueta}
+            {item.icono ? (
+              <span className="flex items-center gap-2.5">
+                <item.icono
+                  size={16}
+                  aria-hidden="true"
+                  className="text-muted shrink-0"
+                />
+                {item.etiqueta}
+              </span>
+            ) : (
+              item.etiqueta
+            )}
             {item.detalle && (
               <span className="text-muted mt-0.5 block max-w-60 text-[12px] leading-snug">
                 {item.detalle}

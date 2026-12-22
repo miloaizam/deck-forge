@@ -471,3 +471,33 @@ for (const tema of ["dark", "light"] as const) {
     await sinViolaciones(page, "el menu de una carta");
   });
 }
+
+test("una carta se lee en grande al apuntarla o enfocarla, y una oculta no", async ({
+  page,
+}, info) => {
+  test.skip(!MESA, "solo con la mesa encendida");
+  test.skip(info.project.name !== "escritorio", "una vez basta");
+  await page.goto("/mesa/practica/");
+  await page.getByRole("button", { name: /Para la mesa/ }).click();
+  const previa = page.locator("[data-previa]");
+  const mano = zona(page, "Mano").getByRole("button");
+
+  await mano.first().hover();
+  await expect(previa).toBeVisible();
+  await page.keyboard.press("Escape");
+
+  // El Castillo no se destapa, ni con la vista ya abierta.
+  await mano.nth(1).hover();
+  await expect(previa).toBeVisible();
+  await zona(page, "Castillo").getByRole("button").hover();
+  await expect(previa).toHaveCount(0);
+  await page.waitForTimeout(700);
+  await expect(previa).toHaveCount(0);
+
+  // Con el teclado, y Escape la quita.
+  await mano.first().focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(previa).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(previa).toHaveCount(0);
+});

@@ -8,29 +8,28 @@ import {
   type ReactNode,
 } from "react";
 import {
-  Backpack,
-  Ban,
-  Castle,
+  ArrowDown,
   Coins,
   Eraser,
   Eye,
-  Flag,
+  FlipVertical2,
   Hand,
-  HandCoins,
   Layers,
+  MoveRight,
   RotateCcw,
-  Shield,
+  Search,
   Shuffle,
-  Skull,
-  Swords,
+  Tags,
   TriangleAlert,
-  type LucideIcon,
+  Unlink,
+  Users,
 } from "lucide-react";
 
 import { CardModal } from "../CardModal";
 import { Avatar } from "../nube/Avatar";
 import { toast } from "../toast";
 import { CaraOdorso } from "./CaraOdorso";
+import { ICONO_CONTADOR, ICONO_ZONA } from "./iconos";
 import { DialogoMarcas } from "./DialogoMarcas";
 import { DialogoNumero } from "./DialogoNumero";
 import { DialogoRevelado } from "./DialogoRevelado";
@@ -38,8 +37,10 @@ import { MarcadorTurno } from "./MarcadorTurno";
 import { MenuMesa, type ItemMenu } from "./MenuMesa";
 import { RegistroMesa } from "./RegistroMesa";
 import { VentanaMesa } from "./VentanaMesa";
+import { ANCHO_PREVIA, VistaPrevia } from "./VistaPrevia";
 import type { Accion, ZonaBuscable } from "@/lib/mesa/apply";
 import { avisos, MANO_MAXIMA } from "@/lib/mesa/avisos";
+import { filaCentrada } from "@/lib/mesa/fila";
 import { textoDeEntrada } from "@/lib/mesa/registro";
 import {
   anfitriona,
@@ -134,20 +135,6 @@ function cajaRival(zona: Zona): Caja {
   };
 }
 
-/** Lo que se ve, tenue, en una zona sin cartas. */
-const ICONO_ZONA: Record<Zona, LucideIcon> = {
-  ataque: Swords,
-  defensa: Shield,
-  apoyo: Flag,
-  reserva: Coins,
-  oroPagado: HandCoins,
-  castillo: Castle,
-  cementerio: Skull,
-  destierro: Ban,
-  soporte: Backpack,
-  mano: Hand,
-};
-
 /**
  * Cuanto pesa cada zona: las Lineas son el campo, el Castillo destaca entre
  * los montones y lo demas va callado, sin caja.
@@ -182,23 +169,25 @@ interface Revisando {
   jugador: string;
 }
 
+/** Lo que asoma cada anexada al costado: la franja con su nombre impreso. */
+const ASOMA = 18;
+
 /**
- * Donde va la carta numero `i` de `n` en una fila de ancho `w`, con la fila
- * al centro. Se mide por dentro del borde de 1, como el `left` de lo que va
- * adentro. `margen` es lo que se deja libre a cada lado.
+ * Las tres zonas a las que mas se manda una carta segun donde esta: van en su
+ * menu, y las demas en «Mandar a…».
  */
-function izquierdaEnFila(
-  i: number,
-  n: number,
-  w: number,
-  margen = AIRE,
-  carta = CARTA_W,
-  pasoMaximo = CARTA_W + 8,
-): number {
-  const libre = w - 2 - 2 * margen - carta;
-  const paso = n > 1 ? Math.min(pasoMaximo, libre / (n - 1)) : 0;
-  return margen + (libre - (n - 1) * paso) / 2 + i * paso;
-}
+const RAPIDOS: Record<Zona, readonly Exclude<Zona, "castillo">[]> = {
+  mano: ["defensa", "apoyo", "reserva"],
+  reserva: ["oroPagado", "cementerio", "mano"],
+  oroPagado: ["reserva", "cementerio", "destierro"],
+  defensa: ["ataque", "cementerio", "mano"],
+  ataque: ["defensa", "cementerio", "mano"],
+  apoyo: ["cementerio", "destierro", "mano"],
+  cementerio: ["mano", "destierro", "defensa"],
+  destierro: ["mano", "cementerio", "defensa"],
+  castillo: ["mano", "defensa", "cementerio"],
+  soporte: ["mano", "defensa", "cementerio"],
+};
 
 interface MenuAbierto {
   x: number;
@@ -303,6 +292,11 @@ export function TableroMesa({
   /** Lo que mide la barra fija: el registro se queda debajo de ella. */
   const [altoBarra, setAltoBarra] = useState(0);
 
+  /** La carta que se ve en grande, y donde. */
+  const [previa, setPrevia] = useState<{ uid: string; left: number } | null>(null);
+  /** La que se va a ver si el puntero se queda en ella. */
+  const enEspera = useRef<{ uid: string; reloj: number } | null>(null);
+
   const barra = useRef<HTMLDivElement>(null);
   const marco = useRef<HTMLDivElement>(null);
   /** El tablero y la mano: todo lo que recorren las flechas. */
@@ -390,6 +384,41 @@ export function TableroMesa({
     for (const b of botones) b.tabIndex = b === activo ? 0 : -1;
   });
 
+  useEffect(() => () => window.clearTimeout(enEspera.current?.reloj), []);
+
+  function ocultarPrevia() {
+    window.clearTimeout(enEspera.current?.reloj);
+    enEspera.current = null;
+    setPrevia(null);
+  }
+
+  /**
+   * Apuntar o enfocar una carta la muestra en grande al medio segundo; con la
+   * vista ya abierta, la siguiente entra al tiro. Lo que este jugador no ve
+   * no llega aqui (`cartaDe`), y un monton boca abajo tampoco se destapa.
+   */
+  function apuntar(el: Element) {
+    const carta = el.closest<HTMLElement>("[data-uid]");
+    const uid = carta?.dataset.uid;
+    const zona = uid ? ubicar(mesa, uid)?.zona : undefined;
+    if (!carta || !uid || zona === "castillo" || zona === "soporte" || !cartaDe(uid)) {
+      ocultarPrevia();
+      return;
+    }
+    if (enEspera.current?.uid === uid) return;
+    window.clearTimeout(enEspera.current?.reloj);
+    const mostrar = () => {
+      const todo = mesaRef.current?.parentElement?.getBoundingClientRect();
+      if (!todo) return;
+      // Sobre el registro, que no tapa la mesa; si la carta esta ahi mismo
+      // (en pantallas angostas el registro va abajo), al otro lado.
+      const derecha = todo.right - ANCHO_PREVIA;
+      const tapa = carta.getBoundingClientRect().right > derecha - 8;
+      setPrevia({ uid, left: tapa ? todo.left : derecha });
+    };
+    enEspera.current = { uid, reloj: window.setTimeout(mostrar, previa ? 0 : 500) };
+  }
+
   /**
    * El centro de una carta en la mesa entera. La franja de la mano flota sobre
    * el tablero al desplazarse: para las flechas cuenta como lo que es, la
@@ -407,6 +436,7 @@ export function TableroMesa({
 
   /** Las flechas llevan a la carta mas cercana en esa direccion. */
   function moverFoco(e: React.KeyboardEvent<HTMLDivElement>) {
+    if (e.key === "Escape") ocultarPrevia();
     const dir = FLECHAS[e.key];
     const desde = e.target;
     if (!dir || !(desde instanceof HTMLButtonElement) || !mesaRef.current) return;
@@ -439,7 +469,9 @@ export function TableroMesa({
     }
     // Con el teclado, la carta enfocada no queda tapada por la barra ni por la
     // mano. Con el raton no: la pagina se correria al empezar a arrastrar.
-    if (!e.target.matches(":focus-visible") || franja.current?.contains(e.target)) return;
+    if (!e.target.matches(":focus-visible")) return;
+    apuntar(e.target);
+    if (franja.current?.contains(e.target)) return;
     const r = e.target.getBoundingClientRect();
     const arriba = (barra.current?.getBoundingClientRect().bottom ?? 0) + 8;
     const abajo = (franja.current?.getBoundingClientRect().top ?? innerHeight) - 8;
@@ -482,15 +514,18 @@ export function TableroMesa({
     const items: ItemMenu[] = [
       {
         etiqueta: "Ver carta",
+        icono: Eye,
         accion: () => setVista(cartaDe(uid) ?? null),
         deshabilitado: !cartaDe(uid),
       },
       {
         etiqueta: f.bocaAbajo ? "Poner boca arriba" : "Poner boca abajo",
+        icono: FlipVertical2,
         accion: () => hacer({ tipo: "voltear", uid }),
       },
       {
         etiqueta: "Marcas…",
+        icono: Tags,
         accion: () => setMarcasDe(uid),
       },
     ];
@@ -499,15 +534,20 @@ export function TableroMesa({
       if (raiz) {
         items.push({
           etiqueta: "Soltar",
+          icono: Unlink,
           accion: () =>
             hacer({ tipo: "mover", uid, jugador: raiz.jugador.id, zona: raiz.zona }),
         });
       }
     }
-    // Los destinos van en un menu aparte, que reemplaza a este en su sitio,
-    // como las anexadas: juntos eran ~15 filas y se salian de la pantalla.
+    // Las tres zonas de siempre, a la vista. Todas van en un menu aparte, que
+    // reemplaza a este en su sitio: juntas eran ~15 filas y no cabian.
+    items.push({ separador: "Mover" });
+    const zona = ubicar(mesa, anfitriona(mesa, uid))?.zona ?? "mano";
+    for (const destino of RAPIDOS[zona]) items.push(irA(uid, destino));
     items.push({
       etiqueta: "Mandar a…",
+      icono: MoveRight,
       accion: () =>
         setMenu({
           x,
@@ -530,6 +570,7 @@ export function TableroMesa({
       for (const d of colgadas) {
         items.push({
           etiqueta: `${nombre(d.uid)}…`,
+          icono: Layers,
           accion: () => abrirMenuCarta(d.uid, x, y),
           mantiene: true,
         });
@@ -538,10 +579,19 @@ export function TableroMesa({
     return items;
   }
 
+  /** Mandar una carta a una zona de su lado; fuera del juego va con su dueno. */
+  function irA(uid: string, zona: Zona): ItemMenu {
+    return {
+      etiqueta: NOMBRE_ZONA[zona],
+      icono: ICONO_ZONA[zona],
+      accion: () =>
+        hacer({ tipo: "mover", uid, jugador: mesa.fichas[uid].controlador, zona }),
+    };
+  }
+
   /** Las zonas a las que se puede mandar una carta, menos la suya. */
   function destinosDe(uid: string): ItemMenu[] {
     const donde = ubicar(mesa, uid);
-    // En juego, a las zonas de su lado; fuera del juego va con su dueno igual.
     const lado = mesa.fichas[uid].controlador;
     const items: ItemMenu[] = [];
     for (const zona of DESTINOS) {
@@ -550,25 +600,25 @@ export function TableroMesa({
         items.push(
           {
             etiqueta: "Arriba del Castillo",
+            icono: ICONO_ZONA.castillo,
             accion: () => hacer({ tipo: "mover", uid, jugador: lado, zona, posicion: 0 }),
           },
           {
             etiqueta: "Debajo del Castillo",
+            icono: ICONO_ZONA.castillo,
             accion: () =>
               hacer({ tipo: "mover", uid, jugador: lado, zona, posicion: Infinity }),
           },
         );
       } else {
-        items.push({
-          etiqueta: NOMBRE_ZONA[zona],
-          accion: () => hacer({ tipo: "mover", uid, jugador: lado, zona }),
-        });
+        items.push(irA(uid, zona));
       }
     }
     return items;
   }
 
   function abrirMenuCarta(uid: string, x: number, y: number) {
+    ocultarPrevia();
     setMenu({ x, y, titulo: nombre(uid), items: itemsDeCarta(uid, x, y) });
   }
 
@@ -581,34 +631,41 @@ export function TableroMesa({
       items: [
         {
           etiqueta: "Robar una",
+          icono: Hand,
           accion: () => hacer({ tipo: "robar", jugador: YO }),
           deshabilitado: vacio,
         },
         {
           etiqueta: "Botar…",
+          icono: ArrowDown,
           accion: () => setPedido({ tipo: "botar", jugador: YO }),
           deshabilitado: vacio,
         },
         {
           etiqueta: "Mirar…",
+          icono: Eye,
           accion: () => setPedido({ tipo: "mirar", jugador: YO }),
           deshabilitado: vacio,
         },
         {
           etiqueta: "Mostrar…",
+          icono: Users,
           accion: () => setPedido({ tipo: "mostrar", jugador: YO }),
           deshabilitado: vacio,
         },
         {
           etiqueta: "Buscar",
+          icono: Search,
           accion: () => buscarEn("castillo", false),
         },
         {
           etiqueta: "Buscar y mostrar",
+          icono: Search,
           accion: () => buscarEn("castillo", true),
         },
         {
           etiqueta: "Barajar",
+          icono: Shuffle,
           accion: () => hacer({ tipo: "barajar", jugador: YO }),
           deshabilitado: vacio,
         },
@@ -629,16 +686,19 @@ export function TableroMesa({
       items: [
         {
           etiqueta: "Botar…",
+          icono: ArrowDown,
           accion: () => setPedido({ tipo: "botar", jugador: j.id }),
           deshabilitado: vacio,
         },
         {
           etiqueta: "Mirar…",
+          icono: Eye,
           accion: () => setPedido({ tipo: "mirar", jugador: j.id }),
           deshabilitado: vacio,
         },
         {
           etiqueta: "Mostrar…",
+          icono: Users,
           accion: () => setPedido({ tipo: "mostrar", jugador: j.id }),
           deshabilitado: vacio,
         },
@@ -788,15 +848,22 @@ export function TableroMesa({
     const card = cartaDe(uid);
     const colgadas = dependientes(mesa, uid).slice(0, 3);
     const arrastrada = arrastre?.uid === uid && arrastre.x !== null;
-    const marcas = Object.entries(f.contadores);
-    // Las pastillas dicen solo la inicial (H2, C1): el nombre entero va en el
-    // nombre de la carta y en su title, porque ellas no reciben el puntero.
+    const impresa = card?.fuerza ?? null;
+    const cambio = f.fuerza > 0 ? `+${f.fuerza}` : String(f.fuerza);
+    // Las pastillas van con icono: el nombre entero va en el nombre de la
+    // carta y en su title, porque ellas no reciben el puntero.
     const leyenda = [
       ...CONTADORES.flatMap((c) => {
         const n = f.contadores[c];
         return n ? [`${NOMBRE_CONTADOR[c]} ${n}`] : [];
       }),
-      ...(f.fuerza !== 0 ? [`Fuerza ${f.fuerza > 0 ? `+${f.fuerza}` : f.fuerza}`] : []),
+      ...(f.fuerza !== 0
+        ? [
+            impresa === null
+              ? `Fuerza ${cambio}`
+              : `Fuerza ${impresa + f.fuerza} (${cambio})`,
+          ]
+        : []),
     ].join(" · ");
     return (
       <div
@@ -812,8 +879,10 @@ export function TableroMesa({
             aria-hidden="true"
             className="border-line rounded-mini absolute overflow-hidden border"
             style={{
-              left: 8 * (i + 1),
-              top: -6 * (i + 1),
+              // Asoma la franja con su nombre: a la izquierda, o a la derecha
+              // si la carta va girada.
+              left: ASOMA * (i + 1) * (girada ? 1 : -1),
+              top: 0,
               width: CARTA_W,
               height: CARTA_H,
               zIndex: -1 - i,
@@ -852,23 +921,34 @@ export function TableroMesa({
             <CaraOdorso card={card} bocaAbajo={f.bocaAbajo} />
           </span>
         </button>
-        {(marcas.length > 0 || f.fuerza !== 0) && (
-          <div className="pointer-events-none absolute right-1 bottom-1 left-1 flex flex-wrap justify-end gap-0.5">
+        {leyenda && (
+          <div
+            // El tamano deshace la escala de la mesa, como el de los rotulos.
+            className="pointer-events-none absolute right-1 bottom-1 left-1 flex flex-wrap justify-end gap-1"
+            style={{ fontSize: Math.min(20, 11 / escala) }}
+          >
             {f.fuerza !== 0 && (
-              <span className={CONTADOR}>{f.fuerza > 0 ? `+${f.fuerza}` : f.fuerza}</span>
-            )}
-            {marcas.map(([c, n]) => (
-              <span
-                key={c}
-                className={cn(
-                  PASTILLA,
-                  "bg-panel text-ink border-line border tabular-nums",
-                )}
-              >
-                {c[0].toUpperCase()}
-                {n}
+              <span className={cn(CONTADOR, "h-auto gap-1 text-[1em] leading-[1.6]")}>
+                {impresa !== null && <span>{impresa + f.fuerza}</span>}
+                <span className={cn(impresa !== null && "font-normal")}>{cambio}</span>
               </span>
-            ))}
+            )}
+            {CONTADORES.map((c) => {
+              const n = f.contadores[c];
+              const Icono = ICONO_CONTADOR[c];
+              return n ? (
+                <span
+                  key={c}
+                  className={cn(
+                    PASTILLA,
+                    "bg-panel text-ink border-line gap-0.5 border px-1.5 py-0 text-[1em] leading-[1.6] tabular-nums",
+                  )}
+                >
+                  <Icono size="1em" aria-hidden="true" />
+                  {n}
+                </span>
+              ) : null;
+            })}
           </div>
         )}
       </div>
@@ -888,6 +968,17 @@ export function TableroMesa({
     const placa = rival !== null && zona === "mano";
     const margen = placa ? ANCHO_PLACA : AIRE;
     const Icono = ICONO_ZONA[zona];
+    const manoRival = girada && zona === "mano";
+    // Se mide por dentro del borde de 1, como el `left` de lo que va adentro.
+    const asoma = lista.map((u) =>
+      manoRival ? 0 : ASOMA * Math.min(3, dependientes(mesa, u).length),
+    );
+    const izquierdas = filaCentrada(
+      asoma,
+      caja.w - 2 - 2 * margen,
+      manoRival ? 36 : CARTA_W,
+      manoRival ? 4 : 8,
+    ).map((x, i) => margen + x + (girada ? 0 : asoma[i]));
     return (
       <section
         key={`${j.id}-${zona}`}
@@ -935,8 +1026,6 @@ export function TableroMesa({
           className={cn(
             ROTULO,
             "pointer-events-none absolute top-2 left-1/2 z-10 -translate-x-1/2 rounded px-1.5 font-semibold tracking-[0.06em] whitespace-nowrap",
-            // Lo anexado asoma por arriba y pasa por detras del rotulo.
-            lista.some((u) => dependientes(mesa, u).length > 0) && "bg-panel/90",
           )}
           style={{ fontSize: Math.min(20, 11 / escala), lineHeight: `${ROTULO_ZONA}px` }}
         >
@@ -949,7 +1038,7 @@ export function TableroMesa({
         {lista.length === 0 && (
           <Icono
             aria-hidden="true"
-            size={zona === "mano" && girada ? 32 : 44}
+            size={manoRival ? 32 : 44}
             strokeWidth={1.5}
             className="text-muted absolute left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-30"
             style={{ top: (ALTO_ROTULO + caja.h - AIRE) / 2 }}
@@ -957,14 +1046,14 @@ export function TableroMesa({
         )}
 
         {/* La mano del rival: solo los dorsos, y cuantas son. */}
-        {girada && zona === "mano"
+        {manoRival
           ? lista.map((uid, i) => (
               <div
                 key={uid}
                 aria-hidden="true"
                 className="border-line rounded-mini absolute overflow-hidden border"
                 style={{
-                  left: izquierdaEnFila(i, lista.length, caja.w, margen, 36, 40),
+                  left: izquierdas[i],
                   top: ALTO_ROTULO,
                   width: 36,
                   height: 51,
@@ -974,14 +1063,7 @@ export function TableroMesa({
               </div>
             ))
           : caja.forma === "fila" &&
-            lista.map((uid, i) =>
-              fichaEnMesa(
-                uid,
-                izquierdaEnFila(i, lista.length, caja.w, margen),
-                ALTO_ROTULO,
-                girada,
-              ),
-            )}
+            lista.map((uid, i) => fichaEnMesa(uid, izquierdas[i], ALTO_ROTULO, girada))}
 
         {caja.forma === "pila" && pila(zona, centro, j, girada)}
       </section>
@@ -1072,6 +1154,7 @@ export function TableroMesa({
     );
   }
 
+  const cartaPrevia = previa && !menu && !arrastre ? cartaDe(previa.uid) : undefined;
   const fantasma =
     arrastre && arrastre.x !== null && arrastre.y !== null ? arrastre : null;
   const revisada = revisando ? jugadorDe(mesa, revisando.jugador) : undefined;
@@ -1225,6 +1308,14 @@ export function TableroMesa({
           aria-label="Mesa: las flechas pasan de una carta a otra"
           onKeyDown={moverFoco}
           onFocus={alEnfocar}
+          onBlur={ocultarPrevia}
+          onPointerDownCapture={ocultarPrevia}
+          onPointerOver={(e) => {
+            if (e.pointerType === "mouse" && !arrastre && e.target instanceof Element) {
+              apuntar(e.target);
+            }
+          }}
+          onPointerLeave={ocultarPrevia}
           className="min-w-0"
         >
           <div ref={marco} style={{ height: altoTotal * escala }}>
@@ -1270,6 +1361,14 @@ export function TableroMesa({
           className="h-80 xl:sticky xl:h-[30rem] xl:max-h-[calc(100dvh-16rem)]"
         />
       </div>
+
+      {previa && cartaPrevia && (
+        <VistaPrevia
+          card={cartaPrevia}
+          left={previa.left}
+          top={BAJO_NAVBAR + altoBarra + 12}
+        />
+      )}
 
       {/* Fuera del tablero, que esta escalado: va en pixeles de la ventana, por
           encima de la barra y de la mano. */}

@@ -152,6 +152,9 @@ Las cifras de contadores y tablas van siempre con `tabular-nums`.
   Castillo lleva la suya y los demás montones van sin caja. El color de cada
   jugador (`COLOR_JUGADOR`) va solo en filetes y en su nombre, que se dice una
   vez, junto a su mano. Los rótulos miden 11 px reales a cualquier escala.
+- Apuntar o enfocar una carta de la mesa medio segundo la muestra en grande
+  (`VistaPrevia`) sobre la columna del registro. Zonas y contadores llevan
+  siempre el mismo icono (`src/components/mesa/iconos.ts`).
 
 ---
 

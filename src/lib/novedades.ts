@@ -96,6 +96,18 @@ const MESA_ESPACIO: Novedad = {
   ],
 };
 
+/** Leer las cartas sin abrir su menu (segunda ronda visual, sesion 3). */
+const MESA_LEER: Novedad = {
+  fecha: "2026-12-22",
+  version: "7.13.0",
+  tipo: "Mejora",
+  titulo: "Lee las cartas de la Mesa sin abrirlas",
+  texto: [
+    "Deja el cursor sobre una carta, o llega a ella con las flechas, y aparece en grande a un costado con su texto vigente. Las cartas ocultas siguen ocultas.",
+    "Si cambia la Fuerza de un Aliado, la carta muestra la Fuerza final junto al cambio. Los contadores llevan un icono, las anexadas dejan ver su nombre y el menú de cada carta trae a la vista las tres zonas a las que más se manda.",
+  ],
+};
+
 /** El tablero con jerarquia (segunda ronda visual, sesion 2). */
 const MESA_TABLERO: Novedad = {
   fecha: "2026-12-22",
@@ -121,7 +133,7 @@ const MESA_PIEZAS: Novedad = {
 };
 
 export const NOVEDADES: Novedad[] = [
-  ...(MESA_ACTIVA ? [MESA_TABLERO] : []),
+  ...(MESA_ACTIVA ? [MESA_LEER, MESA_TABLERO] : []),
   {
     fecha: "2026-12-22",
     version: "7.11.0",

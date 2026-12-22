@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Minus, Plus } from "lucide-react";
+import { Minus, Plus, Swords, type LucideIcon } from "lucide-react";
 
+import { ICONO_CONTADOR } from "./iconos";
 import { VentanaMesa } from "./VentanaMesa";
 import type { Accion } from "@/lib/mesa/apply";
 import { CONTADORES, MAX_NOTA, type Contador, type Ficha } from "@/lib/mesa/table";
@@ -32,6 +33,7 @@ export function DialogoMarcas({ nombre, ficha, hacer, onCerrar }: DialogoMarcasP
   const [nota, setNota] = useState(ficha.nota);
   const fila = (
     clave: string,
+    Icono: LucideIcon,
     etiqueta: string,
     valor: string,
     menos: () => void,
@@ -39,7 +41,10 @@ export function DialogoMarcas({ nombre, ficha, hacer, onCerrar }: DialogoMarcasP
     puedeBajar: boolean,
   ) => (
     <li key={clave} className="flex items-center justify-between gap-3">
-      <span className="text-ink text-[14px]">{etiqueta}</span>
+      <span className="text-ink flex items-center gap-2 text-[14px]">
+        <Icono size={16} aria-hidden="true" className="text-muted shrink-0" />
+        {etiqueta}
+      </span>
       <span className="flex items-center gap-2">
         <button
           type="button"
@@ -82,6 +87,7 @@ export function DialogoMarcas({ nombre, ficha, hacer, onCerrar }: DialogoMarcasP
           const n = ficha.contadores[c] ?? 0;
           return fila(
             c,
+            ICONO_CONTADOR[c],
             NOMBRE_CONTADOR[c],
             String(n),
             () => hacer({ tipo: "contador", uid: ficha.uid, contador: c, delta: -1 }),
@@ -91,6 +97,7 @@ export function DialogoMarcas({ nombre, ficha, hacer, onCerrar }: DialogoMarcasP
         })}
         {fila(
           "fuerza",
+          Swords,
           "Fuerza hasta la Fase Final",
           ficha.fuerza > 0 ? `+${ficha.fuerza}` : String(ficha.fuerza),
           () => hacer({ tipo: "fuerza", uid: ficha.uid, delta: -1 }),
